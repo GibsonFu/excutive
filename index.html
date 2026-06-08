@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>東竹醫藥 業績儀表板 2026</title>
+<style>
+:root {
+  --navy:#1F4E79;--blue:#2E75B6;--purple:#5c2d91;
+  --green:#1e6e1e;--lgreen:#e8f5e9;
+  --amber:#7a5500;--lyellow:#fff8e1;
+  --red:#a00000;--lred:#ffebee;
+  --lgrey:#f4f6fa;--mgrey:#dde2ed;--dgrey:#555;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Microsoft JhengHei','Segoe UI',sans-serif;background:#eef1f7;color:#222;font-size:14px;}
+/* header */
+.site-hdr{background:var(--navy);color:#fff;padding:13px 26px;display:flex;align-items:center;justify-content:space-between;}
+.site-hdr h1{font-size:19px;font-weight:700;}
+.site-hdr .sub{font-size:11px;opacity:.75;margin-top:2px;}
+.badge{background:#FFC000;color:#222;padding:3px 13px;border-radius:20px;font-weight:700;font-size:12px;}
+/* tabs */
+.tab-bar{background:var(--blue);display:flex;padding:0 22px;gap:2px;overflow-x:auto;}
+.tab{padding:10px 18px;cursor:pointer;color:rgba(255,255,255,.7);font-size:13px;
+      border-bottom:3px solid transparent;white-space:nowrap;user-select:none;}
+.tab:hover{color:#fff;}
+.tab.active{color:#fff;border-bottom-color:#FFC000;font-weight:700;}
+/* panes */
+.tab-pane{display:none;padding:18px 22px;max-width:1440px;margin:0 auto;}
+.tab-pane.active{display:block;}
+/* KPI */
+.kpi-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;}
+.kpi-box{background:#fff;border-radius:7px;padding:13px 18px;flex:1;min-width:160px;
+          box-shadow:0 1px 5px rgba(0,0,0,.1);border-left:5px solid var(--mgrey);}
+.kpi-lbl{font-size:10px;color:var(--dgrey);margin-bottom:3px;text-transform:uppercase;letter-spacing:.4px;}
+.kpi-val{font-size:26px;font-weight:700;color:var(--navy);}
+.kpi-sub{font-size:10px;color:#888;margin-top:2px;}
+.kpi-good{border-left-color:var(--green);} .kpi-good .kpi-val{color:var(--green);}
+.kpi-ok  {border-left-color:#d4a000;}     .kpi-ok .kpi-val  {color:var(--amber);}
+.kpi-bad {border-left-color:var(--red);}  .kpi-bad .kpi-val {color:var(--red);}
+.kpi-fc  {border-left-color:var(--purple);background:#f9f4ff;} .kpi-fc .kpi-val{color:var(--purple);}
+/* section label */
+.sec-lbl{font-weight:700;color:var(--navy);padding:6px 11px;background:#e4eaf5;
+          border-left:4px solid var(--blue);border-radius:0 4px 4px 0;margin:14px 0 7px;font-size:13px;}
+/* tables */
+.tbl-wrap{overflow-x:auto;background:#fff;border-radius:6px;box-shadow:0 1px 5px rgba(0,0,0,.09);margin-bottom:18px;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{background:var(--navy);color:#fff;padding:8px 9px;text-align:center;font-weight:600;
+    white-space:nowrap;position:sticky;top:0;z-index:2;}
+th.fc-hdr{background:var(--purple);}
+td{padding:6px 9px;text-align:right;border-bottom:1px solid #eef;white-space:nowrap;}
+tr:hover td{background:#f5f8ff;}
+td.prod{text-align:left;font-weight:600;color:var(--navy);}
+td.rep-name{text-align:left;font-weight:700;color:var(--navy);cursor:pointer;text-decoration:underline dotted;}
+td.rep-name:hover{color:var(--blue);}
+td.cat-a1{text-align:center;color:var(--blue);font-weight:700;}
+td.cat-a2{text-align:center;color:var(--purple);font-weight:700;}
+td.fc{background:#f5eeff;}
+td.ach-good{color:var(--green);font-weight:700;}
+td.ach-ok  {color:var(--amber);font-weight:700;}
+td.ach-bad {color:var(--red);font-weight:700;}
+td.ach-na  {color:#aaa;}
+td.gap-neg {color:var(--red);}
+td.sev-bad {color:var(--red);font-weight:700;}
+td.sev-warn{color:var(--amber);font-weight:700;}
+tr.row-sub td{background:#eef2fa;font-weight:700;}
+tr.row-grand td{background:var(--navy);color:#fff;font-weight:700;}
+tr.row-grand td.ach-good{color:#90ee90;}
+tr.row-grand td.ach-ok  {color:#FFE066;}
+tr.row-grand td.ach-bad {color:#ffb3b3;}
+tr.sub-total-row td{background:#f0f4fa;font-weight:700;}
+/* trend badges */
+.tr-up{background:var(--lgreen);color:var(--green);padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;}
+.tr-dn{background:var(--lred);color:var(--red);padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;}
+.tr-fl{background:#f0f0f0;color:#555;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;}
+/* filter bar */
+.filter-bar{display:flex;gap:10px;align-items:center;padding:10px 14px;background:#fff;
+             border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:12px;flex-wrap:wrap;}
+.filter-bar label{display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;padding:4px 10px;border-radius:6px;}
+.filter-bar label:hover{background:#f0f4fa;}
+.filter-bar input{width:16px;height:16px;cursor:pointer;}
+.filter-bar .fl-title{font-weight:700;color:var(--navy);font-size:13px;}
+.search-box{padding:6px 12px;border:1px solid var(--mgrey);border-radius:6px;font-size:13px;width:200px;}
+/* clickable rows */
+tr.clickable{cursor:pointer;}
+tr.clickable:hover td{background:#e8f0fe!important;}
+td.name-cell{text-align:left;font-weight:600;color:var(--blue);text-decoration:underline dotted;}
+td.name-cell:hover{color:var(--navy);}
+/* sortable headers */
+th.sortable{cursor:pointer;user-select:none;white-space:nowrap;}
+th.sortable:hover{background:#2a3f6f!important;}
+.sort-icon{font-size:11px;opacity:0.7;margin-left:4px;}
+/* sparkline */
+.spark-cell{padding:4px 8px!important;}
+.spark{display:inline-flex;align-items:flex-end;gap:1px;height:24px;}
+.spark-bar{width:5px;background:var(--blue);border-radius:1px 1px 0 0;}
+.spark-bar.y25{background:#bbb;}
+.spark-bar.y26{background:var(--blue);}
+/* modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;overflow-y:auto;padding:20px;}
+.modal-overlay.open{display:block;}
+.modal{background:#fff;max-width:900px;margin:0 auto;border-radius:10px;overflow:hidden;box-shadow:0 6px 32px rgba(0,0,0,.25);}
+.modal-hdr{background:var(--navy);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:700;}
+.modal-x{font-size:22px;cursor:pointer;line-height:1;padding:0 4px;}
+.modal-body{padding:16px 20px;max-height:80vh;overflow-y:auto;}
+.modal-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+.modal-filter label{display:flex;align-items:center;gap:4px;font-size:12px;cursor:pointer;padding:3px 9px;border-radius:5px;background:#f0f4fa;}
+/* stats bar */
+.stats-bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+.stat-chip{padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;}
+.stat-up{background:var(--lgreen);color:var(--green);}
+.stat-dn{background:var(--lred);color:var(--red);}
+.stat-fl{background:#f0f0f0;color:#555;}
+/* period-cell in modal */
+.period-cell{text-align:center;font-weight:700;background:#eef2fa;color:var(--navy);vertical-align:middle;}
+</style>
+</head>
+<body>
+
+<div class="site-hdr">
+  <div><h1>🏥 東竹醫藥 業績儀表板</h1>
+  <div class="sub">2026年 SC BU｜A1＋A2（排除 Dalmadorm、Tone）｜資料截至 2026/05</div></div>
+  <div class="badge">2026 Q2</div>
+</div>
+
+<div class="tab-bar">
+  <div class="tab active"   onclick="switchTab('ov',this)">📊 整體概覽</div>
+  <div class="tab"          onclick="switchTab('reps',this)">👥 業務比較</div>
+  <div class="tab"          onclick="switchTab('hosp',this)">🏥 醫院分析</div>
+  <div class="tab"          onclick="switchTab('prod',this)">💊 產品分析</div>
+  <div class="tab"          onclick="switchTab('fc',this)">🔮 6月 Forecast</div>
+</div>
+
+<!-- ═══ TAB 1: 整體概覽 ═══ -->
+<div id="pane-ov" class="tab-pane active">
+  <div class="kpi-row"><div class="kpi-box kpi-good "><div class="kpi-lbl">Q1（1-3月）達成率</div><div class="kpi-val">106.8%</div><div class="kpi-sub">業績 8,086,339 ／ 目標 7,573,017</div></div><div class="kpi-box kpi-ok "><div class="kpi-lbl">Q2-4月達成率</div><div class="kpi-val">98.5%</div><div class="kpi-sub">業績 2,201,974 ／ 目標 2,236,382</div></div><div class="kpi-box kpi-ok "><div class="kpi-lbl">Q2-5月達成率</div><div class="kpi-val">89.1%</div><div class="kpi-sub">業績 2,145,528 ／ 目標 2,408,418</div></div><div class="kpi-box kpi-good kpi-fc"><div class="kpi-lbl">6月 Forecast</div><div class="kpi-val">102.6%</div><div class="kpi-sub">預估 2,500,419 ／ 目標 2,437,099</div></div></div>
+  <div class="sec-lbl">📋 產品達成明細（Q1 / 4月 / 5月 / 6月 Forecast）</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th rowspan="2">類別</th><th rowspan="2">產品</th>
+            <th colspan="3">Q1（1-3月）</th><th colspan="3">4月</th>
+            <th colspan="3">5月</th><th colspan="3" class="fc-hdr">6月 Forecast</th></tr>
+        <tr><th>目標</th><th>業績</th><th>達成率</th>
+            <th>目標</th><th>業績</th><th>達成率</th>
+            <th>目標</th><th>業績</th><th>達成率</th>
+            <th class="fc-hdr">目標</th><th class="fc-hdr">預估</th><th class="fc-hdr">達成率</th></tr>
+      </thead>
+      <tbody><tr><td class="cat-a1">A1</td><td class="prod">Bisadyl Supp</td>
+          <td>548,944</td><td>649,886</td><td class="ach-good">118.4%</td>
+          <td>139,952</td><td>135,546</td><td class="ach-ok">96.9%</td>
+          <td>150,718</td><td>124,206</td><td class="ach-ok">82.4%</td>
+          <td class="fc">152,514</td><td class="fc">127,840</td>
+          <td class="fc ach-ok">83.8%</td></tr><tr><td class="cat-a1">A1</td><td class="prod">Cospirit</td>
+          <td>69,801</td><td>115,174</td><td class="ach-good">165.0%</td>
+          <td>0</td><td>0</td><td class="ach-na">—</td>
+          <td>0</td><td>24,000</td><td class="ach-na">—</td>
+          <td class="fc">0</td><td class="fc">32,381</td>
+          <td class="fc ach-na">—</td></tr><tr><td class="cat-a1">A1</td><td class="prod">Epine</td>
+          <td>114,311</td><td>110,749</td><td class="ach-ok">96.9%</td>
+          <td>36,100</td><td>52,536</td><td class="ach-good">145.5%</td>
+          <td>38,875</td><td>31,591</td><td class="ach-ok">81.3%</td>
+          <td class="fc">39,339</td><td class="fc">35,377</td>
+          <td class="fc ach-ok">89.9%</td></tr><tr><td class="cat-a1">A1</td><td class="prod">Epram</td>
+          <td>636,879</td><td>778,998</td><td class="ach-good">122.3%</td>
+          <td>200,330</td><td>227,586</td><td class="ach-good">113.6%</td>
+          <td>215,741</td><td>197,013</td><td class="ach-ok">91.3%</td>
+          <td class="fc">218,312</td><td class="fc">0</td>
+          <td class="fc ach-bad">0.0%</td></tr><tr><td class="cat-a1">A1</td><td class="prod">Exprexa</td>
+          <td>486,468</td><td>332,401</td><td class="ach-bad">68.3%</td>
+          <td>153,623</td><td>106,601</td><td class="ach-bad">69.4%</td>
+          <td>165,438</td><td>86,027</td><td class="ach-bad">52.0%</td>
+          <td class="fc">167,407</td><td class="fc">98,630</td>
+          <td class="fc ach-bad">58.9%</td></tr><tr><td class="cat-a1">A1</td><td class="prod">Ezole</td>
+          <td>515,319</td><td>859,099</td><td class="ach-good">166.7%</td>
+          <td>162,071</td><td>230,096</td><td class="ach-good">142.0%</td>
+          <td>174,539</td><td>247,330</td><td class="ach-good">141.7%</td>
+          <td class="fc">176,621</td><td class="fc">330,002</td>
+          <td class="fc ach-good">186.8%</td></tr><tr><td class="cat-a1">A1</td><td class="prod">Fute</td>
+          <td>1,666,047</td><td>1,504,821</td><td class="ach-ok">90.3%</td>
+          <td>489,064</td><td>327,494</td><td class="ach-bad">67.0%</td>
+          <td>526,688</td><td>483,830</td><td class="ach-ok">91.9%</td>
+          <td class="fc">532,957</td><td class="fc">671,309</td>
+          <td class="fc ach-good">126.0%</td></tr><tr><td class="cat-a1">A1</td><td class="prod">Lote</td>
+          <td>2,400,083</td><td>2,401,197</td><td class="ach-good">100.0%</td>
+          <td>719,169</td><td>653,014</td><td class="ach-ok">90.8%</td>
+          <td>774,492</td><td>600,458</td><td class="ach-bad">77.5%</td>
+          <td class="fc">783,711</td><td class="fc">820,066</td>
+          <td class="fc ach-good">104.6%</td></tr><tr><td class="cat-a2">A2</td><td class="prod">Abimay</td>
+          <td>46,199</td><td>42,227</td><td class="ach-ok">91.4%</td>
+          <td>14,589</td><td>30,747</td><td class="ach-good">210.8%</td>
+          <td>15,711</td><td>7,981</td><td class="ach-bad">50.8%</td>
+          <td class="fc">15,899</td><td class="fc">0</td>
+          <td class="fc ach-bad">0.0%</td></tr><tr><td class="cat-a2">A2</td><td class="prod">Epine</td>
+          <td>463,886</td><td>504,204</td><td class="ach-good">108.7%</td>
+          <td>137,639</td><td>151,731</td><td class="ach-good">110.2%</td>
+          <td>148,229</td><td>234,020</td><td class="ach-good">157.9%</td>
+          <td class="fc">149,993</td><td class="fc">132,273</td>
+          <td class="fc ach-ok">88.2%</td></tr><tr><td class="cat-a2">A2</td><td class="prod">Pane</td>
+          <td>277,958</td><td>318,663</td><td class="ach-good">114.6%</td>
+          <td>77,342</td><td>161,694</td><td class="ach-good">209.1%</td>
+          <td>83,292</td><td>10,356</td><td class="ach-bad">12.4%</td>
+          <td class="fc">84,283</td><td class="fc">120,792</td>
+          <td class="fc ach-good">143.3%</td></tr><tr><td class="cat-a2">A2</td><td class="prod">Slatone</td>
+          <td>187,553</td><td>311,124</td><td class="ach-good">165.9%</td>
+          <td>56,114</td><td>61,189</td><td class="ach-good">109.0%</td>
+          <td>60,430</td><td>75,143</td><td class="ach-good">124.3%</td>
+          <td class="fc">61,151</td><td class="fc">78,640</td>
+          <td class="fc ach-good">128.6%</td></tr><tr><td class="cat-a2">A2</td><td class="prod">Suculin</td>
+          <td>12,959</td><td>0</td><td class="ach-bad">0.0%</td>
+          <td>4,092</td><td>0</td><td class="ach-bad">0.0%</td>
+          <td>4,407</td><td>0</td><td class="ach-bad">0.0%</td>
+          <td class="fc">4,459</td><td class="fc">0</td>
+          <td class="fc ach-bad">0.0%</td></tr><tr><td class="cat-a2">A2</td><td class="prod">Tonex</td>
+          <td>146,610</td><td>157,796</td><td class="ach-good">107.6%</td>
+          <td>46,297</td><td>63,740</td><td class="ach-good">137.7%</td>
+          <td>49,858</td><td>23,573</td><td class="ach-bad">47.3%</td>
+          <td class="fc">50,453</td><td class="fc">53,109</td>
+          <td class="fc ach-good">105.3%</td></tr><tr class="row-sub"><td colspan="2">A1 小計</td>
+          <td>6,437,852</td><td>6,752,325</td><td class="ach-good">104.9%</td>
+          <td>1,900,309</td><td>1,732,873</td><td class="ach-ok">91.2%</td>
+          <td>2,046,491</td><td>1,794,455</td><td class="ach-ok">87.7%</td>
+          <td class="fc">2,070,861</td><td class="fc">2,115,605</td>
+          <td class="fc ach-good">102.2%</td></tr><tr class="row-sub"><td colspan="2">A2 小計</td>
+          <td>1,135,165</td><td>1,334,014</td><td class="ach-good">117.5%</td>
+          <td>336,073</td><td>469,101</td><td class="ach-good">139.6%</td>
+          <td>361,927</td><td>351,073</td><td class="ach-ok">97.0%</td>
+          <td class="fc">366,238</td><td class="fc">384,814</td>
+          <td class="fc ach-good">105.1%</td></tr><tr class="row-grand"><td colspan="2">A1+A2 合計</td>
+          <td>7,573,017</td><td>8,086,339</td><td class="ach-good">106.8%</td>
+          <td>2,236,382</td><td>2,201,974</td><td class="ach-ok">98.5%</td>
+          <td>2,408,418</td><td>2,145,528</td><td class="ach-ok">89.1%</td>
+          <td class="fc">2,437,099</td><td class="fc">2,500,419</td>
+          <td class="fc ach-good">102.6%</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ TAB 2: 業務比較 ═══ -->
+<div id="pane-reps" class="tab-pane">
+  <p style="font-size:12px;color:#666;margin-bottom:10px;">點擊業代姓名查看詳細分析</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th rowspan="2">業代</th>
+            <th colspan="5">2026年 5月</th>
+            <th colspan="3" class="fc-hdr">6月 Forecast</th>
+            <th colspan="5">2026年 1～5月 累計</th></tr>
+        <tr><th>A1</th><th>A2</th><th>達成率</th><th>目標</th><th>業績</th>
+            <th class="fc-hdr">目標</th><th class="fc-hdr">預估業績</th><th class="fc-hdr">預估達成率</th>
+            <th>A1</th><th>A2</th><th>達成率</th><th>目標</th><th>業績</th></tr>
+      </thead>
+      <tbody><tr class="rep-row" data-rep="方振名">
+          <td class="rep-name">方振名</td>
+          <td class="ach-good">115.2%</td><td class="ach-bad">46.3%</td><td class="ach-good">111.3%</td>
+          <td>188,051</td><td>209,351</td>
+          <td class="fc">190,291</td>
+          <td class="fc">196,000</td>
+          <td class="fc ach-good">103.0%</td>
+          <td class="ach-good">102.8%</td><td class="ach-ok">97.7%</td><td class="ach-good">102.5%</td>
+          <td>915,623</td><td>938,723</td>
+        </tr><tr class="rep-row" data-rep="曾芷澄">
+          <td class="rep-name">曾芷澄</td>
+          <td class="ach-ok">88.1%</td><td class="ach-good">208.6%</td><td class="ach-good">102.8%</td>
+          <td>215,790</td><td>221,756</td>
+          <td class="fc">218,360</td>
+          <td class="fc">238,012</td>
+          <td class="fc ach-good">109.0%</td>
+          <td class="ach-ok">85.0%</td><td class="ach-good">213.2%</td><td class="ach-ok">97.2%</td>
+          <td>1,370,806</td><td>1,332,550</td>
+        </tr><tr class="rep-row" data-rep="王立穎">
+          <td class="rep-name">王立穎</td>
+          <td class="ach-bad">76.3%</td><td class="ach-ok">94.5%</td><td class="ach-bad">78.3%</td>
+          <td>340,632</td><td>266,571</td>
+          <td class="fc">344,690</td>
+          <td class="fc">379,159</td>
+          <td class="fc ach-good">110.0%</td>
+          <td class="ach-ok">93.4%</td><td class="ach-ok">87.9%</td><td class="ach-ok">92.8%</td>
+          <td>1,660,379</td><td>1,541,387</td>
+        </tr><tr class="rep-row" data-rep="王維逸">
+          <td class="rep-name">王維逸</td>
+          <td class="ach-bad">79.0%</td><td class="ach-bad">67.7%</td><td class="ach-bad">76.1%</td>
+          <td>365,109</td><td>277,668</td>
+          <td class="fc">369,456</td>
+          <td class="fc">424,874</td>
+          <td class="fc ach-good">115.0%</td>
+          <td class="ach-good">122.8%</td><td class="ach-good">129.4%</td><td class="ach-good">124.6%</td>
+          <td>1,777,739</td><td>2,214,215</td>
+        </tr><tr class="rep-row" data-rep="胡辰翰">
+          <td class="rep-name">胡辰翰</td>
+          <td class="ach-ok">97.3%</td><td class="ach-good">164.2%</td><td class="ach-good">108.0%</td>
+          <td>356,390</td><td>384,783</td>
+          <td class="fc">360,632</td>
+          <td class="fc">378,664</td>
+          <td class="fc ach-good">105.0%</td>
+          <td class="ach-ok">89.1%</td><td class="ach-good">112.4%</td><td class="ach-ok">92.8%</td>
+          <td>1,735,280</td><td>1,610,886</td>
+        </tr><tr class="rep-row" data-rep="蔡曜仲">
+          <td class="rep-name">蔡曜仲</td>
+          <td class="ach-ok">80.0%</td><td class="ach-bad">72.0%</td><td class="ach-bad">78.4%</td>
+          <td>318,212</td><td>249,407</td>
+          <td class="fc">322,003</td>
+          <td class="fc">321,031</td>
+          <td class="fc ach-ok">99.7%</td>
+          <td class="ach-good">107.6%</td><td class="ach-good">106.1%</td><td class="ach-good">107.3%</td>
+          <td>1,624,322</td><td>1,742,550</td>
+        </tr><tr class="rep-row" data-rep="賴政哲">
+          <td class="rep-name">賴政哲</td>
+          <td class="ach-bad">65.1%</td><td class="ach-bad">61.7%</td><td class="ach-bad">64.5%</td>
+          <td>279,731</td><td>180,511</td>
+          <td class="fc">283,062</td>
+          <td class="fc">215,127</td>
+          <td class="fc ach-bad">76.0%</td>
+          <td class="ach-bad">79.9%</td><td class="ach-good">102.0%</td><td class="ach-ok">84.4%</td>
+          <td>1,456,267</td><td>1,229,317</td>
+        </tr><tr class="rep-row" data-rep="黃冠瑜">
+          <td class="rep-name">黃冠瑜</td>
+          <td class="ach-good">103.7%</td><td class="ach-ok">96.2%</td><td class="ach-good">103.2%</td>
+          <td>344,503</td><td>355,481</td>
+          <td class="fc">348,605</td>
+          <td class="fc">347,552</td>
+          <td class="fc ach-ok">99.7%</td>
+          <td class="ach-good">109.4%</td><td class="ach-ok">99.6%</td><td class="ach-good">108.8%</td>
+          <td>1,677,401</td><td>1,824,213</td>
+        </tr><tr class="row-grand"><td>全體合計</td>
+      <td class="ach-ok">87.7%</td><td class="ach-ok">97.0%</td><td class="ach-ok">89.1%</td>
+      <td>2,408,418</td><td>2,145,528</td>
+      <td class="fc">2,437,099</td>
+      <td class="fc">2,500,419</td>
+      <td class="fc ach-good">102.6%</td>
+      <td class="ach-ok">99.0%</td><td class="ach-good">117.5%</td><td class="ach-good">101.8%</td>
+      <td>12,217,817</td><td>12,433,841</td></tr></tbody>
+    </table>
+  </div>
+  <div class="sec-lbl" style="margin-top:24px;">📊 Q2 &amp; 上半年 達成缺口（含6月Forecast）</div>
+  <p style="font-size:12px;color:#888;margin-bottom:8px;">Q2預估 = 4月實績 + 5月實績 + 6月目標；上半年預估 = Q1實績 + Q2預估</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">業代</th>
+          <th colspan="4">Q2（4～6月）</th>
+          <th colspan="4">上半年（H1）</th>
+        </tr>
+        <tr>
+          <th>Q2目標</th><th class="fc-hdr">Q2預估</th><th>達成率</th><th>缺口(100%)</th>
+          <th>H1目標</th><th class="fc-hdr">H1預估</th><th>達成率</th><th>缺口(100%)</th>
+        </tr>
+      </thead>
+      <tbody><tr>
+          <td class="rep-name" style="cursor:default">方振名</td>
+          <td>552,958</td>
+          <td class="fc">512,785</td>
+          <td class="ach-ok">92.7%</td>
+          <td class="gap-neg" style="font-weight:700">40,173</td>
+          <td>1,105,914</td>
+          <td class="fc">1,136,407</td>
+          <td class="ach-good">102.8%</td>
+          <td class="ach-good" style="font-weight:700">超標 30,493</td>
+        </tr><tr>
+          <td class="rep-name" style="cursor:default">曾芷澄</td>
+          <td>634,526</td>
+          <td class="fc">687,266</td>
+          <td class="ach-good">108.3%</td>
+          <td class="ach-good" style="font-weight:700">超標 52,740</td>
+          <td>1,589,166</td>
+          <td class="fc">1,570,562</td>
+          <td class="ach-ok">98.8%</td>
+          <td class="gap-neg" style="font-weight:700">18,604</td>
+        </tr><tr>
+          <td class="rep-name" style="cursor:default">王立穎</td>
+          <td>1,001,622</td>
+          <td class="fc">892,581</td>
+          <td class="ach-ok">89.1%</td>
+          <td class="gap-neg" style="font-weight:700">109,041</td>
+          <td>2,005,069</td>
+          <td class="fc">1,928,418</td>
+          <td class="ach-ok">96.2%</td>
+          <td class="gap-neg" style="font-weight:700">76,651</td>
+        </tr><tr>
+          <td class="rep-name" style="cursor:default">王維逸</td>
+          <td>1,073,595</td>
+          <td class="fc">1,194,495</td>
+          <td class="ach-good">111.3%</td>
+          <td class="ach-good" style="font-weight:700">超標 120,900</td>
+          <td>2,147,195</td>
+          <td class="fc">2,659,826</td>
+          <td class="ach-good">123.9%</td>
+          <td class="ach-good" style="font-weight:700">超標 512,631</td>
+        </tr><tr>
+          <td class="rep-name" style="cursor:default">胡辰翰</td>
+          <td>1,047,955</td>
+          <td class="fc">1,067,777</td>
+          <td class="ach-good">101.9%</td>
+          <td class="ach-good" style="font-weight:700">超標 19,822</td>
+          <td>2,095,912</td>
+          <td class="fc">1,989,550</td>
+          <td class="ach-ok">94.9%</td>
+          <td class="gap-neg" style="font-weight:700">106,362</td>
+        </tr><tr>
+          <td class="rep-name" style="cursor:default">蔡曜仲</td>
+          <td>935,697</td>
+          <td class="fc">919,694</td>
+          <td class="ach-ok">98.3%</td>
+          <td class="gap-neg" style="font-weight:700">16,003</td>
+          <td>1,946,325</td>
+          <td class="fc">2,069,402</td>
+          <td class="ach-good">106.3%</td>
+          <td class="ach-good" style="font-weight:700">超標 123,077</td>
+        </tr><tr>
+          <td class="rep-name" style="cursor:default">賴政哲</td>
+          <td>822,543</td>
+          <td class="fc">533,385</td>
+          <td class="ach-bad">64.8%</td>
+          <td class="gap-neg" style="font-weight:700">289,158</td>
+          <td>1,739,329</td>
+          <td class="fc">1,444,751</td>
+          <td class="ach-ok">83.1%</td>
+          <td class="gap-neg" style="font-weight:700">294,578</td>
+        </tr><tr>
+          <td class="rep-name" style="cursor:default">黃冠瑜</td>
+          <td>1,013,003</td>
+          <td class="fc">1,053,019</td>
+          <td class="ach-good">104.0%</td>
+          <td class="ach-good" style="font-weight:700">超標 40,016</td>
+          <td>2,026,006</td>
+          <td class="fc">2,175,603</td>
+          <td class="ach-good">107.4%</td>
+          <td class="ach-good" style="font-weight:700">超標 149,597</td>
+        </tr><tr class="row-grand"><td>全體合計</td>
+      <td>7,081,899</td>
+      <td class="fc">6,861,002</td>
+      <td class="ach-ok">96.9%</td>
+      <td class="gap-neg" style="font-weight:700">220,897</td>
+      <td>14,654,916</td>
+      <td class="fc">14,974,519</td>
+      <td class="ach-good">102.2%</td>
+      <td class="ach-good" style="font-weight:700">超標 319,603</td>
+    </tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ TAB 3: 醫院分析 ═══ -->
+<div id="pane-hosp" class="tab-pane">
+  <div class="filter-bar">
+    <span class="fl-title">篩選趨勢：</span>
+    <label><input type="checkbox" id="hf-up" checked onchange="filterHosp()"> <span class="tr-up">↑ 成長</span></label>
+    <label><input type="checkbox" id="hf-fl" checked onchange="filterHosp()"> <span class="tr-fl">→ 持平</span></label>
+    <label><input type="checkbox" id="hf-dn" checked onchange="filterHosp()"> <span class="tr-dn">↓ 衰退</span></label>
+    <input type="text" class="search-box" id="hosp-search" placeholder="搜尋醫院名稱…" oninput="filterHosp()">
+  </div>
+  <div class="filter-bar" style="margin-top:6px;">
+    <span class="fl-title">篩選業代：</span>
+    <label style="margin-right:4px"><input type="checkbox" id="hf-rep-all" checked onchange="toggleAllReps(this)"> <strong>全部</strong></label>
+    <span id="rep-checkboxes"></span>
+  </div>
+  <div id="hosp-stats" class="stats-bar"></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th class="sortable" onclick="sortHosp('name')" id="hth-name">醫院名稱 <span class="sort-icon">↕</span></th>
+        <th class="sortable" onclick="sortHosp('trend')" id="hth-trend">趨勢 <span class="sort-icon">↕</span></th>
+        <th class="sortable" onclick="sortHosp('yoy')" id="hth-yoy">成長比較<br>(2025全年月均 vs 2026月均) <span class="sort-icon">↕</span></th>
+        <th class="sortable" onclick="sortHosp('v2025')" id="hth-v2025">2025全年月均 <span class="sort-icon">↕</span></th>
+        <th class="sortable" onclick="sortHosp('v2026')" id="hth-v2026">2026月均(1~5月) <span class="sort-icon">↕</span></th>
+        <th style="min-width:120px">2026年月趨勢</th>
+      </tr></thead>
+      <tbody id="hosp-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ TAB 4: 產品分析 ═══ -->
+<div id="pane-prod" class="tab-pane">
+  <div class="filter-bar">
+    <span class="fl-title">篩選趨勢：</span>
+    <label><input type="checkbox" id="pf-up" checked onchange="filterProd()"> <span class="tr-up">↑ 成長</span></label>
+    <label><input type="checkbox" id="pf-fl" checked onchange="filterProd()"> <span class="tr-fl">→ 持平</span></label>
+    <label><input type="checkbox" id="pf-dn" checked onchange="filterProd()"> <span class="tr-dn">↓ 衰退</span></label>
+  </div>
+  <div id="prod-stats" class="stats-bar"></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th>產品</th>
+        <th>趨勢</th>
+        <th>成長比較</th>
+        <th>2025全年月均</th>
+        <th>2026月均(1~5月)</th>
+        <th style="min-width:120px">2026年月趨勢</th>
+      </tr></thead>
+      <tbody id="prod-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ TAB 5: 6月 Forecast ═══ -->
+<div id="pane-fc" class="tab-pane">
+  <div class="sec-lbl">🔮 6月 Forecast</div>
+  <div class="kpi-row">
+    <div class="kpi-box kpi-good kpi-fc"><div class="kpi-lbl">6月整體 Forecast</div><div class="kpi-val">102.6%</div><div class="kpi-sub">預估 2,500,419 ／ 目標 2,437,099</div></div>
+    <div class="kpi-box kpi-good "><div class="kpi-lbl">A1 類 6月</div><div class="kpi-val">102.2%</div><div class="kpi-sub">預估 2,115,605 ／ 目標 2,070,861</div></div>
+    <div class="kpi-box kpi-good "><div class="kpi-lbl">A2 類 6月</div><div class="kpi-val">105.1%</div><div class="kpi-sub">預估 384,814 ／ 目標 366,238</div></div>
+  </div>
+  <div class="sec-lbl" style="margin-top:20px;">📦 Q2 整體（4～6月）</div>
+  <div class="kpi-row">
+    <div class="kpi-box kpi-ok kpi-fc"><div class="kpi-lbl">Q2 整體達成率</div><div class="kpi-val">96.7%</div><div class="kpi-sub">預估 6,847,921 ／ 目標 7,081,899</div></div>
+    <div class="kpi-box kpi-ok "><div class="kpi-lbl">Q2 A1 類</div><div class="kpi-val">93.8%</div><div class="kpi-sub">預估 5,642,933 ／ 目標 6,017,661</div></div>
+    <div class="kpi-box kpi-good "><div class="kpi-lbl">Q2 A2 類</div><div class="kpi-val">113.2%</div><div class="kpi-sub">預估 1,204,988 ／ 目標 1,064,238</div></div>
+    <div class="kpi-box kpi-ok "><div class="kpi-lbl">Q2 100% 缺口</div><div class="kpi-val">96.7%</div><div class="kpi-sub">尚缺 233,978 ／ 達100%需超標此數</div></div>
+  </div>
+  <div class="sec-lbl" style="margin-top:20px;">🗓️ 上半年（H1）</div>
+  <div class="kpi-row">
+    <div class="kpi-box kpi-good kpi-fc"><div class="kpi-lbl">H1 整體達成率</div><div class="kpi-val">101.9%</div><div class="kpi-sub">預估 14,934,260 ／ 目標 14,654,916</div></div>
+    <div class="kpi-box kpi-ok "><div class="kpi-lbl">H1 A1 類</div><div class="kpi-val">99.5%</div><div class="kpi-sub">預估 12,395,258 ／ 目標 12,455,513</div></div>
+    <div class="kpi-box kpi-good "><div class="kpi-lbl">H1 A2 類</div><div class="kpi-val">115.4%</div><div class="kpi-sub">預估 2,539,002 ／ 目標 2,199,403</div></div>
+    <div class="kpi-box kpi-good "><div class="kpi-lbl">H1 100% 缺口</div><div class="kpi-val">101.9%</div><div class="kpi-sub">尚缺 -279,344 ／ 達100%需超標此數</div></div>
+  </div>
+  <div class="sec-lbl" style="margin-top:20px;">📋 Q2 &amp; 上半年 產品明細</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">類別</th><th rowspan="2">產品</th>
+          <th colspan="4">Q2（4～6月）</th>
+          <th colspan="4">上半年（H1）</th>
+        </tr>
+        <tr>
+          <th class="fc-hdr">目標</th><th class="fc-hdr">預估</th><th>達成率</th><th>缺口(100%)</th>
+          <th class="fc-hdr">目標</th><th class="fc-hdr">預估</th><th>達成率</th><th>缺口(100%)</th>
+        </tr>
+      </thead>
+      <tbody><tr>
+          <td class="cat-a1">A1</td>
+          <td class="prod">Bisadyl Supp</td>
+          <td>443,184</td>
+          <td class="fc">387,592</td>
+          <td class="ach-ok">87.5%</td>
+          <td class="gap-neg" style="font-weight:700">55,592</td>
+          <td>992,128</td>
+          <td class="fc">1,037,478</td>
+          <td class="ach-good">104.6%</td>
+          <td class="ach-good" style="font-weight:700">超標 45,350</td>
+        </tr><tr>
+          <td class="cat-a1">A1</td>
+          <td class="prod">Cospirit</td>
+          <td>—</td>
+          <td class="fc">56,381</td>
+          <td class="ach-na">—</td>
+          <td>—</td>
+          <td>69,801</td>
+          <td class="fc">171,555</td>
+          <td class="ach-good">245.8%</td>
+          <td class="ach-good" style="font-weight:700">超標 101,754</td>
+        </tr><tr>
+          <td class="cat-a1">A1</td>
+          <td class="prod">Epine</td>
+          <td>114,314</td>
+          <td class="fc">119,504</td>
+          <td class="ach-good">104.5%</td>
+          <td class="ach-good" style="font-weight:700">超標 5,190</td>
+          <td>228,625</td>
+          <td class="fc">230,253</td>
+          <td class="ach-good">100.7%</td>
+          <td class="ach-good" style="font-weight:700">超標 1,628</td>
+        </tr><tr>
+          <td class="cat-a1">A1</td>
+          <td class="prod">Epram</td>
+          <td>634,383</td>
+          <td class="fc">424,599</td>
+          <td class="ach-bad">66.9%</td>
+          <td class="gap-neg" style="font-weight:700">209,784</td>
+          <td>1,271,262</td>
+          <td class="fc">1,203,597</td>
+          <td class="ach-ok">94.7%</td>
+          <td class="gap-neg" style="font-weight:700">67,665</td>
+        </tr><tr>
+          <td class="cat-a1">A1</td>
+          <td class="prod">Exprexa</td>
+          <td>486,468</td>
+          <td class="fc">291,258</td>
+          <td class="ach-bad">59.9%</td>
+          <td class="gap-neg" style="font-weight:700">195,210</td>
+          <td>972,936</td>
+          <td class="fc">623,659</td>
+          <td class="ach-bad">64.1%</td>
+          <td class="gap-neg" style="font-weight:700">349,277</td>
+        </tr><tr>
+          <td class="cat-a1">A1</td>
+          <td class="prod">Ezole</td>
+          <td>513,231</td>
+          <td class="fc">807,428</td>
+          <td class="ach-good">157.3%</td>
+          <td class="ach-good" style="font-weight:700">超標 294,197</td>
+          <td>1,028,550</td>
+          <td class="fc">1,666,527</td>
+          <td class="ach-good">162.0%</td>
+          <td class="ach-good" style="font-weight:700">超標 637,977</td>
+        </tr><tr>
+          <td class="cat-a1">A1</td>
+          <td class="prod">Fute</td>
+          <td>1,548,709</td>
+          <td class="fc">1,482,633</td>
+          <td class="ach-ok">95.7%</td>
+          <td class="gap-neg" style="font-weight:700">66,076</td>
+          <td>3,214,756</td>
+          <td class="fc">2,987,454</td>
+          <td class="ach-ok">92.9%</td>
+          <td class="gap-neg" style="font-weight:700">227,302</td>
+        </tr><tr>
+          <td class="cat-a1">A1</td>
+          <td class="prod">Lote</td>
+          <td>2,277,372</td>
+          <td class="fc">2,073,538</td>
+          <td class="ach-ok">91.0%</td>
+          <td class="gap-neg" style="font-weight:700">203,834</td>
+          <td>4,677,455</td>
+          <td class="fc">4,474,735</td>
+          <td class="ach-ok">95.7%</td>
+          <td class="gap-neg" style="font-weight:700">202,720</td>
+        </tr><tr>
+          <td class="cat-a2">A2</td>
+          <td class="prod">Abimay</td>
+          <td>46,199</td>
+          <td class="fc">38,728</td>
+          <td class="ach-ok">83.8%</td>
+          <td class="gap-neg" style="font-weight:700">7,471</td>
+          <td>92,398</td>
+          <td class="fc">80,955</td>
+          <td class="ach-ok">87.6%</td>
+          <td class="gap-neg" style="font-weight:700">11,443</td>
+        </tr><tr>
+          <td class="cat-a2">A2</td>
+          <td class="prod">Epine</td>
+          <td>435,861</td>
+          <td class="fc">518,024</td>
+          <td class="ach-good">118.9%</td>
+          <td class="ach-good" style="font-weight:700">超標 82,163</td>
+          <td>899,747</td>
+          <td class="fc">1,022,228</td>
+          <td class="ach-good">113.6%</td>
+          <td class="ach-good" style="font-weight:700">超標 122,481</td>
+        </tr><tr>
+          <td class="cat-a2">A2</td>
+          <td class="prod">Pane</td>
+          <td>244,917</td>
+          <td class="fc">292,842</td>
+          <td class="ach-good">119.6%</td>
+          <td class="ach-good" style="font-weight:700">超標 47,925</td>
+          <td>522,875</td>
+          <td class="fc">611,505</td>
+          <td class="ach-good">117.0%</td>
+          <td class="ach-good" style="font-weight:700">超標 88,630</td>
+        </tr><tr>
+          <td class="cat-a2">A2</td>
+          <td class="prod">Slatone</td>
+          <td>177,695</td>
+          <td class="fc">214,972</td>
+          <td class="ach-good">121.0%</td>
+          <td class="ach-good" style="font-weight:700">超標 37,277</td>
+          <td>365,248</td>
+          <td class="fc">526,096</td>
+          <td class="ach-good">144.0%</td>
+          <td class="ach-good" style="font-weight:700">超標 160,848</td>
+        </tr><tr>
+          <td class="cat-a2">A2</td>
+          <td class="prod">Suculin</td>
+          <td>12,958</td>
+          <td class="fc">—</td>
+          <td class="ach-bad">0.0%</td>
+          <td class="gap-neg" style="font-weight:700">12,958</td>
+          <td>25,917</td>
+          <td class="fc">—</td>
+          <td class="ach-bad">0.0%</td>
+          <td class="gap-neg" style="font-weight:700">25,917</td>
+        </tr><tr>
+          <td class="cat-a2">A2</td>
+          <td class="prod">Tonex</td>
+          <td>146,608</td>
+          <td class="fc">140,422</td>
+          <td class="ach-ok">95.8%</td>
+          <td class="gap-neg" style="font-weight:700">6,186</td>
+          <td>293,218</td>
+          <td class="fc">298,218</td>
+          <td class="ach-good">101.7%</td>
+          <td class="ach-good" style="font-weight:700">超標 5,000</td>
+        </tr><tr class="row-sub"><td colspan="2">A1 小計</td>
+          <td>6,017,661</td>
+          <td class="fc">5,642,933</td>
+          <td class="ach-ok">93.8%</td>
+          <td class="gap-neg" style="font-weight:700">374,728</td>
+          <td>12,455,513</td>
+          <td class="fc">12,395,258</td>
+          <td class="ach-ok">99.5%</td>
+          <td class="gap-neg" style="font-weight:700">60,255</td>
+        </tr><tr class="row-sub"><td colspan="2">A2 小計</td>
+          <td>1,064,238</td>
+          <td class="fc">1,204,988</td>
+          <td class="ach-good">113.2%</td>
+          <td class="ach-good" style="font-weight:700">超標 140,750</td>
+          <td>2,199,403</td>
+          <td class="fc">2,539,002</td>
+          <td class="ach-good">115.4%</td>
+          <td class="ach-good" style="font-weight:700">超標 339,599</td>
+        </tr><tr class="row-grand"><td colspan="2">A1+A2 合計</td>
+          <td>7,081,899</td>
+          <td class="fc">6,847,921</td>
+          <td class="ach-ok">96.7%</td>
+          <td class="gap-neg" style="font-weight:700">233,978</td>
+          <td>14,654,916</td>
+          <td class="fc">14,934,260</td>
+          <td class="ach-good">101.9%</td>
+          <td class="ach-good" style="font-weight:700">超標 279,344</td>
+        </tr></tbody>
+    </table>
+  </div>
+  <div class="sec-lbl" style="margin-top:24px;">🔮 6月 Forecast 產品明細</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>類別</th><th>產品</th><th class="fc-hdr">6月目標</th><th class="fc-hdr">預估業績</th><th class="fc-hdr">預估達成率</th></tr></thead>
+      <tbody><tr><td class="cat-a1">A1</td><td class="prod">Bisadyl Supp</td>
+          <td>152,514</td><td class="fc">127,840</td>
+          <td class="fc ach-ok">83.8%</td></tr><tr><td class="cat-a1">A1</td><td class="prod">Cospirit</td>
+          <td>0</td><td class="fc">32,381</td>
+          <td class="fc ach-na">—</td></tr><tr><td class="cat-a1">A1</td><td class="prod">Epine</td>
+          <td>39,339</td><td class="fc">35,377</td>
+          <td class="fc ach-ok">89.9%</td></tr><tr><td class="cat-a1">A1</td><td class="prod">Epram</td>
+          <td>218,312</td><td class="fc">0</td>
+          <td class="fc ach-bad">0.0%</td></tr><tr><td class="cat-a1">A1</td><td class="prod">Exprexa</td>
+          <td>167,407</td><td class="fc">98,630</td>
+          <td class="fc ach-bad">58.9%</td></tr><tr><td class="cat-a1">A1</td><td class="prod">Ezole</td>
+          <td>176,621</td><td class="fc">330,002</td>
+          <td class="fc ach-good">186.8%</td></tr><tr><td class="cat-a1">A1</td><td class="prod">Fute</td>
+          <td>532,957</td><td class="fc">671,309</td>
+          <td class="fc ach-good">126.0%</td></tr><tr><td class="cat-a1">A1</td><td class="prod">Lote</td>
+          <td>783,711</td><td class="fc">820,066</td>
+          <td class="fc ach-good">104.6%</td></tr><tr><td class="cat-a2">A2</td><td class="prod">Abimay</td>
+          <td>15,899</td><td class="fc">0</td>
+          <td class="fc ach-bad">0.0%</td></tr><tr><td class="cat-a2">A2</td><td class="prod">Epine</td>
+          <td>149,993</td><td class="fc">132,273</td>
+          <td class="fc ach-ok">88.2%</td></tr><tr><td class="cat-a2">A2</td><td class="prod">Pane</td>
+          <td>84,283</td><td class="fc">120,792</td>
+          <td class="fc ach-good">143.3%</td></tr><tr><td class="cat-a2">A2</td><td class="prod">Slatone</td>
+          <td>61,151</td><td class="fc">78,640</td>
+          <td class="fc ach-good">128.6%</td></tr><tr><td class="cat-a2">A2</td><td class="prod">Suculin</td>
+          <td>4,459</td><td class="fc">0</td>
+          <td class="fc ach-bad">0.0%</td></tr><tr><td class="cat-a2">A2</td><td class="prod">Tonex</td>
+          <td>50,453</td><td class="fc">53,109</td>
+          <td class="fc ach-good">105.3%</td></tr><tr class="row-grand"><td colspan="2">A1+A2 合計</td>
+      <td>2,437,099</td><td class="fc">2,500,419</td>
+      <td class="fc ach-good">102.6%</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ Hospital drill-down modal ═══ -->
+<div id="modal-hosp" class="modal-overlay" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal">
+    <div class="modal-hdr">
+      <span id="mh-title">醫院詳情</span>
+      <span class="modal-x" onclick="document.getElementById('modal-hosp').classList.remove('open')">✕</span>
+    </div>
+    <div class="modal-body">
+      <div id="mh-stats" class="stats-bar"></div>
+      <div class="modal-filter">
+        <span style="font-weight:700;font-size:12px;color:var(--navy);">篩選：</span>
+        <label><input type="checkbox" id="mhf-up" checked onchange="renderHospModal()"> <span class="tr-up">↑ 成長</span></label>
+        <label><input type="checkbox" id="mhf-fl" checked onchange="renderHospModal()"> <span class="tr-fl">→ 持平</span></label>
+        <label><input type="checkbox" id="mhf-dn" checked onchange="renderHospModal()"> <span class="tr-dn">↓ 衰退</span></label>
+      </div>
+      <div id="mh-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ Product drill-down modal ═══ -->
+<div id="modal-prod" class="modal-overlay" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal">
+    <div class="modal-hdr">
+      <span id="mp-title">產品詳情</span>
+      <span class="modal-x" onclick="document.getElementById('modal-prod').classList.remove('open')">✕</span>
+    </div>
+    <div class="modal-body">
+      <div id="mp-stats" class="stats-bar"></div>
+      <div class="modal-filter">
+        <span style="font-weight:700;font-size:12px;color:var(--navy);">篩選：</span>
+        <label><input type="checkbox" id="mpf-up" checked onchange="renderProdModal()"> <span class="tr-up">↑ 成長</span></label>
+        <label><input type="checkbox" id="mpf-fl" checked onchange="renderProdModal()"> <span class="tr-fl">→ 持平</span></label>
+        <label><input type="checkbox" id="mpf-dn" checked onchange="renderProdModal()"> <span class="tr-dn">↓ 衰退</span></label>
+      </div>
+      <div id="mp-content"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const D = {"hospital_data":[{"name":"北市松德","trend":"持平","yoy":5.6,"slope":7.5,"v2025":183679,"v2026":193993,"v2026_total":969969,"monthly":[206304,153742,220542,109737,183243,184022,185916,162044,286057,146248,280143,86152,140981,206948,224811,159117,238112],"reps":["胡辰翰"]},{"name":"部嘉南療","trend":"成長","yoy":35.9,"slope":-2.0,"v2025":68723,"v2026":93409,"v2026_total":467048,"monthly":[48285,58285,87352,51957,35315,112060,90267,54190,99066,63771,66056,58076,75162,143391,98000,26333,124162],"reps":["方振名"]},{"name":"北市忠孝","trend":"持平","yoy":-13.2,"slope":-34.4,"v2025":104343,"v2026":90575,"v2026_total":452877,"monthly":[93715,93715,117143,187430,62476,195237,70762,84914,42457,148600,70762,84914,155676,99067,99067,99067,0],"reps":["王維逸"]},{"name":"嘉義陽明","trend":"持平","yoy":-10.1,"slope":-11.0,"v2025":92410,"v2026":83097,"v2026_total":415486,"monthly":[68952,68877,84877,73997,166001,120152,95619,104302,54743,118019,104302,49085,99769,102228,63276,90480,59733],"reps":["蔡曜仲"]},{"name":"軍松山807","trend":"成長","yoy":24.4,"slope":-9.8,"v2025":63425,"v2026":78912,"v2026_total":394560,"monthly":[0,106560,50400,50400,54720,62640,40320,64080,51840,74160,42480,100080,61200,100800,86400,146160,0],"reps":["王維逸"]},{"name":"海天醫院","trend":"衰退","yoy":-16.0,"slope":3.3,"v2025":92798,"v2026":77996,"v2026_total":389980,"monthly":[164904,101380,23809,77990,88324,97371,79276,97371,86895,95133,41904,159219,86705,55714,82229,75904,89428],"reps":["胡辰翰"]},{"name":"為恭醫院","trend":"持平","yoy":-3.9,"slope":-19.4,"v2025":79095,"v2026":76040,"v2026_total":380201,"monthly":[129810,77333,56667,91333,72762,61905,80095,96572,78571,59237,86096,58762,157047,15105,93429,47762,66858],"reps":["王立穎"]},{"name":"信安醫院","trend":"成長","yoy":20.9,"slope":-20.8,"v2025":57001,"v2026":68935,"v2026_total":344678,"monthly":[76247,24467,32057,63154,46542,56543,88880,25714,61009,87876,73628,47901,104600,79667,73477,28238,58696],"reps":["蔡曜仲"]},{"name":"部草屯療","trend":"持平","yoy":-8.2,"slope":-0.4,"v2025":70707,"v2026":64945,"v2026_total":324725,"monthly":[51627,50618,0,93952,39800,43409,44237,50600,0,130046,118029,84761,80285,83702,0,79760,80978],"reps":["黃冠瑜"]},{"name":"軍新竹813","trend":"成長","yoy":377.9,"slope":-7.5,"v2025":13082,"v2026":62522,"v2026_total":312611,"monthly":[0,6379,3514,12325,14042,13436,14506,25862,8776,8815,16946,19307,55522,99403,55522,40797,61367],"reps":["王維逸"]},{"name":"中國附醫(急重症)","trend":"成長","yoy":39.9,"slope":-5.9,"v2025":44357,"v2026":62051,"v2026_total":310257,"monthly":[42458,32619,41239,42410,39553,43743,38619,42467,47124,61220,59600,41238,86686,39142,68094,56905,59430],"reps":["黃冠瑜"]},{"name":"台中中山附醫","trend":"持平","yoy":-5.8,"slope":-23.9,"v2025":62255,"v2026":58664,"v2026_total":293321,"monthly":[61906,54953,54953,77735,50820,52325,67732,77732,59275,70780,52323,66532,128905,15409,52589,59542,36876],"reps":["王立穎"]},{"name":"振興醫院","trend":"成長","yoy":61.8,"slope":-10.7,"v2025":35600,"v2026":57596,"v2026_total":287982,"monthly":[26800,12000,24000,12000,12000,68191,12000,40572,40172,49562,61562,68343,89734,30781,68343,49562,49562],"reps":["曾芷澄"]},{"name":"嘉義基督教","trend":"持平","yoy":-0.4,"slope":-2.5,"v2025":50173,"v2026":49988,"v2026_total":249944,"monthly":[74325,34724,49715,48724,35429,51200,37905,65486,45924,32629,74496,51524,45924,53066,50972,67353,32629],"reps":["蔡曜仲"]},{"name":"部台中","trend":"衰退","yoy":-15.7,"slope":1.1,"v2025":58865,"v2026":49651,"v2026_total":248258,"monthly":[70057,61600,63010,58609,59767,51200,65686,48819,63438,51952,46715,65530,46715,46715,48782,66564,39482],"reps":["黃冠瑜"]},{"name":"部嘉義","trend":"成長","yoy":27.7,"slope":-16.6,"v2025":37845,"v2026":48322,"v2026_total":241612,"monthly":[22057,36761,32350,41173,35291,47054,30880,48525,41173,39627,39627,39627,87745,28305,35381,56609,33572],"reps":["蔡曜仲"]},{"name":"慈濟花蓮","trend":"衰退","yoy":-26.6,"slope":30.7,"v2025":64857,"v2026":47599,"v2026_total":237999,"monthly":[93000,48143,62572,83571,9429,65857,75286,53143,93000,53143,70571,70571,12714,40143,52857,52857,79428],"reps":["曾芷澄"]},{"name":"宏恩龍安","trend":"衰退","yoy":-40.5,"slope":-32.5,"v2025":79408,"v2026":47287,"v2026_total":236438,"monthly":[96022,113720,94053,62413,87425,69563,91391,80716,89089,44296,52657,71556,122238,0,49811,37867,26522],"reps":["王立穎"]},{"name":"部屏東","trend":"衰退","yoy":-24.4,"slope":-12.9,"v2025":57984,"v2026":43817,"v2026_total":219085,"monthly":[68477,68477,29410,107544,58820,39067,58820,68477,34239,67086,28305,67086,70761,10476,70762,38781,28305],"reps":["賴政哲"]},{"name":"高市凱旋","trend":"衰退","yoy":-26.1,"slope":-7.1,"v2025":57885,"v2026":42779,"v2026_total":213899,"monthly":[64478,44945,64893,26884,44946,79598,46417,60066,127067,10476,58184,66677,48272,44451,49263,33126,38787],"reps":["賴政哲"]},{"name":"童綜合醫院","trend":"成長","yoy":13.3,"slope":-11.8,"v2025":31886,"v2026":36137,"v2026_total":180687,"monthly":[0,31886,31886,31886,31886,0,31886,31886,31886,31886,31886,0,53143,31886,31886,31886,31886],"reps":["王立穎"]},{"name":"嘉義榮民","trend":"持平","yoy":-11.1,"slope":-10.0,"v2025":38356,"v2026":34110,"v2026_total":170550,"monthly":[34095,34095,34095,0,34095,68190,0,0,34095,34095,0,34095,34110,68220,0,34110,34110],"reps":["蔡曜仲"]},{"name":"宏仁醫院","trend":"衰退","yoy":-20.0,"slope":-12.5,"v2025":37714,"v2026":30171,"v2026_total":150856,"monthly":[0,0,37714,0,37714,0,0,37714,37714,0,0,0,37714,37714,37714,0,37714],"reps":["黃冠瑜"]},{"name":"彰化基督教","trend":"成長","yoy":30.2,"slope":2.9,"v2025":23127,"v2026":30113,"v2026_total":150569,"monthly":[0,0,0,13286,22145,22143,26571,17714,17714,26571,26571,35428,26571,26571,35428,35428,26571],"reps":["黃冠瑜"]},{"name":"悅思身心診所","trend":"持平","yoy":-7.2,"slope":31.9,"v2025":31435,"v2026":29180,"v2026_total":145903,"monthly":[11429,19428,11429,35752,35752,0,22895,14895,63125,0,44486,55162,19428,0,40761,39524,46190],"reps":["曾芷澄"]},{"name":"東元綜合醫院","trend":"成長","yoy":59.9,"slope":-25.1,"v2025":18089,"v2026":28930,"v2026_total":144652,"monthly":[0,18198,0,16797,13368,20972,2743,12152,18198,41616,2400,34451,72172,0,17476,38364,16640],"reps":["王維逸"]},{"name":"高雄榮總","trend":"持平","yoy":1.4,"slope":-2.0,"v2025":26996,"v2026":27377,"v2026_total":136886,"monthly":[22976,22787,11709,30656,26007,37062,33721,22454,33721,22798,30036,30036,18425,33721,33721,36850,14169],"reps":["賴政哲"]},{"name":"阮綜合醫院","trend":"持平","yoy":9.4,"slope":-18.1,"v2025":24555,"v2026":26876,"v2026_total":134382,"monthly":[25905,38858,22667,27524,19429,19429,27524,19429,22667,22667,22667,25905,43715,0,71238,0,19429],"reps":["賴政哲"]},{"name":"部台北","trend":"持平","yoy":-7.6,"slope":-17.9,"v2025":28856,"v2026":26651,"v2026_total":133256,"monthly":[0,0,0,0,0,0,0,0,0,46701,17086,22781,34171,39866,17086,23700,18433],"reps":["王維逸"]},{"name":"維德醫院","trend":"成長","yoy":19.8,"slope":-22.5,"v2025":20789,"v2026":24903,"v2026_total":124517,"monthly":[25693,18070,24642,23949,16898,25941,12796,38815,11609,28676,10966,11419,34796,34535,25928,10482,18776],"reps":["王維逸"]},{"name":"聖馬爾定","trend":"成長","yoy":25.3,"slope":-9.2,"v2025":19263,"v2026":24133,"v2026_total":120667,"monthly":[20343,20343,0,20343,20343,20343,15257,15114,15114,30228,19354,15114,38295,4846,36891,22052,18583],"reps":["蔡曜仲"]},{"name":"員郭醫院","trend":"持平","yoy":-3.4,"slope":-7.9,"v2025":24800,"v2026":23954,"v2026_total":119773,"monthly":[0,32641,17903,30925,34470,8229,31832,43847,15120,17102,20371,20364,41254,20845,0,30915,26759],"reps":["黃冠瑜"]},{"name":"常春醫院","trend":"持平","yoy":8.0,"slope":-33.3,"v2025":20952,"v2026":22628,"v2026_total":113142,"monthly":[0,18857,18857,18857,18857,18857,18857,18857,0,0,37714,18857,37714,37714,0,37714,0],"reps":["黃冠瑜"]},{"name":"部彰化","trend":"持平","yoy":-1.0,"slope":22.5,"v2025":21172,"v2026":20952,"v2026_total":104760,"monthly":[0,9657,9657,38628,28972,14486,19314,19314,19314,20952,31428,0,10476,20952,26190,5238,41904],"reps":["黃冠瑜"]},{"name":"部樂生療","trend":"持平","yoy":0.0,"slope":-17.5,"v2025":20712,"v2026":20712,"v2026_total":103562,"monthly":[25890,25890,25890,25890,10356,15534,20712,15534,46603,10356,10356,15534,15534,41426,20712,15534,10356],"reps":["王維逸"]},{"name":"軍北投818","trend":"衰退","yoy":-23.6,"slope":-36.7,"v2025":26140,"v2026":19980,"v2026_total":99902,"monthly":[43734,0,31523,3036,31881,26724,26262,12434,26719,50234,3795,31198,62970,0,0,21165,15767],"reps":["王維逸"]},{"name":"埔里基督教","trend":"衰退","yoy":-20.8,"slope":0.1,"v2025":24911,"v2026":19721,"v2026_total":98609,"monthly":[22419,41591,18286,21935,23067,23877,44957,0,21258,14005,25349,17286,26509,6253,28495,15138,22214],"reps":["黃冠瑜"]},{"name":"李綜合大甲","trend":"持平","yoy":-11.9,"slope":0.1,"v2025":22046,"v2026":19431,"v2026_total":97155,"monthly":[17602,10846,25920,7317,14234,21059,16332,14690,84032,8677,18241,25603,12727,28459,11165,35514,9290],"reps":["王立穎"]},{"name":"李綜合苑裡","trend":"成長","yoy":19.7,"slope":-23.7,"v2025":15896,"v2026":19033,"v2026_total":95168,"monthly":[31821,7197,13929,3029,15915,25513,9299,21848,27903,8698,9259,16343,39649,12712,14600,9578,18629],"reps":["王立穎"]},{"name":"屏東榮總龍泉分院","trend":"衰退","yoy":-37.9,"slope":22.2,"v2025":29092,"v2026":18059,"v2026_total":90299,"monthly":[37120,27258,30633,16092,19396,30834,22776,21063,39705,20058,74091,10086,14724,4210,34481,0,36884],"reps":["賴政哲"]},{"name":"聖功醫院","trend":"衰退","yoy":-15.1,"slope":-37.8,"v2025":21193,"v2026":17990,"v2026_total":89951,"monthly":[36200,15885,21456,18171,17857,22743,22456,19571,19457,24000,16599,19923,35571,12742,32429,2571,6638],"reps":["賴政哲"]},{"name":"部台南","trend":"持平","yoy":-5.5,"slope":-2.9,"v2025":18850,"v2026":17809,"v2026_total":89048,"monthly":[19314,19314,14486,24143,19314,24143,14486,24143,14486,15715,20952,15715,15715,20952,15715,26190,10476],"reps":["方振名"]},{"name":"麻豆新樓","trend":"持平","yoy":-0.2,"slope":-17.2,"v2025":17013,"v2026":16971,"v2026_total":84856,"monthly":[17703,22583,9760,22343,22057,17257,17114,21914,4800,21914,17114,9600,39028,0,17114,8480,20234],"reps":["方振名"]},{"name":"輔大附醫","trend":"持平","yoy":-13.9,"slope":5.6,"v2025":19315,"v2026":16628,"v2026_total":83142,"monthly":[18476,18476,18476,18476,18476,18476,18476,18476,0,18476,27714,18476,18476,9238,18476,18476,18476],"reps":["王維逸"]},{"name":"台北台安","trend":"成長","yoy":16.9,"slope":8.7,"v2025":14055,"v2026":16428,"v2026_total":82142,"monthly":[10952,15333,13143,14238,10952,14238,14786,13690,15333,13143,16429,16429,16429,10952,18619,14238,21904],"reps":["王維逸"]},{"name":"屏東榮總","trend":"成長","yoy":50.6,"slope":13.0,"v2025":9511,"v2026":14324,"v2026_total":71624,"monthly":[1126,6847,9186,4520,5485,8939,6611,8567,10969,17430,12670,21791,15786,0,22843,15786,17209],"reps":["賴政哲"]},{"name":"宜蘭仁愛","trend":"成長","yoy":24.7,"slope":-10.8,"v2025":11069,"v2026":13800,"v2026_total":69002,"monthly":[11943,7429,8229,19772,8229,7429,11943,11943,15657,8229,8229,13800,13800,19372,11943,15658,8229],"reps":["胡辰翰"]},{"name":"北市關渡","trend":"持平","yoy":-0.8,"slope":-6.6,"v2025":13879,"v2026":13772,"v2026_total":68862,"monthly":[3345,3345,6690,15522,10915,18678,14297,26514,10990,21980,18751,15524,18174,5857,20801,14944,9086],"reps":["曾芷澄"]},{"name":"彰濱秀傳","trend":"衰退","yoy":-28.9,"slope":-82.1,"v2025":18712,"v2026":13306,"v2026_total":66533,"monthly":[21386,0,0,28514,0,28514,0,14257,14257,14257,14257,14257,42771,23762,0,0,0],"reps":["黃冠瑜"]},{"name":"高市民生","trend":"成長","yoy":40.9,"slope":-18.4,"v2025":8494,"v2026":11966,"v2026_total":59830,"monthly":[9239,3076,15256,5654,7124,11952,8597,7124,14704,3570,0,7139,12382,14156,24868,0,8424],"reps":["賴政哲"]},{"name":"奇美永康","trend":"持平","yoy":-1.5,"slope":-0.0,"v2025":12124,"v2026":11943,"v2026_total":59719,"monthly":[13028,6514,13028,10856,16284,8143,16287,12487,10858,10858,10858,16287,10858,10858,16287,10858,10858],"reps":["方振名"]},{"name":"部新營","trend":"持平","yoy":-10.1,"slope":-11.9,"v2025":13276,"v2026":11939,"v2026_total":59697,"monthly":[26295,3714,7428,19641,11839,15971,9983,16668,10369,11888,13257,12264,8019,24342,10260,8019,9057],"reps":["方振名"]},{"name":"慶昇醫院","trend":"成長","yoy":43.9,"slope":-16.1,"v2025":8049,"v2026":11580,"v2026_total":57904,"monthly":[6733,3638,10371,9333,11962,5981,9333,8610,12685,5981,8610,3352,24647,2629,9333,9333,11962],"reps":["蔡曜仲"]},{"name":"中國新竹","trend":"成長","yoy":60.4,"slope":22.9,"v2025":7132,"v2026":11439,"v2026_total":57199,"monthly":[2095,3143,0,4952,2096,6000,5067,10019,8095,12990,12000,12000,6000,12114,7924,12000,19161],"reps":["王維逸"]},{"name":"景美醫院","trend":"持平","yoy":-14.1,"slope":-13.2,"v2025":13273,"v2026":11407,"v2026_total":57036,"monthly":[15818,9076,5169,13676,11715,4791,24323,0,15810,0,19087,0,20849,6305,4095,18615,7172],"reps":["王維逸"]},{"name":"部八里療","trend":"持平","yoy":4.1,"slope":24.6,"v2025":10929,"v2026":11380,"v2026_total":56901,"monthly":[15539,0,1470,12598,7352,7352,9657,7352,16174,17828,7352,17552,7076,10476,4245,17552,17552],"reps":["曾芷澄"]},{"name":"北市忠孝(信義門診)","trend":"持平","yoy":2.6,"slope":-31.2,"v2025":11038,"v2026":11321,"v2026_total":56609,"monthly":[0,0,0,0,0,0,11322,14152,0,8491,7076,14152,21228,14152,0,21229,0],"reps":["王維逸"]},{"name":"門諾醫院","trend":"成長","yoy":53.7,"slope":-11.0,"v2025":7131,"v2026":10961,"v2026_total":54807,"monthly":[2621,7403,0,10024,7403,0,7403,9970,3931,11280,7349,3931,11280,16522,6552,13901,6552],"reps":["曾芷澄"]},{"name":"灣橋榮民","trend":"持平","yoy":0.6,"slope":-34.4,"v2025":10848,"v2026":10913,"v2026_total":54569,"monthly":[6819,6819,13638,17047,0,17047,6819,10228,6819,6819,13638,13638,23873,0,20464,10232,0],"reps":["蔡曜仲"]},{"name":"宜蘭員山","trend":"持平","yoy":-13.4,"slope":3.6,"v2025":12006,"v2026":10400,"v2026_total":52001,"monthly":[11143,7429,11143,11543,18572,0,11143,19372,0,7429,11143,11143,11143,11143,0,22286,7429],"reps":["胡辰翰"]},{"name":"大千南勢","trend":"持平","yoy":-6.7,"slope":-40.5,"v2025":10285,"v2026":9600,"v2026_total":48000,"monthly":[0,0,13714,13714,0,16000,0,2286,0,0,13714,2286,13714,16000,16000,0,2286],"reps":["王立穎"]},{"name":"部朴子","trend":"成長","yoy":31.6,"slope":-7.4,"v2025":7262,"v2026":9554,"v2026_total":47773,"monthly":[12905,2019,8868,3581,8410,9305,3581,9305,3581,10115,6585,8895,11824,13612,4877,4711,12749],"reps":["方振名"]},{"name":"台中榮總","trend":"衰退","yoy":-33.7,"slope":7.1,"v2025":14401,"v2026":9550,"v2026_total":47754,"monthly":[13644,0,13644,6822,0,13644,13644,17054,20466,0,17054,13644,0,20466,13644,0,13644],"reps":["王立穎"]},{"name":"黎明健康藥局(光中身心診所)","trend":"衰退","yoy":-29.2,"slope":9.3,"v2025":13214,"v2026":9352,"v2026_total":46762,"monthly":[20476,0,0,22381,0,0,4286,0,0,5714,0,0,0,19047,0,27715,0],"reps":["胡辰翰"]},{"name":"部旗山","trend":"成長","yoy":228.0,"slope":-16.5,"v2025":2848,"v2026":9340,"v2026_total":46702,"monthly":[0,0,0,0,0,0,0,0,0,2848,0,0,0,15378,31324,0,0],"reps":["賴政哲"]},{"name":"中國北港","trend":"成長","yoy":116.0,"slope":-26.1,"v2025":4239,"v2026":9158,"v2026_total":45791,"monthly":[4952,2971,3143,2971,0,0,0,5124,1981,4952,7105,4952,19924,7924,0,12000,5943],"reps":["蔡曜仲"]},{"name":"台南新樓","trend":"持平","yoy":-3.5,"slope":-5.9,"v2025":9364,"v2026":9040,"v2026_total":45200,"monthly":[10175,10590,5295,11810,6705,6705,6610,13220,6610,13220,13220,8210,17324,0,10020,6423,11433],"reps":["方振名"]},{"name":"美德醫院","trend":"衰退","yoy":-39.3,"slope":-13.3,"v2025":14521,"v2026":8809,"v2026_total":44048,"monthly":[25584,0,8952,21424,8952,18962,19405,0,11442,0,11682,4286,11806,12115,5048,6127,8952],"reps":["王立穎"]},{"name":"宏仁診所","trend":"衰退","yoy":-59.3,"slope":-5.0,"v2025":20508,"v2026":8343,"v2026_total":41715,"monthly":[19810,0,0,0,0,21905,0,0,19810,0,0,0,21905,0,0,0,19810],"reps":["王立穎"]},{"name":"蘇澳榮民","trend":"持平","yoy":-4.4,"slope":-11.8,"v2025":8653,"v2026":8274,"v2026_total":41370,"monthly":[9735,0,7301,14603,0,4868,4868,7301,9735,9735,9735,0,12168,14601,0,0,14601],"reps":["胡辰翰"]},{"name":"東華醫院","trend":"衰退","yoy":-60.0,"slope":-100.0,"v2025":18857,"v2026":7542,"v2026_total":37714,"monthly":[0,0,0,0,0,0,18857,0,0,0,18857,18857,37714,0,0,0,0],"reps":["黃冠瑜"]},{"name":"輔英醫院","trend":"衰退","yoy":-17.5,"slope":0.0,"v2025":9142,"v2026":7542,"v2026_total":37710,"monthly":[7333,17809,10476,5238,13619,0,8380,8380,8380,8380,4190,8380,8380,8380,4190,8380,8380],"reps":["賴政哲"]},{"name":"軍桃園804","trend":"衰退","yoy":-34.9,"slope":16.3,"v2025":10918,"v2026":7108,"v2026_total":35543,"monthly":[10609,19595,0,15874,0,10609,7162,0,9602,0,4297,9602,9602,0,5729,9602,10610],"reps":["王維逸"]},{"name":"部恆春","trend":"持平","yoy":-3.0,"slope":-60.0,"v2025":7296,"v2026":7076,"v2026_total":35380,"monthly":[7352,7352,7352,0,7352,7352,7352,7352,7352,7076,0,7076,7076,28304,0,0,0],"reps":["賴政哲"]},{"name":"市立安南","trend":"衰退","yoy":-46.2,"slope":-14.3,"v2025":12876,"v2026":6933,"v2026_total":34666,"monthly":[9905,19810,14857,0,9905,14857,9905,19810,9905,9905,0,9905,9905,9905,0,9904,4952],"reps":["方振名"]},{"name":"部花蓮","trend":"持平","yoy":-12.5,"slope":-3.0,"v2025":7797,"v2026":6820,"v2026_total":34101,"monthly":[5638,14095,5638,7343,12238,7343,9790,4895,4895,12399,4134,5167,8266,8267,0,12401,5167],"reps":["曾芷澄"]},{"name":"台東聖母","trend":"衰退","yoy":-40.7,"slope":-76.7,"v2025":11408,"v2026":6760,"v2026_total":33804,"monthly":[13718,0,11185,0,10365,4381,14134,4013,17778,5810,16945,15753,18051,15753,0,0,0],"reps":["賴政哲"]},{"name":"宏慈療養院","trend":"衰退","yoy":-46.3,"slope":-15.9,"v2025":11059,"v2026":5943,"v2026_total":29715,"monthly":[20134,3619,3619,20477,16515,7619,13048,7086,0,14858,0,3619,0,13048,13048,3619,0],"reps":["曾芷澄"]},{"name":"安心醫院","trend":"衰退","yoy":-27.3,"slope":-43.8,"v2025":7962,"v2026":5790,"v2026_total":28952,"monthly":[8686,0,0,0,0,0,0,7238,0,0,0,0,18095,0,0,10857,0],"reps":["蔡曜仲"]},{"name":"北醫萬芳","trend":"成長","yoy":null,"slope":100.0,"v2025":0,"v2026":5600,"v2026_total":28000,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,28000],"reps":["王維逸"]},{"name":"埔里榮民","trend":"衰退","yoy":-30.0,"slope":-12.5,"v2025":7796,"v2026":5457,"v2026_total":27288,"monthly":[13644,0,0,6822,0,6822,6822,6822,0,6822,6822,0,13644,0,0,6822,6822],"reps":["黃冠瑜"]},{"name":"慈濟玉里","trend":"衰退","yoy":-33.0,"slope":-20.2,"v2025":7871,"v2026":5274,"v2026_total":26371,"monthly":[7086,0,0,5114,8857,5314,6885,10628,0,12199,0,6885,5314,7086,6885,7086,0],"reps":["曾芷澄"]},{"name":"台南榮民","trend":"衰退","yoy":-34.3,"slope":-50.0,"v2025":7850,"v2026":5159,"v2026_total":25795,"monthly":[0,3840,0,11055,7370,0,11055,7370,7370,7370,0,7370,7370,11055,7370,0,0],"reps":["方振名"]},{"name":"員榮醫院","trend":"成長","yoy":10.8,"slope":-16.7,"v2025":4591,"v2026":5085,"v2026_total":25428,"monthly":[4238,4238,8476,4238,4238,4238,4238,4238,4238,4238,4238,4238,8476,4238,4238,4238,4238],"reps":["黃冠瑜"]},{"name":"北市仁愛","trend":"成長","yoy":84.7,"slope":66.8,"v2025":2663,"v2026":4920,"v2026_total":24601,"monthly":[4343,3257,0,0,0,2019,0,1817,2726,0,1817,0,2726,0,2726,0,19149],"reps":["王維逸"]},{"name":"宏濟醫院","trend":"衰退","yoy":-54.9,"slope":-12.1,"v2025":10681,"v2026":4819,"v2026_total":24096,"monthly":[0,8143,7086,0,10515,6524,10629,8143,3810,27524,0,13762,0,13048,3810,7238,0],"reps":["曾芷澄"]},{"name":"弘大醫院","trend":"衰退","yoy":-43.1,"slope":34.9,"v2025":7779,"v2026":4428,"v2026_total":22144,"monthly":[0,11132,0,6637,6637,10649,2202,8839,6637,0,9548,7738,0,4435,4435,6637,6637],"reps":["王立穎"]},{"name":"長安醫院","trend":"持平","yoy":-13.2,"slope":-11.8,"v2025":5035,"v2026":4371,"v2026_total":21857,"monthly":[6428,3857,3857,3857,3857,7714,3857,3857,7714,3857,3857,7714,6429,3857,3857,3857,3857],"reps":["王立穎"]},{"name":"軍花蓮805","trend":"衰退","yoy":-34.5,"slope":-25.0,"v2025":6483,"v2026":4244,"v2026_total":21220,"monthly":[5305,10610,5305,0,5305,5305,5305,5305,0,10610,5305,0,5305,5305,5305,5305,0],"reps":["曾芷澄"]},{"name":"彰化秀傳","trend":"衰退","yoy":-20.0,"slope":-0.0,"v2025":4752,"v2026":3801,"v2026_total":19008,"monthly":[0,0,4752,4752,0,4752,4752,0,4752,4752,0,4752,4752,4752,0,4752,4752],"reps":["黃冠瑜"]},{"name":"北醫雙和","trend":"成長","yoy":null,"slope":100.0,"v2025":0,"v2026":3733,"v2026_total":18667,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18667],"reps":["胡辰翰"]},{"name":"盧亞人醫院","trend":"衰退","yoy":-55.9,"slope":-58.9,"v2025":8264,"v2026":3643,"v2026_total":18218,"monthly":[8282,10506,3143,10506,3619,16457,0,17320,8282,3619,5314,3866,10962,1695,3390,2171,0],"reps":["蔡曜仲"]},{"name":"光田向上","trend":"衰退","yoy":-69.2,"slope":60.0,"v2025":11452,"v2026":3524,"v2026_total":17620,"monthly":[10571,0,0,14095,0,0,10571,10571,0,0,0,0,0,0,3524,7048,7048],"reps":["王立穎"]},{"name":"奇美柳營","trend":"持平","yoy":4.2,"slope":0.0,"v2025":2813,"v2026":2932,"v2026_total":14660,"monthly":[1629,3258,1629,3256,1628,3257,3258,1629,4887,0,3258,3258,4886,0,3258,3258,3258],"reps":["方振名"]},{"name":"員榮員生","trend":"成長","yoy":27.5,"slope":5.9,"v2025":2260,"v2026":2881,"v2026_total":14409,"monthly":[0,2543,1695,1695,1695,2543,0,2543,2543,0,2543,2543,3390,0,5086,3390,2543],"reps":["黃冠瑜"]},{"name":"天晟醫院(天成生醫)","trend":"衰退","yoy":-41.0,"slope":-62.8,"v2025":4857,"v2026":2866,"v2026_total":14333,"monthly":[10667,6667,0,0,1667,0,5000,3333,0,5000,1667,0,11666,0,0,0,2667],"reps":["王維逸"]},{"name":"維康-信光藥局(新光醫院)","trend":"衰退","yoy":-35.0,"slope":-24.2,"v2025":4252,"v2026":2764,"v2026_total":13822,"monthly":[0,0,0,0,3402,3402,0,0,0,5102,5102,0,3402,3402,3509,3509,0],"reps":["曾芷澄"]},{"name":"大千醫院","trend":"衰退","yoy":-72.3,"slope":100.0,"v2025":9904,"v2026":2742,"v2026_total":13714,"monthly":[0,2286,0,0,0,0,0,13714,13714,0,0,0,0,0,0,0,13714],"reps":["王立穎"]},{"name":"員山榮民","trend":"衰退","yoy":-35.8,"slope":-4.5,"v2025":4171,"v2026":2676,"v2026_total":13383,"monthly":[4866,0,4868,2433,0,4867,0,4867,0,0,3650,3650,6083,0,0,3650,3650],"reps":["胡辰翰"]},{"name":"奇美佳里","trend":"成長","yoy":10.0,"slope":4.6,"v2025":2171,"v2026":2389,"v2026_total":11945,"monthly":[3255,1085,2170,2172,1086,2172,2172,2172,2172,3258,2172,2172,2172,2171,2172,3258,2172],"reps":["方振名"]},{"name":"台東基督教","trend":"衰退","yoy":-64.2,"slope":-88.8,"v2025":6164,"v2026":2209,"v2026_total":11048,"monthly":[7238,0,8190,6286,2476,5333,12571,2476,8190,6286,6286,2476,8572,2476,0,0,0],"reps":["賴政哲"]},{"name":"屏東榮總榮譽之家","trend":"持平","yoy":-13.4,"slope":-30.7,"v2025":2346,"v2026":2033,"v2026_total":10166,"monthly":[2253,2253,2253,2253,2253,3379,2253,2253,2253,2253,2253,2253,2830,2830,2253,2253,0],"reps":["賴政哲"]},{"name":"天祥醫院(天成生醫)","trend":"衰退","yoy":-28.6,"slope":-70.0,"v2025":2333,"v2026":1666,"v2026_total":8334,"monthly":[0,0,3333,0,0,0,1667,0,0,3333,1000,0,6667,0,0,1667,0],"reps":["王維逸"]},{"name":"佑民醫院","trend":"衰退","yoy":-71.2,"slope":25.0,"v2025":5762,"v2026":1659,"v2026_total":8296,"monthly":[10371,5186,0,5186,5186,5186,5186,0,5186,5186,0,5186,0,2074,2074,2074,2074],"reps":["黃冠瑜"]},{"name":"員林郭醫院大村","trend":"衰退","yoy":-76.0,"slope":-0.0,"v2025":6148,"v2026":1475,"v2026_total":7378,"monthly":[0,0,3690,0,7378,0,0,0,0,7378,0,0,0,0,7378,0,0],"reps":["黃冠瑜"]},{"name":"桃園榮民","trend":"成長","yoy":null,"slope":-50.0,"v2025":0,"v2026":1282,"v2026_total":6411,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,6411,0,0,0],"reps":["王維逸"]},{"name":"和信治癌","trend":"衰退","yoy":-52.0,"slope":0.0,"v2025":2286,"v2026":1097,"v2026_total":5486,"monthly":[2286,0,0,2286,0,2286,0,0,0,2286,0,0,2743,0,0,0,2743],"reps":["曾芷澄"]},{"name":"北市陽明","trend":"成長","yoy":null,"slope":100.0,"v2025":0,"v2026":1095,"v2026_total":5476,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5476],"reps":["曾芷澄"]},{"name":"聯新-聯新","trend":"衰退","yoy":-29.4,"slope":-8.3,"v2025":1456,"v2026":1028,"v2026_total":5142,"monthly":[1714,857,857,1714,857,1714,0,1714,1714,1714,0,1714,1714,0,1714,857,857],"reps":["王維逸"]},{"name":"安心藥局(平和身心診所)","trend":"成長","yoy":null,"slope":-73.6,"v2025":0,"v2026":1017,"v2026_total":5085,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,2400,2685,0,0,0],"reps":["胡辰翰"]},{"name":"新北台安","trend":"衰退","yoy":-80.0,"slope":100.0,"v2025":5000,"v2026":1000,"v2026_total":5000,"monthly":[5000,0,0,0,0,0,0,0,0,0,5000,0,0,0,0,0,5000],"reps":["王維逸"]},{"name":"北醫","trend":"成長","yoy":null,"slope":100.0,"v2025":0,"v2026":933,"v2026_total":4667,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4667],"reps":["胡辰翰"]},{"name":"天成醫院(天成生醫)","trend":"衰退","yoy":-59.0,"slope":57.1,"v2025":2277,"v2026":933,"v2026_total":4666,"monthly":[2000,1000,2000,0,3333,0,0,2000,0,3333,0,0,0,1333,0,0,3333],"reps":["王維逸"]},{"name":"宏恩台中","trend":"衰退","yoy":-83.0,"slope":-100.0,"v2025":4750,"v2026":806,"v2026_total":4032,"monthly":[0,5828,5828,0,4032,0,0,0,4032,0,4032,0,4032,0,0,0,0],"reps":["王立穎"]},{"name":"慈祐醫院","trend":"衰退","yoy":-80.0,"slope":-50.0,"v2025":3810,"v2026":762,"v2026_total":3810,"monthly":[0,0,0,0,0,0,0,0,0,0,3810,0,0,3810,0,0,0],"reps":["王立穎"]},{"name":"恆春基督教","trend":"衰退","yoy":-91.8,"slope":100.0,"v2025":5579,"v2026":457,"v2026_total":2286,"monthly":[4095,4095,4095,10476,2286,7200,4914,6381,12285,2286,6552,2286,0,0,0,0,2286],"reps":["賴政哲"]},{"name":"李綜合順安","trend":"衰退","yoy":-63.2,"slope":67.6,"v2025":867,"v2026":319,"v2026_total":1595,"monthly":[0,562,0,0,0,1071,0,0,1071,0,562,1071,0,0,0,1033,562],"reps":["王立穎"]},{"name":"老人復健綜合醫院","trend":"衰退","yoy":-94.8,"slope":50.0,"v2025":4047,"v2026":209,"v2026_total":1048,"monthly":[0,0,0,0,0,0,0,0,6000,0,0,2095,0,0,0,1048,0],"reps":["黃冠瑜"]},{"name":"聯新-平鎮延平藥局","trend":"成長","yoy":null,"slope":-50.0,"v2025":0,"v2026":171,"v2026_total":857,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,857,0,0,0],"reps":["王維逸"]},{"name":"小港安泰","trend":"衰退","yoy":-100.0,"slope":0,"v2025":1771,"v2026":0,"v2026_total":0,"monthly":[0,1771,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"reps":[]},{"name":"神農養生藥局(開蘭安心診所)","trend":"衰退","yoy":-100.0,"slope":0,"v2025":17066,"v2026":0,"v2026_total":0,"monthly":[12800,0,0,25600,0,12800,0,0,0,0,0,0,0,0,0,0,0],"reps":[]},{"name":"竹山秀傳","trend":"衰退","yoy":-100.0,"slope":0,"v2025":1352,"v2026":0,"v2026_total":0,"monthly":[1352,0,0,0,0,1352,1352,0,0,0,0,0,0,0,0,0,0],"reps":[]},{"name":"維康信光藥局(新光醫院)","trend":"衰退","yoy":-100.0,"slope":0,"v2025":4942,"v2026":0,"v2026_total":0,"monthly":[4942,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"reps":[]},{"name":"鳳林榮民","trend":"衰退","yoy":-100.0,"slope":0,"v2025":1859,"v2026":0,"v2026_total":0,"monthly":[0,0,0,0,0,0,0,0,0,0,0,1859,0,0,0,0,0],"reps":[]}],"product_data":[{"name":"Lote","cat":"A1","trend":"持平","yoy":-3.3,"slope":-12.2,"v2025":756023,"v2026":730933,"v2026_total":3654669,"monthly":[805947,612983,643216,783223,683938,802744,754089,708641,962391,743521,780277,791307,1045921,652609,702667,653014,600458]},{"name":"Fute","cat":"A1","trend":"持平","yoy":-6.8,"slope":-5.2,"v2025":497785,"v2026":464163,"v2026_total":2320817,"monthly":[600936,432510,476355,574054,326681,650197,470577,451817,524144,465429,509093,491634,497464,540284,471745,327494,483830]},{"name":"Ezole","cat":"A1","trend":"成長","yoy":75.7,"slope":-5.6,"v2025":152824,"v2026":268537,"v2026_total":1342687,"monthly":[118113,134150,101991,127570,198332,150260,167068,120901,123700,213281,214001,164529,259012,367808,232279,232184,251404]},{"name":"Epram","cat":"A1","trend":"持平","yoy":2.5,"slope":-9.8,"v2025":234755,"v2026":240719,"v2026_total":1203597,"monthly":[216773,200255,197172,246913,226755,194730,245544,279462,227828,277715,263266,240651,353298,150301,275399,227586,197013]},{"name":"Epine","cat":"A2","trend":"成長","yoy":18.7,"slope":2.5,"v2025":183496,"v2026":217724,"v2026_total":1088623,"monthly":[214604,158884,154431,186426,179865,165411,180940,201117,161853,223399,203514,171518,240108,202481,173850,206573,265611]},{"name":"Bisadyl Supp","cat":"A1","trend":"成長","yoy":11.5,"slope":-27.5,"v2025":163219,"v2026":181927,"v2026_total":909638,"monthly":[167034,133307,199539,147916,165608,158775,153686,177773,166358,111455,209036,168151,350290,183210,116386,135546,124206]},{"name":"Exprexa","cat":"A1","trend":"衰退","yoy":-26.5,"slope":-14.1,"v2025":143683,"v2026":105579,"v2026_total":527895,"monthly":[230040,168808,65933,131226,139129,122368,176907,163201,136417,136475,62397,191300,202305,26208,103888,109467,86027]},{"name":"Pane","cat":"A2","trend":"成長","yoy":14.1,"slope":-13.4,"v2025":89611,"v2026":102285,"v2026_total":511426,"monthly":[53596,140042,80385,90966,65076,96060,66981,96033,117981,93212,59388,115614,87448,144816,107112,161694,10356]},{"name":"Slatone","cat":"A2","trend":"成長","yoy":50.3,"slope":-12.6,"v2025":59532,"v2026":89491,"v2026_total":447456,"monthly":[35762,63448,45790,36696,41267,75544,40371,53448,68476,84029,71772,97790,146249,31399,133476,61189,75143]},{"name":"Tonex","cat":"A2","trend":"持平","yoy":1.7,"slope":-11.8,"v2025":48281,"v2026":49083,"v2026_total":245416,"monthly":[19254,34748,46429,62414,60389,41613,55776,65495,49368,51524,49337,43030,59544,49493,49066,63740,23573]},{"name":"Cospirit","cat":"A1","trend":"成長","yoy":24.7,"slope":-30.6,"v2025":22313,"v2026":27834,"v2026_total":139174,"monthly":[24429,0,16286,28038,16190,24286,16190,16190,26126,32381,32381,12952,50412,32381,32381,0,24000]},{"name":"Abimay","cat":"A2","trend":"持平","yoy":0.1,"slope":-14.8,"v2025":16523,"v2026":16540,"v2026_total":82702,"monthly":[8520,9987,4993,7000,38974,19467,0,32493,3500,4867,42226,9733,37360,0,4867,30747,9728]},{"name":"Suculin","cat":"A2","trend":"衰退","yoy":-100.0,"slope":0,"v2025":17066,"v2026":0,"v2026_total":0,"monthly":[12800,0,0,25600,0,12800,0,0,0,0,0,0,0,0,0,0,0]}],"hosp_prods":{"中國北港":[{"prod":"Lote","trend":"成長","yoy":131.7,"v2025":3590,"v2026":8320,"v2026_total":41601,"monthly":[4952,2971,0,2971,0,0,0,1981,1981,4952,3962,4952,17829,7924,0,9905,5943]},{"prod":"Fute","trend":"衰退","yoy":-73.3,"v2025":3143,"v2026":838,"v2026_total":4190,"monthly":[0,0,3143,0,0,0,0,3143,0,0,3143,0,2095,0,0,2095,0]}],"中國新竹":[{"prod":"Lote","trend":"成長","yoy":23.5,"v2025":7056,"v2026":8716,"v2026_total":43581,"monthly":[0,0,0,4952,0,4952,2971,7923,4952,10895,9905,9905,4952,7924,7924,9905,12876]},{"prod":"Fute","trend":"成長","yoy":23.8,"v2025":2200,"v2026":2723,"v2026_total":13618,"monthly":[2095,3143,0,0,2096,1048,2096,2096,3143,2095,2095,2095,1048,4190,0,2095,6285]}],"中國附醫(急重症)":[{"prod":"Lote","trend":"成長","yoy":46.8,"v2025":35492,"v2026":52099,"v2026_total":260498,"monthly":[36648,24762,29715,36648,31696,31696,29715,35658,36648,46553,56457,29714,77258,29714,54476,39620,59430]},{"prod":"Fute","trend":"成長","yoy":12.3,"v2025":8865,"v2026":9951,"v2026_total":49759,"monthly":[5810,7857,11524,5762,7857,12047,8904,6809,10476,14667,3143,11524,9428,9428,13618,17285,0]}],"佑民醫院":[{"prod":"Lote","trend":"衰退","yoy":-71.2,"v2025":5762,"v2026":1659,"v2026_total":8296,"monthly":[10371,5186,0,5186,5186,5186,5186,0,5186,5186,0,5186,0,2074,2074,2074,2074]}],"信安醫院":[{"prod":"Cospirit","trend":"成長","yoy":26.0,"v2025":21805,"v2026":27466,"v2026_total":137333,"monthly":[24429,0,16286,24286,16190,24286,16190,16190,24285,32381,32381,12952,48571,32381,32381,0,24000]},{"prod":"Epine","trend":"成長","yoy":33.8,"v2025":11709,"v2026":15666,"v2026_total":78333,"monthly":[12381,0,7619,6667,6666,8571,15476,9524,8572,23333,6666,23333,12381,20952,14762,13571,16667]},{"prod":"Ezole","trend":"衰退","yoy":-27.7,"v2025":15153,"v2026":10961,"v2026_total":54809,"monthly":[21667,13000,0,12714,8476,8476,21190,0,16952,16952,16952,0,16952,12714,12714,0,12429]},{"prod":"Exprexa","trend":"衰退","yoy":-16.4,"v2025":11032,"v2026":9226,"v2026_total":46134,"monthly":[13760,11467,0,11467,11200,11200,19867,0,11200,11200,5600,3360,14667,5600,5600,14667,5600]},{"prod":"Fute","trend":"持平","yoy":-13.8,"v2025":6516,"v2026":5613,"v2026_total":28069,"monthly":[4010,0,4010,8020,4010,4010,12029,0,0,4010,12029,0,12029,8020,8020,0,0]},{"prod":"Tonex","trend":"衰退","yoy":-100.0,"v2025":5508,"v2026":0,"v2026_total":0,"monthly":[0,0,4142,0,0,0,4128,0,0,0,0,8256,0,0,0,0,0]}],"光田向上":[{"prod":"Fute","trend":"衰退","yoy":-69.2,"v2025":11452,"v2026":3524,"v2026_total":17620,"monthly":[10571,0,0,14095,0,0,10571,10571,0,0,0,0,0,0,3524,7048,7048]}],"北市仁愛":[{"prod":"Epine","trend":"成長","yoy":null,"v2025":0,"v2026":3285,"v2026_total":16429,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16429]},{"prod":"Ezole","trend":"衰退","yoy":-38.6,"v2025":2663,"v2026":1634,"v2026_total":8172,"monthly":[4343,3257,0,0,0,2019,0,1817,2726,0,1817,0,2726,0,2726,0,2720]}],"北市忠孝":[{"prod":"Lote","trend":"持平","yoy":-13.2,"v2025":104343,"v2026":90575,"v2026_total":452877,"monthly":[93715,93715,117143,187430,62476,195237,70762,84914,42457,148600,70762,84914,155676,99067,99067,99067,0]}],"北市忠孝(信義門診)":[{"prod":"Lote","trend":"持平","yoy":2.6,"v2025":11038,"v2026":11321,"v2026_total":56609,"monthly":[0,0,0,0,0,0,11322,14152,0,8491,7076,14152,21228,14152,0,21229,0]}],"北市松德":[{"prod":"Lote","trend":"持平","yoy":7.2,"v2025":69149,"v2026":74158,"v2026_total":370791,"monthly":[85905,62476,85905,43733,78095,85904,56610,49533,114634,42457,99067,25474,70762,66516,76422,79253,77838]},{"prod":"Fute","trend":"衰退","yoy":-19.7,"v2025":60189,"v2026":48304,"v2026_total":241523,"monthly":[79600,53066,92867,33166,59700,59699,66419,36229,90571,30190,78495,42266,0,66419,66419,24152,84533]},{"prod":"Epram","trend":"衰退","yoy":-21.6,"v2025":40508,"v2026":31771,"v2026_total":158856,"monthly":[0,0,0,0,0,0,26476,46333,39714,37067,52952,0,26476,39714,39714,26476,26476]},{"prod":"Epine","trend":"成長","yoy":15.2,"v2025":14829,"v2026":17085,"v2026_total":85429,"monthly":[11142,14486,11142,14362,17676,14362,12048,13143,15333,16429,23000,0,15333,12048,17524,9857,30667]},{"prod":"Ezole","trend":"持平","yoy":-4.3,"v2025":13475,"v2026":12891,"v2026_total":64455,"monthly":[16286,16286,21714,8076,15143,15143,13629,12720,17262,4543,13629,7269,13629,9994,15446,12693,12693]},{"prod":"Bisadyl Supp","trend":"持平","yoy":-8.9,"v2025":10276,"v2026":9360,"v2026_total":46800,"monthly":[13371,7428,8914,10400,12629,8914,10029,4086,8543,14857,13000,11143,13371,12257,9286,6686,5200]},{"prod":"Slatone","trend":"衰退","yoy":-40.0,"v2025":705,"v2026":423,"v2026_total":2115,"monthly":[0,0,0,0,0,0,705,0,0,705,0,0,1410,0,0,0,705]}],"北市關渡":[{"prod":"Epram","trend":"衰退","yoy":-23.6,"v2025":13798,"v2026":10543,"v2026_total":52716,"monthly":[0,0,0,15522,7761,15524,7761,23285,7761,15522,15522,15524,11715,5857,17572,11715,5857]},{"prod":"Tonex","trend":"衰退","yoy":-23.8,"v2025":4236,"v2026":3229,"v2026_total":16146,"monthly":[3345,3345,6690,0,3154,3154,6536,3229,3229,6458,3229,0,6459,0,3229,3229,3229]}],"北市陽明":[{"prod":"Epine","trend":"成長","yoy":null,"v2025":0,"v2026":1095,"v2026_total":5476,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5476]}],"北醫":[{"prod":"Epine","trend":"成長","yoy":null,"v2025":0,"v2026":933,"v2026_total":4667,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4667]}],"北醫萬芳":[{"prod":"Epine","trend":"成長","yoy":null,"v2025":0,"v2026":5600,"v2026_total":28000,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,28000]}],"北醫雙和":[{"prod":"Epine","trend":"成長","yoy":null,"v2025":0,"v2026":3733,"v2026_total":18667,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18667]}],"台中中山附醫":[{"prod":"Epram","trend":"衰退","yoy":-28.3,"v2025":42790,"v2026":30683,"v2026_total":153418,"monthly":[39543,39542,39542,55371,36914,36914,36914,55371,36914,55371,36914,44171,95362,0,21771,21771,14514]},{"prod":"Lote","trend":"成長","yoy":38.9,"v2025":11008,"v2026":15295,"v2026_total":76475,"monthly":[13905,6953,6953,13906,13906,6953,13904,13904,13904,6952,6952,13904,20857,6952,13904,20857,13905]},{"prod":"Fute","trend":"成長","yoy":37.5,"v2025":9226,"v2026":12685,"v2026_total":63428,"monthly":[8458,8458,8458,8458,0,8458,16914,8457,8457,8457,8457,8457,12686,8457,16914,16914,8457]}],"台中榮總":[{"prod":"Fute","trend":"衰退","yoy":-33.7,"v2025":14401,"v2026":9550,"v2026_total":47754,"monthly":[13644,0,13644,6822,0,13644,13644,17054,20466,0,17054,13644,0,20466,13644,0,13644]}],"台北台安":[{"prod":"Epram","trend":"成長","yoy":16.9,"v2025":14055,"v2026":16428,"v2026_total":82142,"monthly":[10952,15333,13143,14238,10952,14238,14786,13690,15333,13143,16429,16429,16429,10952,18619,14238,21904]}],"台南新樓":[{"prod":"Epram","trend":"持平","yoy":4.0,"v2025":7224,"v2026":7514,"v2026_total":37574,"monthly":[5295,10590,5295,10210,5105,5105,5010,10020,5010,10020,10020,5010,12524,0,10020,5010,10020]},{"prod":"Exprexa","trend":"衰退","yoy":-40.6,"v2025":2568,"v2026":1525,"v2026_total":7626,"monthly":[4880,0,0,1600,1600,1600,1600,3200,1600,3200,3200,3200,4800,0,0,1413,1413]}],"台南榮民":[{"prod":"Tonex","trend":"衰退","yoy":-34.3,"v2025":7850,"v2026":5159,"v2026_total":25795,"monthly":[0,3840,0,11055,7370,0,11055,7370,7370,7370,0,7370,7370,11055,7370,0,0]}],"台東基督教":[{"prod":"Slatone","trend":"衰退","yoy":-64.0,"v2025":4762,"v2026":1714,"v2026_total":8572,"monthly":[4762,0,5714,3810,0,2857,7619,0,5714,3810,3810,0,8572,0,0,0,0]},{"prod":"Lote","trend":"衰退","yoy":-81.7,"v2025":2701,"v2026":495,"v2026_total":2476,"monthly":[2476,0,2476,2476,2476,2476,4952,2476,2476,2476,2476,2476,0,2476,0,0,0]}],"台東聖母":[{"prod":"Lote","trend":"衰退","yoy":-50.9,"v2025":10345,"v2026":5082,"v2026_total":25410,"monthly":[7623,0,7623,0,6352,0,12705,0,12705,0,12705,12705,12705,12705,0,0,0]},{"prod":"Fute","trend":"衰退","yoy":-60.0,"v2025":2143,"v2026":857,"v2026_total":4286,"monthly":[2857,0,1429,0,1429,2857,1429,1429,1429,4286,0,0,4286,0,0,0,0]},{"prod":"Epram","trend":"衰退","yoy":-69.3,"v2025":1986,"v2026":609,"v2026_total":3048,"monthly":[3238,0,0,0,1524,1524,0,1524,1524,1524,0,3048,0,3048,0,0,0]},{"prod":"Ezole","trend":"衰退","yoy":-90.0,"v2025":2122,"v2026":212,"v2026_total":1060,"monthly":[0,0,2133,0,1060,0,0,1060,2120,0,4240,0,1060,0,0,0,0]}],"和信治癌":[{"prod":"Bisadyl Supp","trend":"衰退","yoy":-52.0,"v2025":2286,"v2026":1097,"v2026_total":5486,"monthly":[2286,0,0,2286,0,2286,0,0,0,2286,0,0,2743,0,0,0,2743]}],"員山榮民":[{"prod":"Bisadyl Supp","trend":"衰退","yoy":-35.8,"v2025":4171,"v2026":2676,"v2026_total":13383,"monthly":[4866,0,4868,2433,0,4867,0,4867,0,0,3650,3650,6083,0,0,3650,3650]}],"員林郭醫院大村":[{"prod":"Tonex","trend":"衰退","yoy":-76.0,"v2025":6148,"v2026":1475,"v2026_total":7378,"monthly":[0,0,3690,0,7378,0,0,0,0,7378,0,0,0,0,7378,0,0]}],"員榮員生":[{"prod":"Slatone","trend":"成長","yoy":27.5,"v2025":2260,"v2026":2881,"v2026_total":14409,"monthly":[0,2543,1695,1695,1695,2543,0,2543,2543,0,2543,2543,3390,0,5086,3390,2543]}],"員榮醫院":[{"prod":"Slatone","trend":"成長","yoy":10.8,"v2025":4591,"v2026":5085,"v2026_total":25428,"monthly":[4238,4238,8476,4238,4238,4238,4238,4238,4238,4238,4238,4238,8476,4238,4238,4238,4238]}],"員郭醫院":[{"prod":"Epine","trend":"持平","yoy":-5.2,"v2025":9222,"v2026":8738,"v2026_total":43694,"monthly":[0,14971,5714,9028,16628,0,5714,10457,7371,9028,4286,9028,18056,6171,0,10448,9019]},{"prod":"Exprexa","trend":"持平","yoy":-11.6,"v2025":9588,"v2026":8472,"v2026_total":42364,"monthly":[0,10093,0,6056,10093,0,12112,18167,0,8074,6056,6056,14130,8074,0,10080,10080]},{"prod":"Lote","trend":"持平","yoy":-2.3,"v2025":5133,"v2026":5016,"v2026_total":25080,"monthly":[0,2640,3960,5280,5280,0,6600,5280,5280,0,6600,5280,6600,6600,0,7920,3960]},{"prod":"Ezole","trend":"衰退","yoy":-58.8,"v2025":4196,"v2026":1727,"v2026_total":8635,"monthly":[0,4937,0,3703,2469,0,7406,0,2469,0,0,0,2468,0,0,2467,3700]},{"prod":"Bisadyl Supp","trend":"衰退","yoy":-100.0,"v2025":4000,"v2026":0,"v2026_total":0,"monthly":[0,0,0,6858,0,0,0,1714,0,0,3429,0,0,0,0,0,0]},{"prod":"Tonex","trend":"衰退","yoy":-100.0,"v2025":8229,"v2026":0,"v2026_total":0,"monthly":[0,0,8229,0,0,8229,0,8229,0,0,0,0,0,0,0,0,0]}],"嘉義基督教":[{"prod":"Epine","trend":"持平","yoy":-2.0,"v2025":29167,"v2026":28571,"v2026_total":142859,"monthly":[35715,21429,35715,21429,21429,28572,28572,42858,21429,21429,50001,21429,21429,28571,28572,42858,21429]},{"prod":"Epram","trend":"持平","yoy":6.3,"v2025":12642,"v2026":13440,"v2026_total":67200,"monthly":[18667,0,14000,14000,14000,9333,9333,9333,11200,11200,11200,16800,11200,11200,22400,11200,11200]},{"prod":"Fute","trend":"衰退","yoy":-43.5,"v2025":14126,"v2026":7977,"v2026_total":39885,"monthly":[19943,13295,0,13295,0,13295,0,13295,13295,0,13295,13295,13295,13295,0,13295,0]}],"嘉義榮民":[{"prod":"Fute","trend":"持平","yoy":-11.1,"v2025":38356,"v2026":34110,"v2026_total":170550,"monthly":[34095,34095,34095,0,34095,68190,0,0,34095,34095,0,34095,34110,68220,0,34110,34110]}],"嘉義陽明":[{"prod":"Ezole","trend":"衰退","yoy":-21.4,"v2025":67619,"v2026":53116,"v2026_total":265581,"monthly":[50285,60344,60344,57464,123361,93486,93486,46743,46743,93486,46743,38952,46743,85695,46743,43200,43200]},{"prod":"Abimay","trend":"衰退","yoy":-61.7,"v2025":33031,"v2026":12648,"v2026_total":63240,"monthly":[0,0,0,0,34107,0,0,32493,0,0,32493,0,32493,0,0,30747,0]},{"prod":"Bisadyl Supp","trend":"衰退","yoy":-17.5,"v2025":10666,"v2026":8800,"v2026_total":44000,"monthly":[8000,0,16000,8000,0,16000,0,8000,8000,16000,8000,8000,12000,8000,8000,8000,8000]},{"prod":"Epine","trend":"持平","yoy":-8.3,"v2025":9308,"v2026":8533,"v2026_total":42665,"monthly":[10667,8533,8533,8533,8533,10666,2133,17066,0,8533,17066,2133,8533,8533,8533,8533,8533]}],"埔里基督教":[{"prod":"Bisadyl Supp","trend":"持平","yoy":-14.6,"v2025":18654,"v2026":15923,"v2026_total":79619,"monthly":[14476,29676,12667,14477,16286,19905,36190,0,14476,10857,21715,14476,21714,5429,21714,12667,18095]},{"prod":"Epram","trend":"持平","yoy":-4.9,"v2025":2771,"v2026":2636,"v2026_total":13180,"monthly":[3295,4943,3295,1648,3295,1648,4119,0,3296,824,2472,1648,2471,824,3295,2471,4119]},{"prod":"Fute","trend":"衰退","yoy":-66.7,"v2025":3486,"v2026":1162,"v2026_total":5810,"monthly":[4648,6972,2324,5810,3486,2324,4648,0,3486,2324,1162,1162,2324,0,3486,0,0]}],"埔里榮民":[{"prod":"Fute","trend":"衰退","yoy":-30.0,"v2025":7796,"v2026":5457,"v2026_total":27288,"monthly":[13644,0,0,6822,0,6822,6822,6822,0,6822,6822,0,13644,0,0,6822,6822]}],"大千南勢":[{"prod":"Fute","trend":"持平","yoy":-6.7,"v2025":10285,"v2026":9600,"v2026_total":48000,"monthly":[0,0,13714,13714,0,16000,0,2286,0,0,13714,2286,13714,16000,16000,0,2286]}],"大千醫院":[{"prod":"Fute","trend":"衰退","yoy":-72.3,"v2025":9904,"v2026":2742,"v2026_total":13714,"monthly":[0,2286,0,0,0,0,0,13714,13714,0,0,0,0,0,0,0,13714]}],"天成醫院(天成生醫)":[{"prod":"Bisadyl Supp","trend":"衰退","yoy":-59.0,"v2025":2277,"v2026":933,"v2026_total":4666,"monthly":[2000,1000,2000,0,3333,0,0,2000,0,3333,0,0,0,1333,0,0,3333]}],"天晟醫院(天成生醫)":[{"prod":"Bisadyl Supp","trend":"衰退","yoy":-41.0,"v2025":4857,"v2026":2866,"v2026_total":14333,"monthly":[10667,6667,0,0,1667,0,5000,3333,0,5000,1667,0,11666,0,0,0,2667]}],"天祥醫院(天成生醫)":[{"prod":"Bisadyl Supp","trend":"衰退","yoy":-28.6,"v2025":2333,"v2026":1666,"v2026_total":8334,"monthly":[0,0,3333,0,0,0,1667,0,0,3333,1000,0,6667,0,0,1667,0]}],"奇美佳里":[{"prod":"Epram","trend":"成長","yoy":10.0,"v2025":2171,"v2026":2389,"v2026_total":11945,"monthly":[3255,1085,2170,2172,1086,2172,2172,2172,2172,3258,2172,2172,2172,2171,2172,3258,2172]}],"奇美柳營":[{"prod":"Epram","trend":"持平","yoy":4.2,"v2025":2813,"v2026":2932,"v2026_total":14660,"monthly":[1629,3258,1629,3256,1628,3257,3258,1629,4887,0,3258,3258,4886,0,3258,3258,3258]}],"奇美永康":[{"prod":"Epram","trend":"持平","yoy":-1.5,"v2025":12124,"v2026":11943,"v2026_total":59719,"monthly":[13028,6514,13028,10856,16284,8143,16287,12487,10858,10858,10858,16287,10858,10858,16287,10858,10858]}],"安心藥局(平和身心診所)":[{"prod":"Ezole","trend":"成長","yoy":null,"v2025":0,"v2026":560,"v2026_total":2800,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,2400,400,0,0,0]},{"prod":"Fute","trend":"成長","yoy":null,"v2025":0,"v2026":457,"v2026_total":2285,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,2285,0,0,0]}],"安心醫院":[{"prod":"Bisadyl Supp","trend":"衰退","yoy":-27.3,"v2025":7962,"v2026":5790,"v2026_total":28952,"monthly":[8686,0,0,0,0,0,0,7238,0,0,0,0,18095,0,0,10857,0]}],"宏仁診所":[{"prod":"Lote","trend":"衰退","yoy":-60.0,"v2025":19810,"v2026":7924,"v2026_total":39620,"monthly":[19810,0,0,0,0,19810,0,0,19810,0,0,0,19810,0,0,0,19810]},{"prod":"Fute","trend":"衰退","yoy":-80.0,"v2025":2095,"v2026":419,"v2026_total":2095,"monthly":[0,0,0,0,0,2095,0,0,0,0,0,0,2095,0,0,0,0]}],"宏仁醫院":[{"prod":"Bisadyl Supp","trend":"衰退","yoy":-20.0,"v2025":37714,"v2026":30171,"v2026_total":150856,"monthly":[0,0,37714,0,37714,0,0,37714,37714,0,0,0,37714,37714,37714,0,37714]}],"宏恩台中":[{"prod":"Tonex","trend":"衰退","yoy":-80.2,"v2025":4064,"v2026":806,"v2026_total":4032,"monthly":[0,4114,4114,0,4032,0,0,0,4032,0,4032,0,4032,0,0,0,0]},{"prod":"Fute","trend":"衰退","yoy":-100.0,"v2025":1714,"v2026":0,"v2026_total":0,"monthly":[0,1714,1714,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}],"宏恩龍安":[{"prod":"Exprexa","trend":"衰退","yoy":-43.2,"v2025":39511,"v2026":22457,"v2026_total":112288,"monthly":[53533,62208,50146,23729,24448,24448,50315,47126,48896,25867,24448,38976,71573,0,24448,16267,0]},{"prod":"Fute","trend":"衰退","yoy":-51.8,"v2025":14776,"v2026":7124,"v2026_total":35621,"monthly":[24143,12667,22429,6333,22428,9762,14381,14381,11476,0,9762,0,16096,0,16096,0,3429]},{"prod":"Epine","trend":"衰退","yoy":-44.4,"v2025":11582,"v2026":6445,"v2026_total":32228,"monthly":[4686,9372,9371,12781,19096,8800,16895,12495,15400,8800,4400,16895,8800,0,4400,16838,2190]},{"prod":"Epram","trend":"衰退","yoy":-35.2,"v2025":8087,"v2026":5238,"v2026_total":26191,"monthly":[4500,18000,6000,10300,12600,5600,9800,5600,10362,4762,3571,5952,14286,0,0,4762,7143]},{"prod":"Abimay","trend":"衰退","yoy":-54.6,"v2025":8580,"v2026":3892,"v2026_total":19462,"monthly":[4993,9987,4993,0,4867,19467,0,0,0,4867,9733,9733,4867,0,4867,0,9728]},{"prod":"Tonex","trend":"衰退","yoy":-60.0,"v2025":4032,"v2026":1612,"v2026_total":8064,"monthly":[0,0,0,4032,0,0,0,0,0,0,0,0,4032,0,0,0,4032]},{"prod":"Cospirit","trend":"衰退","yoy":-86.8,"v2025":2796,"v2026":368,"v2026_total":1841,"monthly":[0,0,0,3752,0,0,0,0,1841,0,0,0,1841,0,0,0,0]},{"prod":"Bisadyl Supp","trend":"衰退","yoy":-87.8,"v2025":1220,"v2026":148,"v2026_total":743,"monthly":[0,1486,1114,1486,0,1486,0,1114,1114,0,743,0,743,0,0,0,0]},{"prod":"Ezole","trend":"衰退","yoy":-100.0,"v2025":4076,"v2026":0,"v2026_total":0,"monthly":[4167,0,0,0,3986,0,0,0,0,0,0,0,0,0,0,0,0]}],"宏慈療養院":[{"prod":"Fute","trend":"衰退","yoy":-60.0,"v2025":13048,"v2026":5219,"v2026_total":26096,"monthly":[13048,0,0,13048,13048,0,13048,0,0,13048,0,0,0,13048,13048,0,0]},{"prod":"Epram","trend":"衰退","yoy":-78.5,"v2025":3360,"v2026":723,"v2026_total":3619,"monthly":[3619,3619,3619,3619,0,0,0,3619,0,1810,0,3619,0,0,0,3619,0]},{"prod":"Epine","trend":"衰退","yoy":-100.0,"v2025":5714,"v2026":0,"v2026_total":0,"monthly":[0,0,0,3810,0,7619,0,0,0,0,0,0,0,0,0,0,0]},{"prod":"Exprexa","trend":"衰退","yoy":-100.0,"v2025":3467,"v2026":0,"v2026_total":0,"monthly":[3467,0,0,0,3467,0,0,3467,0,0,0,0,0,0,0,0,0]}],"宏濟醫院":[{"prod":"Fute","trend":"衰退","yoy":-64.4,"v2025":7333,"v2026":2609,"v2026_total":13048,"monthly":[0,8143,0,0,1619,6524,0,8143,0,13048,0,6524,0,13048,0,0,0]},{"prod":"Epram","trend":"衰退","yoy":-80.0,"v2025":7238,"v2026":1447,"v2026_total":7238,"monthly":[0,0,3619,0,5429,0,5429,0,0,14476,0,7238,0,0,0,7238,0]},{"prod":"Epine","trend":"衰退","yoy":-80.0,"v2025":3810,"v2026":762,"v2026_total":3810,"monthly":[0,0,0,0,0,0,0,0,3810,0,0,0,0,0,3810,0,0]},{"prod":"Exprexa","trend":"衰退","yoy":-100.0,"v2025":4044,"v2026":0,"v2026_total":0,"monthly":[0,0,3467,0,3467,0,5200,0,0,0,0,0,0,0,0,0,0]}],"宜蘭仁愛":[{"prod":"Tonex","trend":"持平","yoy":-4.8,"v2025":8640,"v2026":8229,"v2026_total":41145,"monthly":[8229,0,8229,12343,8229,0,8229,8229,8229,8229,8229,8229,8229,8229,8229,8229,8229]},{"prod":"Bisadyl Supp","trend":"持平","yoy":-4.0,"v2025":5803,"v2026":5571,"v2026_total":27857,"monthly":[3714,7429,0,7429,0,7429,3714,3714,7428,0,0,5571,5571,11143,3714,7429,0]}],"宜蘭員山":[{"prod":"Bisadyl Supp","trend":"持平","yoy":-3.4,"v2025":10771,"v2026":10400,"v2026_total":52001,"monthly":[11143,7429,11143,7429,18572,0,11143,11143,0,7429,11143,11143,11143,11143,0,22286,7429]},{"prod":"Tonex","trend":"衰退","yoy":-100.0,"v2025":6171,"v2026":0,"v2026_total":0,"monthly":[0,0,0,4114,0,0,0,8229,0,0,0,0,0,0,0,0,0]}],"小港安泰":[{"prod":"Fute","trend":"衰退","yoy":-100.0,"v2025":1771,"v2026":0,"v2026_total":0,"monthly":[0,1771,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}],"屏東榮總":[{"prod":"Epram","trend":"成長","yoy":162.3,"v2025":4172,"v2026":10944,"v2026_total":54724,"monthly":[0,1214,2428,2267,2105,1053,2105,6314,4210,8418,5263,10524,15786,0,11576,15786,11576]},{"prod":"Lote","trend":"衰退","yoy":-36.8,"v2025":5351,"v2026":3380,"v2026_total":16900,"monthly":[1126,5633,6758,2253,3380,7886,4506,2253,6759,9012,3379,11267,0,0,11267,0,5633]}],"屏東榮總榮譽之家":[{"prod":"Lote","trend":"持平","yoy":-13.4,"v2025":2346,"v2026":2033,"v2026_total":10166,"monthly":[2253,2253,2253,2253,2253,3379,2253,2253,2253,2253,2253,2253,2830,2830,2253,2253,0]}],"屏東榮總龍泉分院":[{"prod":"Lote","trend":"衰退","yoy":-47.4,"v2025":23148,"v2026":12168,"v2026_total":60841,"monthly":[28167,20281,18027,11267,13520,16900,16900,13520,31547,16900,67600,0,0,0,28167,0,32674]},{"prod":"Epram","trend":"衰退","yoy":-29.3,"v2025":4169,"v2026":2946,"v2026_total":14734,"monthly":[7286,3643,1214,3158,4209,4209,4209,4209,3158,3158,3158,8419,0,4210,6314,0,4210]},{"prod":"Fute","trend":"衰退","yoy":-27.1,"v2025":4041,"v2026":2944,"v2026_total":14724,"monthly":[1667,3334,11392,1667,1667,9725,1667,3334,5000,0,3333,1667,14724,0,0,0,0]}],"市立安南":[{"prod":"Lote","trend":"衰退","yoy":-46.2,"v2025":12876,"v2026":6933,"v2026_total":34666,"monthly":[9905,19810,14857,0,9905,14857,9905,19810,9905,9905,0,9905,9905,9905,0,9904,4952]}],"常春醫院":[{"prod":"Bisadyl Supp","trend":"持平","yoy":8.0,"v2025":20952,"v2026":22628,"v2026_total":113142,"monthly":[0,18857,18857,18857,18857,18857,18857,18857,0,0,37714,18857,37714,37714,0,37714,0]}],"弘大醫院":[{"prod":"Tonex","trend":"衰退","yoy":-20.2,"v2025":4446,"v2026":3548,"v2026_total":17740,"monthly":[0,4526,0,4435,4435,4435,0,4435,4435,0,4435,4435,0,4435,4435,4435,4435]},{"prod":"Lote","trend":"衰退","yoy":-74.3,"v2025":3425,"v2026":880,"v2026_total":4404,"monthly":[0,6606,0,2202,2202,4404,2202,4404,2202,0,3303,3303,0,0,0,2202,2202]}],"彰化基督教":[{"prod":"Lote","trend":"成長","yoy":30.2,"v2025":23127,"v2026":30113,"v2026_total":150569,"monthly":[0,0,0,13286,22145,22143,26571,17714,17714,26571,26571,35428,26571,26571,35428,35428,26571]}],"彰化秀傳":[{"prod":"Fute","trend":"衰退","yoy":-20.0,"v2025":4752,"v2026":3801,"v2026_total":19008,"monthly":[0,0,4752,4752,0,4752,4752,0,4752,4752,0,4752,4752,4752,0,4752,4752]}],"彰濱秀傳":[{"prod":"Fute","trend":"衰退","yoy":-28.9,"v2025":18712,"v2026":13306,"v2026_total":66533,"monthly":[21386,0,0,28514,0,28514,0,14257,14257,14257,14257,14257,42771,23762,0,0,0]}],"恆春基督教":[{"prod":"Slatone","trend":"衰退","yoy":-80.0,"v2025":2286,"v2026":457,"v2026_total":2286,"monthly":[0,0,0,2286,2286,2286,0,2286,0,2286,0,2286,0,0,0,0,2286]},{"prod":"Pane","trend":"衰退","yoy":-100.0,"v2025":5915,"v2026":0,"v2026_total":0,"monthly":[4095,4095,4095,8190,0,4914,4914,4095,12285,0,6552,0,0,0,0,0,0]}],"悅思身心診所":[{"prod":"Ezole","trend":"衰退","yoy":-29.1,"v2025":12571,"v2026":8914,"v2026_total":44570,"monthly":[11429,11429,11429,11428,11428,0,11428,11428,22857,0,11428,11428,11428,0,11428,10857,10857]},{"prod":"Epine","trend":"成長","yoy":11.0,"v2025":7999,"v2026":8876,"v2026_total":44381,"monthly":[0,7999,0,8000,8000,0,8000,0,8000,0,8000,8000,8000,0,4000,16191,16190]},{"prod":"Lote","trend":"衰退","yoy":-33.3,"v2025":11228,"v2026":7485,"v2026_total":37428,"monthly":[0,0,0,0,0,0,0,0,12476,0,8733,12476,0,0,12476,12476,12476]},{"prod":"Fute","trend":"衰退","yoy":-80.0,"v2025":12857,"v2026":2571,"v2026_total":12857,"monthly":[0,0,0,12857,12857,0,0,0,12858,0,12858,12858,0,0,12857,0,0]},{"prod":"Exprexa","trend":"衰退","yoy":-73.1,"v2025":4952,"v2026":1333,"v2026_total":6667,"monthly":[0,0,0,3467,3467,0,3467,3467,6934,0,3467,10400,0,0,0,0,6667]}],"慈濟玉里":[{"prod":"Lote","trend":"衰退","yoy":-30.0,"v2025":7085,"v2026":4960,"v2026_total":24800,"monthly":[7086,0,0,3543,8857,5314,5314,10628,0,10628,0,5314,5314,7086,5314,7086,0]},{"prod":"Fute","trend":"衰退","yoy":-80.0,"v2025":1571,"v2026":314,"v2026_total":1571,"monthly":[0,0,0,1571,0,0,1571,0,0,1571,0,1571,0,0,1571,0,0]}],"慈濟花蓮":[{"prod":"Lote","trend":"衰退","yoy":-40.3,"v2025":56363,"v2026":33657,"v2026_total":168287,"monthly":[70857,35429,53143,70857,0,53143,53143,53143,70857,53143,53143,53143,0,35429,35429,35429,62000]},{"prod":"Fute","trend":"持平","yoy":-11.9,"v2025":15828,"v2026":13942,"v2026_total":69712,"monthly":[22143,12714,9429,12714,9429,12714,22143,0,22143,0,17428,17428,12714,4714,17428,17428,17428]}],"慈祐醫院":[{"prod":"Bisadyl Supp","trend":"衰退","yoy":-80.0,"v2025":3810,"v2026":762,"v2026_total":3810,"monthly":[0,0,0,0,0,0,0,0,0,0,3810,0,0,3810,0,0,0]}],"慶昇醫院":[{"prod":"Epine","trend":"成長","yoy":43.9,"v2025":5123,"v2026":7374,"v2026_total":36873,"monthly":[3638,3638,7276,6704,6704,3352,6704,3352,10056,3352,3352,3352,16761,0,6704,6704,6704]},{"prod":"Epram","trend":"成長","yoy":19.8,"v2025":3510,"v2026":4206,"v2026_total":21031,"monthly":[3095,0,3095,2629,5258,2629,2629,5258,2629,2629,5258,0,7886,2629,2629,2629,5258]}],"振興醫院":[{"prod":"Slatone","trend":"成長","yoy":17.6,"v2025":36733,"v2026":43196,"v2026_total":215982,"monthly":[0,0,0,0,0,44191,0,16572,28172,37562,37562,56343,65734,18781,56343,37562,37562]},{"prod":"Bisadyl Supp","trend":"衰退","yoy":-16.4,"v2025":17233,"v2026":14400,"v2026_total":72000,"monthly":[26800,12000,24000,12000,12000,24000,12000,24000,12000,12000,24000,12000,24000,12000,12000,12000,12000]}],"新北台安":[{"prod":"Fute","trend":"衰退","yoy":-80.0,"v2025":5000,"v2026":1000,"v2026_total":5000,"monthly":[5000,0,0,0,0,0,0,0,0,0,5000,0,0,0,0,0,5000]}],"景美醫院":[{"prod":"Lote","trend":"衰退","yoy":-25.5,"v2025":4879,"v2026":3634,"v2026_total":18172,"monthly":[6057,3029,1514,6057,4543,3029,9085,0,4543,0,6058,0,6058,4543,0,7571,0]},{"prod":"Epram","trend":"衰退","yoy":-20.9,"v2025":4012,"v2026":3171,"v2026_total":15858,"monthly":[5571,1857,0,3524,3524,1762,7048,0,3524,0,5286,0,7048,1762,0,3524,3524]},{"prod":"Epine","trend":"衰退","yoy":-49.8,"v2025":4809,"v2026":2412,"v2026_total":12062,"monthly":[4190,4190,0,4095,0,0,8190,0,4095,0,4095,0,4095,0,4095,3872,0]},{"prod":"Tonex","trend":"衰退","yoy":-40.0,"v2025":3649,"v2026":2188,"v2026_total":10944,"monthly":[0,0,3655,0,3648,0,0,0,3648,0,3648,0,3648,0,0,3648,3648]}],"李綜合大甲":[{"prod":"Epine","trend":"持平","yoy":9.9,"v2025":7953,"v2026":8739,"v2026_total":43697,"monthly":[10638,6724,8400,1686,8677,8167,6534,8115,7043,8677,12610,8167,7096,10362,7096,12200,6943]},{"prod":"Fute","trend":"衰退","yoy":-20.5,"v2025":5341,"v2026":4247,"v2026_total":21238,"monthly":[3124,1562,10514,3124,0,4686,6038,1562,13638,0,3124,6038,3124,4476,1562,12076,0]},{"prod":"Lote","trend":"衰退","yoy":-76.9,"v2025":17338,"v2026":4001,"v2026_total":20005,"monthly":[0,0,4446,0,5557,4446,0,0,63351,0,0,8891,0,11114,0,8891,0]},{"prod":"Exprexa","trend":"衰退","yoy":-24.2,"v2025":3223,"v2026":2443,"v2026_total":12215,"monthly":[3840,2560,2560,2507,0,3760,3760,5013,0,0,2507,2507,2507,2507,2507,2347,2347]}],"李綜合苑裡":[{"prod":"Lote","trend":"衰退","yoy":-40.0,"v2025":8891,"v2026":5334,"v2026_total":26674,"monthly":[8891,0,8891,0,0,8891,0,8891,8891,0,0,0,20005,0,0,6669,0]},{"prod":"Epine","trend":"持平","yoy":4.6,"v2025":4626,"v2026":4838,"v2026_total":24192,"monthly":[9524,3357,5038,1124,3267,6481,4286,0,7553,4286,4848,1124,10820,0,6429,562,6381]},{"prod":"Exprexa","trend":"持平","yoy":8.7,"v2025":4280,"v2026":4650,"v2026_total":23254,"monthly":[5120,3840,0,0,6267,3760,5013,5014,2507,2507,2506,6267,5014,3760,6266,2347,5867]},{"prod":"Fute","trend":"衰退","yoy":-56.9,"v2025":6228,"v2026":2685,"v2026_total":13428,"monthly":[4476,0,0,0,4476,4476,0,6038,8952,0,0,8952,0,8952,0,0,4476]},{"prod":"Bisadyl Supp","trend":"衰退","yoy":-30.0,"v2025":2177,"v2026":1524,"v2026_total":7620,"monthly":[3810,0,0,1905,1905,1905,0,1905,0,1905,1905,0,3810,0,1905,0,1905]}],"李綜合順安":[{"prod":"Epine","trend":"衰退","yoy":-63.2,"v2025":867,"v2026":319,"v2026_total":1595,"monthly":[0,562,0,0,0,1071,0,0,1071,0,562,1071,0,0,0,1033,562]}],"東元綜合醫院":[{"prod":"Lote","trend":"衰退","yoy":-23.5,"v2025":17165,"v2026":13124,"v2026_total":65623,"monthly":[0,15798,0,13368,13368,18229,0,12152,15798,31597,0,17013,36457,0,0,14583,14583]},{"prod":"Epram","trend":"成長","yoy":77.1,"v2025":5667,"v2026":10038,"v2026_total":50191,"monthly":[0,0,0,0,0,0,0,0,0,0,0,5667,24286,0,12143,13762,0]},{"prod":"Slatone","trend":"衰退","yoy":-20.0,"v2025":6095,"v2026":4876,"v2026_total":24381,"monthly":[0,0,0,0,0,0,0,0,0,7619,0,4571,11429,0,5333,7619,0]},{"prod":"Bisadyl Supp","trend":"衰退","yoy":-72.3,"v2025":3214,"v2026":891,"v2026_total":4457,"monthly":[0,2400,0,3429,0,2743,2743,0,2400,2400,2400,7200,0,0,0,2400,2057]}],"東華醫院":[{"prod":"Bisadyl Supp","trend":"衰退","yoy":-60.0,"v2025":18857,"v2026":7542,"v2026_total":37714,"monthly":[0,0,0,0,0,0,18857,0,0,0,18857,18857,37714,0,0,0,0]}],"桃園榮民":[{"prod":"Lote","trend":"成長","yoy":null,"v2025":0,"v2026":1282,"v2026_total":6411,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,6411,0,0,0]}],"海天醫院":[{"prod":"Exprexa","trend":"衰退","yoy":-44.0,"v2025":69120,"v2026":38720,"v2026_total":193600,"monthly":[128000,64000,0,55467,55467,55467,55467,55467,55467,55467,0,110934,55467,0,55467,41333,41333]},{"prod":"Epine","trend":"成長","yoy":16.4,"v2025":24539,"v2026":28571,"v2026_total":142857,"monthly":[36904,23809,23809,8952,23809,23809,23809,23809,30190,21571,23809,30190,31238,37619,26762,16857,30381]},{"prod":"Ezole","trend":"衰退","yoy":-32.4,"v2025":15833,"v2026":10704,"v2026_total":53523,"monthly":[0,13571,0,13571,9048,18095,0,18095,0,18095,18095,18095,0,18095,0,17714,17714]}],"灣橋榮民":[{"prod":"Fute","trend":"持平","yoy":0.6,"v2025":10848,"v2026":10913,"v2026_total":54569,"monthly":[6819,6819,13638,17047,0,17047,6819,10228,6819,6819,13638,13638,23873,0,20464,10232,0]}],"為恭醫院":[{"prod":"Lote","trend":"持平","yoy":-3.6,"v2025":56539,"v2026":54476,"v2026_total":272383,"monthly":[99048,39619,34667,69333,64381,34667,64381,69334,54476,44571,69334,34667,128762,0,69334,34667,39620]},{"prod":"Fute","trend":"持平","yoy":-5.7,"v2025":22555,"v2026":21266,"v2026_total":106332,"monthly":[30762,37714,22000,22000,8381,27238,15714,27238,24095,14666,16762,24095,28285,13619,24095,13095,27238]},{"prod":"Epine","trend":"成長","yoy":null,"v2025":0,"v2026":297,"v2026_total":1486,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,1486,0,0,0]}],"盧亞人醫院":[{"prod":"Epine","trend":"衰退","yoy":-28.4,"v2025":3470,"v2026":2485,"v2026_total":12428,"monthly":[0,3390,1695,3390,0,3390,0,9038,0,0,1695,1695,7343,1695,3390,0,0]},{"prod":"Bisadyl Supp","trend":"衰退","yoy":-68.0,"v2025":3619,"v2026":1158,"v2026_total":5790,"monthly":[3619,3619,1448,3619,3619,7238,0,3619,3619,3619,3619,2171,3619,0,0,2171,0]},{"prod":"Pane","trend":"衰退","yoy":-100.0,"v2025":4468,"v2026":0,"v2026_total":0,"monthly":[4663,3497,0,3497,0,5829,0,4663,4663,0,0,0,0,0,0,0,0]}],"神農養生藥局(開蘭安心診所)":[{"prod":"Suculin","trend":"衰退","yoy":-100.0,"v2025":17066,"v2026":0,"v2026_total":0,"monthly":[12800,0,0,25600,0,12800,0,0,0,0,0,0,0,0,0,0,0]}],"童綜合醫院":[{"prod":"Lote","trend":"成長","yoy":13.3,"v2025":31886,"v2026":36137,"v2026_total":180687,"monthly":[0,31886,31886,31886,31886,0,31886,31886,31886,31886,31886,0,53143,31886,31886,31886,31886]}],"竹山秀傳":[{"prod":"Fute","trend":"衰退","yoy":-100.0,"v2025":1352,"v2026":0,"v2026_total":0,"monthly":[1352,0,0,0,0,1352,1352,0,0,0,0,0,0,0,0,0,0]}],"維康-信光藥局(新光醫院)":[{"prod":"Lote","trend":"衰退","yoy":-35.0,"v2025":4252,"v2026":2764,"v2026_total":13822,"monthly":[0,0,0,0,3402,3402,0,0,0,5102,5102,0,3402,3402,3509,3509,0]}],"維康信光藥局(新光醫院)":[{"prod":"Lote","trend":"衰退","yoy":-100.0,"v2025":4942,"v2026":0,"v2026_total":0,"monthly":[4942,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}],"維德醫院":[{"prod":"Epine","trend":"成長","yoy":22.6,"v2025":9381,"v2026":11503,"v2026_total":57516,"monthly":[10214,8976,5976,11238,10619,8914,5948,18891,2967,23534,2981,2324,18906,10605,10580,8839,8586]},{"prod":"Fute","trend":"成長","yoy":20.0,"v2025":8435,"v2026":10123,"v2026_total":50617,"monthly":[9095,9094,15809,5142,5142,13047,5142,14238,5142,5142,5142,9095,13047,19381,9094,0,9095]},{"prod":"Ezole","trend":"成長","yoy":21.2,"v2025":2704,"v2026":3276,"v2026_total":16384,"monthly":[2857,0,2857,569,1137,3980,1706,5686,0,0,2843,0,2843,4549,6254,1643,1095]},{"prod":"Abimay","trend":"衰退","yoy":-100.0,"v2025":4675,"v2026":0,"v2026_total":0,"monthly":[3527,0,0,7000,0,0,0,0,3500,0,0,0,0,0,0,0,0]}],"美德醫院":[{"prod":"Exprexa","trend":"衰退","yoy":-56.8,"v2025":8554,"v2026":3696,"v2026_total":18480,"monthly":[7680,0,0,12533,0,12533,0,0,5013,0,5013,0,7520,6267,0,4693,0]},{"prod":"Epine","trend":"衰退","yoy":-63.3,"v2025":7009,"v2026":2571,"v2026_total":12858,"monthly":[8952,0,8952,0,0,6429,0,0,6429,0,0,4286,4286,4286,4286,0,0]},{"prod":"Fute","trend":"衰退","yoy":-77.8,"v2025":9472,"v2026":2102,"v2026_total":10514,"monthly":[8952,0,0,0,8952,0,10514,0,0,0,0,0,0,1562,0,0,8952]},{"prod":"Ezole","trend":"成長","yoy":null,"v2025":0,"v2026":439,"v2026_total":2196,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,762,1434,0]},{"prod":"Lote","trend":"衰退","yoy":-100.0,"v2025":8150,"v2026":0,"v2026_total":0,"monthly":[0,0,0,8891,0,0,8891,0,0,0,6669,0,0,0,0,0,0]}],"老人復健綜合醫院":[{"prod":"Fute","trend":"衰退","yoy":-86.7,"v2025":1571,"v2026":209,"v2026_total":1048,"monthly":[0,0,0,0,0,0,0,0,1048,0,0,2095,0,0,0,1048,0]}],"聖功醫院":[{"prod":"Epram","trend":"持平","yoy":-10.8,"v2025":12178,"v2026":10857,"v2026_total":54286,"monthly":[11000,7857,17285,11429,11429,11429,15714,8571,11429,14286,8571,17142,17143,8571,28572,0,0]},{"prod":"Fute","trend":"持平","yoy":0.8,"v2025":3571,"v2026":3599,"v2026_total":17999,"monthly":[2571,3857,0,2571,6428,0,2571,3857,3857,2571,3857,0,7714,0,3857,2571,3857]},{"prod":"Pane","trend":"衰退","yoy":-76.0,"v2025":8928,"v2026":2142,"v2026_total":10714,"monthly":[14286,0,0,0,0,7143,0,7143,0,7143,0,0,10714,0,0,0,0]},{"prod":"Lote","trend":"衰退","yoy":-69.0,"v2025":4480,"v2026":1390,"v2026_total":6952,"monthly":[8343,4171,4171,4171,0,4171,4171,0,4171,0,4171,2781,0,4171,0,0,2781]}],"聖馬爾定":[{"prod":"Lote","trend":"持平","yoy":1.4,"v2025":18877,"v2026":19144,"v2026_total":95722,"monthly":[20343,20343,0,20343,20343,20343,15257,15114,15114,30228,15114,15114,35266,0,30228,15114,15114]},{"prod":"Ezole","trend":"成長","yoy":17.7,"v2025":4240,"v2026":4989,"v2026_total":24945,"monthly":[0,0,0,0,0,0,0,0,0,0,4240,0,3029,4846,6663,6938,3469]}],"聯新-平鎮延平藥局":[{"prod":"Fute","trend":"成長","yoy":null,"v2025":0,"v2026":171,"v2026_total":857,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,857,0,0,0]}],"聯新-聯新":[{"prod":"Fute","trend":"衰退","yoy":-29.4,"v2025":1456,"v2026":1028,"v2026_total":5142,"monthly":[1714,857,857,1714,857,1714,0,1714,1714,1714,0,1714,1714,0,1714,857,857]}],"蘇澳榮民":[{"prod":"Bisadyl Supp","trend":"持平","yoy":-4.4,"v2025":8653,"v2026":8274,"v2026_total":41370,"monthly":[9735,0,7301,14603,0,4868,4868,7301,9735,9735,9735,0,12168,14601,0,0,14601]}],"軍北投818":[{"prod":"Lote","trend":"衰退","yoy":-49.9,"v2025":24593,"v2026":12318,"v2026_total":61591,"monthly":[36320,0,28647,0,24351,20053,15756,0,21486,30080,0,20053,44403,0,0,4297,12891]},{"prod":"Ezole","trend":"成長","yoy":24.1,"v2025":3793,"v2026":4706,"v2026_total":23530,"monthly":[4538,0,0,3036,2277,3795,0,4554,3795,1518,3795,6831,15940,0,0,7590,0]},{"prod":"Exprexa","trend":"衰退","yoy":-78.7,"v2025":9849,"v2026":2093,"v2026_total":10467,"monthly":[0,0,0,0,5253,0,10506,7880,0,15760,0,0,2627,0,0,7840,0]},{"prod":"Fute","trend":"衰退","yoy":-70.0,"v2025":2876,"v2026":862,"v2026_total":4314,"monthly":[2876,0,2876,0,0,2876,0,0,1438,2876,0,4314,0,0,0,1438,2876]}],"軍新竹813":[{"prod":"Ezole","trend":"成長","yoy":605.4,"v2025":8457,"v2026":59657,"v2026_total":298286,"monthly":[0,3514,3514,7020,14042,5266,8776,10531,8776,3510,8776,19307,52657,96538,52657,35067,61367]},{"prod":"Lote","trend":"衰退","yoy":-41.2,"v2025":4870,"v2026":2865,"v2026_total":14325,"monthly":[0,2865,0,0,0,2865,5730,10026,0,0,2865,0,2865,2865,2865,5730,0]},{"prod":"Fute","trend":"衰退","yoy":-100.0,"v2025":5305,"v2026":0,"v2026_total":0,"monthly":[0,0,0,5305,0,5305,0,5305,0,5305,5305,0,0,0,0,0,0]}],"軍松山807":[{"prod":"Pane","trend":"成長","yoy":24.4,"v2025":63425,"v2026":78912,"v2026_total":394560,"monthly":[0,106560,50400,50400,54720,62640,40320,64080,51840,74160,42480,100080,61200,100800,86400,146160,0]}],"軍桃園804":[{"prod":"Fute","trend":"衰退","yoy":-50.0,"v2025":8487,"v2026":4244,"v2026_total":21220,"monthly":[10609,0,0,10609,0,10609,0,0,5305,0,0,5305,5305,0,0,5305,10610]},{"prod":"Lote","trend":"衰退","yoy":-58.3,"v2025":6875,"v2026":2864,"v2026_total":14323,"monthly":[0,14324,0,0,0,0,7162,0,4297,0,4297,4297,4297,0,5729,4297,0]},{"prod":"Ezole","trend":"衰退","yoy":-100.0,"v2025":5268,"v2026":0,"v2026_total":0,"monthly":[0,5271,0,5265,0,0,0,0,0,0,0,0,0,0,0,0,0]}],"軍花蓮805":[{"prod":"Fute","trend":"衰退","yoy":-34.5,"v2025":6483,"v2026":4244,"v2026_total":21220,"monthly":[5305,10610,5305,0,5305,5305,5305,5305,0,10610,5305,0,5305,5305,5305,5305,0]}],"輔大附醫":[{"prod":"Epram","trend":"持平","yoy":-13.9,"v2025":19315,"v2026":16628,"v2026_total":83142,"monthly":[18476,18476,18476,18476,18476,18476,18476,18476,0,18476,27714,18476,18476,9238,18476,18476,18476]}],"輔英醫院":[{"prod":"Slatone","trend":"衰退","yoy":-17.5,"v2025":9142,"v2026":7542,"v2026_total":37710,"monthly":[7333,17809,10476,5238,13619,0,8380,8380,8380,8380,4190,8380,8380,8380,4190,8380,8380]}],"部八里療":[{"prod":"Fute","trend":"衰退","yoy":-37.0,"v2025":9984,"v2026":6285,"v2026_total":31428,"monthly":[9657,0,0,9657,0,0,9657,0,0,10476,0,10476,0,10476,0,10476,10476]},{"prod":"Lote","trend":"衰退","yoy":-27.5,"v2025":7030,"v2026":5094,"v2026_total":25473,"monthly":[5882,0,1470,2941,7352,7352,0,7352,16174,7352,7352,7076,7076,0,4245,7076,7076]}],"部台中":[{"prod":"Epram","trend":"衰退","yoy":-24.4,"v2025":40716,"v2026":30793,"v2026_total":153968,"monthly":[50743,42286,43696,48952,45281,36714,36714,39162,48952,31000,31000,34100,31000,31000,33067,35134,23767]},{"prod":"Fute","trend":"持平","yoy":3.9,"v2025":18148,"v2026":18858,"v2026_total":94290,"monthly":[19314,19314,19314,9657,14486,14486,28972,9657,14486,20952,15715,31430,15715,15715,15715,31430,15715]}],"部台北":[{"prod":"Ezole","trend":"持平","yoy":-7.6,"v2025":28856,"v2026":26651,"v2026_total":133256,"monthly":[0,0,0,0,0,0,0,0,0,46701,17086,22781,34171,39866,17086,23700,18433]}],"部台南":[{"prod":"Fute","trend":"持平","yoy":-5.5,"v2025":18850,"v2026":17809,"v2026_total":89048,"monthly":[19314,19314,14486,24143,19314,24143,14486,24143,14486,15715,20952,15715,15715,20952,15715,26190,10476]}],"部嘉南療":[{"prod":"Fute","trend":"持平","yoy":-10.5,"v2025":58306,"v2026":52190,"v2026_total":260953,"monthly":[48285,58285,57942,48285,0,103237,54952,48285,54952,52381,62381,52381,52381,69524,69524,0,69524]},{"prod":"Ezole","trend":"成長","yoy":329.6,"v2025":6960,"v2026":29897,"v2026_total":149485,"monthly":[0,0,0,0,5905,0,5905,5905,0,11390,0,5695,22781,45562,28476,26333,26333]},{"prod":"Lote","trend":"衰退","yoy":-59.9,"v2025":28233,"v2026":11322,"v2026_total":56610,"monthly":[0,0,29410,0,29410,8823,29410,0,44114,0,0,0,0,28305,0,0,28305]},{"prod":"Tonex","trend":"衰退","yoy":-100.0,"v2025":3673,"v2026":0,"v2026_total":0,"monthly":[0,0,0,3672,0,0,0,0,0,0,3675,0,0,0,0,0,0]}],"部嘉義":[{"prod":"Lote","trend":"成長","yoy":24.9,"v2025":37845,"v2026":47269,"v2026_total":236345,"monthly":[22057,36761,32350,41173,35291,47054,30880,48525,41173,39627,39627,39627,87745,28305,35381,56609,28305]},{"prod":"Ezole","trend":"成長","yoy":null,"v2025":0,"v2026":1053,"v2026_total":5267,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5267]}],"部屏東":[{"prod":"Lote","trend":"衰退","yoy":-22.3,"v2025":51007,"v2026":39626,"v2026_total":198133,"monthly":[58820,58820,29410,88230,58820,29410,58820,58820,29410,56610,28305,56610,70761,0,70762,28305,28305]},{"prod":"Fute","trend":"衰退","yoy":-60.0,"v2025":10465,"v2026":4190,"v2026_total":20952,"monthly":[9657,9657,0,19314,0,9657,0,9657,4829,10476,0,10476,0,10476,0,10476,0]}],"部彰化":[{"prod":"Fute","trend":"持平","yoy":-1.0,"v2025":21172,"v2026":20952,"v2026_total":104760,"monthly":[0,9657,9657,38628,28972,14486,19314,19314,19314,20952,31428,0,10476,20952,26190,5238,41904]}],"部恆春":[{"prod":"Lote","trend":"持平","yoy":-3.0,"v2025":7296,"v2026":7076,"v2026_total":35380,"monthly":[7352,7352,7352,0,7352,7352,7352,7352,7352,7076,0,7076,7076,28304,0,0,0]}],"部新營":[{"prod":"Bisadyl Supp","trend":"持平","yoy":8.7,"v2025":7154,"v2026":7778,"v2026_total":38893,"monthly":[9286,3714,7428,5572,7428,11142,5572,7428,7428,4812,8019,8019,8019,12028,6015,8019,4812]},{"prod":"Lote","trend":"衰退","yoy":-36.6,"v2025":4907,"v2026":3113,"v2026_total":15566,"monthly":[7352,0,0,4411,4411,0,4411,4411,2941,7076,0,4245,0,7076,4245,0,4245]},{"prod":"Fute","trend":"衰退","yoy":-84.7,"v2025":6842,"v2026":1047,"v2026_total":5238,"monthly":[9657,0,0,9658,0,4829,0,4829,0,0,5238,0,0,5238,0,0,0]}],"部旗山":[{"prod":"Ezole","trend":"成長","yoy":228.0,"v2025":2848,"v2026":9340,"v2026_total":46702,"monthly":[0,0,0,0,0,0,0,0,0,2848,0,0,0,15378,31324,0,0]}],"部朴子":[{"prod":"Epine","trend":"成長","yoy":15.2,"v2025":4235,"v2026":4876,"v2026_total":24384,"monthly":[8076,2019,4039,3581,3581,4476,3581,4476,3581,4877,4876,3657,4877,6096,4877,3657,4877]},{"prod":"Fute","trend":"衰退","yoy":-36.5,"v2025":4945,"v2026":3142,"v2026_total":15714,"monthly":[4829,0,4829,0,4829,4829,0,4829,0,5238,0,5238,5238,5238,0,0,5238]},{"prod":"Ezole","trend":"持平","yoy":-10.2,"v2025":1709,"v2026":1535,"v2026_total":7675,"monthly":[0,0,0,0,0,0,0,0,0,0,1709,0,1709,2278,0,1054,2634]}],"部樂生療":[{"prod":"Pane","trend":"持平","yoy":0.0,"v2025":20712,"v2026":20712,"v2026_total":103562,"monthly":[25890,25890,25890,25890,10356,15534,20712,15534,46603,10356,10356,15534,15534,41426,20712,15534,10356]}],"部花蓮":[{"prod":"Epram","trend":"持平","yoy":-12.5,"v2025":7797,"v2026":6820,"v2026_total":34101,"monthly":[5638,14095,5638,7343,12238,7343,9790,4895,4895,12399,4134,5167,8266,8267,0,12401,5167]}],"部草屯療":[{"prod":"Fute","trend":"衰退","yoy":-34.1,"v2025":38162,"v2026":25142,"v2026_total":125712,"monthly":[33800,33800,0,67600,28971,28971,28971,33800,0,62856,31428,31428,31428,31428,0,31428,31428]},{"prod":"Ezole","trend":"成長","yoy":50.6,"v2025":15845,"v2026":23871,"v2026_total":119355,"monthly":[2541,2541,0,4724,0,0,3542,2362,0,14238,62648,34171,28476,31893,0,29493,29493]},{"prod":"Epine","trend":"衰退","yoy":-19.8,"v2025":19868,"v2026":15931,"v2026_total":79658,"monthly":[15286,14277,0,21628,10829,14438,11724,14438,0,52952,23953,19162,20381,20381,0,18839,20057]}],"長安醫院":[{"prod":"Fute","trend":"持平","yoy":-13.2,"v2025":5035,"v2026":4371,"v2026_total":21857,"monthly":[6428,3857,3857,3857,3857,7714,3857,3857,7714,3857,3857,7714,6429,3857,3857,3857,3857]}],"門諾醫院":[{"prod":"Lote","trend":"成長","yoy":100.0,"v2025":3276,"v2026":6552,"v2026_total":32760,"monthly":[2621,0,0,2621,0,0,0,2621,3931,3931,0,3931,3931,9173,6552,6552,6552]},{"prod":"Tonex","trend":"衰退","yoy":-40.3,"v2025":7379,"v2026":4409,"v2026_total":22047,"monthly":[0,7403,0,7403,7403,0,7403,7349,0,7349,7349,0,7349,7349,0,7349,0]}],"阮綜合醫院":[{"prod":"Slatone","trend":"成長","yoy":10.8,"v2025":21048,"v2026":23314,"v2026_total":116573,"monthly":[19429,38858,19429,19429,19429,19429,19429,19429,19429,19429,19429,19429,38858,0,58286,0,19429]},{"prod":"Fute","trend":"衰退","yoy":-32.3,"v2025":5261,"v2026":3561,"v2026_total":17809,"monthly":[6476,0,3238,8095,0,0,8095,0,3238,3238,3238,6476,4857,0,12952,0,0]}],"高市凱旋":[{"prod":"Lote","trend":"衰退","yoy":-39.2,"v2025":47928,"v2026":29161,"v2026_total":145805,"monthly":[49995,35290,45584,22056,35290,60288,36761,45583,102930,0,42470,50962,32558,33975,28311,22650,28311]},{"prod":"Fute","trend":"持平","yoy":-2.4,"v2025":13951,"v2026":13618,"v2026_total":68094,"monthly":[14483,9655,19309,4828,9656,19310,9656,14483,24137,10476,15714,15715,15714,10476,20952,10476,10476]}],"高市民生":[{"prod":"Lote","trend":"持平","yoy":-6.7,"v2025":6065,"v2026":5661,"v2026_total":28308,"monthly":[4411,0,7352,2941,4411,4411,5882,4411,14704,0,0,0,0,14156,14152,0,0]},{"prod":"Epine","trend":"成長","yoy":24.5,"v2025":3380,"v2026":4209,"v2026_total":21046,"monthly":[0,3076,3076,2713,2713,2713,2715,2713,0,3570,0,7139,7144,0,10716,0,3186]},{"prod":"Fute","trend":"衰退","yoy":-56.6,"v2025":4828,"v2026":2095,"v2026_total":10476,"monthly":[4828,0,4828,0,0,4828,0,0,0,0,0,0,5238,0,0,0,5238]}],"高雄榮總":[{"prod":"Tonex","trend":"成長","yoy":21.3,"v2025":15189,"v2026":18425,"v2026_total":92125,"monthly":[7680,11520,7680,15360,14740,25795,18425,18425,18425,14740,14740,14740,18425,18425,18425,36850,0]},{"prod":"Lote","trend":"衰退","yoy":-42.0,"v2025":11267,"v2026":6534,"v2026_total":32674,"monthly":[11267,11267,0,11267,11267,11267,11267,0,11267,0,11267,11267,0,11267,11267,0,10140]},{"prod":"Fute","trend":"衰退","yoy":-46.0,"v2025":4476,"v2026":2417,"v2026_total":12087,"monthly":[4029,0,4029,4029,0,0,4029,4029,4029,8058,4029,4029,0,4029,4029,0,4029]}],"麻豆新樓":[{"prod":"Exprexa","trend":"持平","yoy":-2.5,"v2025":11246,"v2026":10960,"v2026_total":54800,"monthly":[9760,14640,9760,14400,14400,9600,9600,14400,4800,14400,9600,9600,24000,0,9600,8480,12720]},{"prod":"Epram","trend":"衰退","yoy":-21.8,"v2025":7688,"v2026":6011,"v2026_total":30056,"monthly":[7943,7943,0,7943,7657,7657,7514,7514,0,7514,7514,0,15028,0,7514,0,7514]}],"黎明健康藥局(光中身心診所)":[{"prod":"Epine","trend":"衰退","yoy":-47.4,"v2025":13214,"v2026":6952,"v2026_total":34761,"monthly":[20476,0,0,22381,0,0,4286,0,0,5714,0,0,0,19047,0,15714,0]},{"prod":"Ezole","trend":"成長","yoy":null,"v2025":0,"v2026":2400,"v2026_total":12001,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12001,0]}]},"prod_hosps":{"Fute":[{"hosp":"部嘉南療","trend":"持平","yoy":-10.5,"v2025":58306,"v2026":52190,"v2026_total":260953,"monthly":[48285,58285,57942,48285,0,103237,54952,48285,54952,52381,62381,52381,52381,69524,69524,0,69524]},{"hosp":"北市松德","trend":"衰退","yoy":-19.7,"v2025":60189,"v2026":48304,"v2026_total":241523,"monthly":[79600,53066,92867,33166,59700,59699,66419,36229,90571,30190,78495,42266,0,66419,66419,24152,84533]},{"hosp":"嘉義榮民","trend":"持平","yoy":-11.1,"v2025":38356,"v2026":34110,"v2026_total":170550,"monthly":[34095,34095,34095,0,34095,68190,0,0,34095,34095,0,34095,34110,68220,0,34110,34110]},{"hosp":"部草屯療","trend":"衰退","yoy":-34.1,"v2025":38162,"v2026":25142,"v2026_total":125712,"monthly":[33800,33800,0,67600,28971,28971,28971,33800,0,62856,31428,31428,31428,31428,0,31428,31428]},{"hosp":"為恭醫院","trend":"持平","yoy":-5.7,"v2025":22555,"v2026":21266,"v2026_total":106332,"monthly":[30762,37714,22000,22000,8381,27238,15714,27238,24095,14666,16762,24095,28285,13619,24095,13095,27238]},{"hosp":"部彰化","trend":"持平","yoy":-1.0,"v2025":21172,"v2026":20952,"v2026_total":104760,"monthly":[0,9657,9657,38628,28972,14486,19314,19314,19314,20952,31428,0,10476,20952,26190,5238,41904]},{"hosp":"部台中","trend":"持平","yoy":3.9,"v2025":18148,"v2026":18858,"v2026_total":94290,"monthly":[19314,19314,19314,9657,14486,14486,28972,9657,14486,20952,15715,31430,15715,15715,15715,31430,15715]},{"hosp":"部台南","trend":"持平","yoy":-5.5,"v2025":18850,"v2026":17809,"v2026_total":89048,"monthly":[19314,19314,14486,24143,19314,24143,14486,24143,14486,15715,20952,15715,15715,20952,15715,26190,10476]},{"hosp":"慈濟花蓮","trend":"持平","yoy":-11.9,"v2025":15828,"v2026":13942,"v2026_total":69712,"monthly":[22143,12714,9429,12714,9429,12714,22143,0,22143,0,17428,17428,12714,4714,17428,17428,17428]},{"hosp":"高市凱旋","trend":"持平","yoy":-2.4,"v2025":13951,"v2026":13618,"v2026_total":68094,"monthly":[14483,9655,19309,4828,9656,19310,9656,14483,24137,10476,15714,15715,15714,10476,20952,10476,10476]},{"hosp":"彰濱秀傳","trend":"衰退","yoy":-28.9,"v2025":18712,"v2026":13306,"v2026_total":66533,"monthly":[21386,0,0,28514,0,28514,0,14257,14257,14257,14257,14257,42771,23762,0,0,0]},{"hosp":"台中中山附醫","trend":"成長","yoy":37.5,"v2025":9226,"v2026":12685,"v2026_total":63428,"monthly":[8458,8458,8458,8458,0,8458,16914,8457,8457,8457,8457,8457,12686,8457,16914,16914,8457]},{"hosp":"灣橋榮民","trend":"持平","yoy":0.6,"v2025":10848,"v2026":10913,"v2026_total":54569,"monthly":[6819,6819,13638,17047,0,17047,6819,10228,6819,6819,13638,13638,23873,0,20464,10232,0]},{"hosp":"維德醫院","trend":"成長","yoy":20.0,"v2025":8435,"v2026":10123,"v2026_total":50617,"monthly":[9095,9094,15809,5142,5142,13047,5142,14238,5142,5142,5142,9095,13047,19381,9094,0,9095]},{"hosp":"中國附醫(急重症)","trend":"成長","yoy":12.3,"v2025":8865,"v2026":9951,"v2026_total":49759,"monthly":[5810,7857,11524,5762,7857,12047,8904,6809,10476,14667,3143,11524,9428,9428,13618,17285,0]},{"hosp":"大千南勢","trend":"持平","yoy":-6.7,"v2025":10285,"v2026":9600,"v2026_total":48000,"monthly":[0,0,13714,13714,0,16000,0,2286,0,0,13714,2286,13714,16000,16000,0,2286]},{"hosp":"台中榮總","trend":"衰退","yoy":-33.7,"v2025":14401,"v2026":9550,"v2026_total":47754,"monthly":[13644,0,13644,6822,0,13644,13644,17054,20466,0,17054,13644,0,20466,13644,0,13644]},{"hosp":"嘉義基督教","trend":"衰退","yoy":-43.5,"v2025":14126,"v2026":7977,"v2026_total":39885,"monthly":[19943,13295,0,13295,0,13295,0,13295,13295,0,13295,13295,13295,13295,0,13295,0]},{"hosp":"宏恩龍安","trend":"衰退","yoy":-51.8,"v2025":14776,"v2026":7124,"v2026_total":35621,"monthly":[24143,12667,22429,6333,22428,9762,14381,14381,11476,0,9762,0,16096,0,16096,0,3429]},{"hosp":"部八里療","trend":"衰退","yoy":-37.0,"v2025":9984,"v2026":6285,"v2026_total":31428,"monthly":[9657,0,0,9657,0,0,9657,0,0,10476,0,10476,0,10476,0,10476,10476]},{"hosp":"信安醫院","trend":"持平","yoy":-13.8,"v2025":6516,"v2026":5613,"v2026_total":28069,"monthly":[4010,0,4010,8020,4010,4010,12029,0,0,4010,12029,0,12029,8020,8020,0,0]},{"hosp":"埔里榮民","trend":"衰退","yoy":-30.0,"v2025":7796,"v2026":5457,"v2026_total":27288,"monthly":[13644,0,0,6822,0,6822,6822,6822,0,6822,6822,0,13644,0,0,6822,6822]},{"hosp":"宏慈療養院","trend":"衰退","yoy":-60.0,"v2025":13048,"v2026":5219,"v2026_total":26096,"monthly":[13048,0,0,13048,13048,0,13048,0,0,13048,0,0,0,13048,13048,0,0]},{"hosp":"長安醫院","trend":"持平","yoy":-13.2,"v2025":5035,"v2026":4371,"v2026_total":21857,"monthly":[6428,3857,3857,3857,3857,7714,3857,3857,7714,3857,3857,7714,6429,3857,3857,3857,3857]},{"hosp":"李綜合大甲","trend":"衰退","yoy":-20.5,"v2025":5341,"v2026":4247,"v2026_total":21238,"monthly":[3124,1562,10514,3124,0,4686,6038,1562,13638,0,3124,6038,3124,4476,1562,12076,0]},{"hosp":"軍桃園804","trend":"衰退","yoy":-50.0,"v2025":8487,"v2026":4244,"v2026_total":21220,"monthly":[10609,0,0,10609,0,10609,0,0,5305,0,0,5305,5305,0,0,5305,10610]},{"hosp":"軍花蓮805","trend":"衰退","yoy":-34.5,"v2025":6483,"v2026":4244,"v2026_total":21220,"monthly":[5305,10610,5305,0,5305,5305,5305,5305,0,10610,5305,0,5305,5305,5305,5305,0]},{"hosp":"部屏東","trend":"衰退","yoy":-60.0,"v2025":10465,"v2026":4190,"v2026_total":20952,"monthly":[9657,9657,0,19314,0,9657,0,9657,4829,10476,0,10476,0,10476,0,10476,0]},{"hosp":"彰化秀傳","trend":"衰退","yoy":-20.0,"v2025":4752,"v2026":3801,"v2026_total":19008,"monthly":[0,0,4752,4752,0,4752,4752,0,4752,4752,0,4752,4752,4752,0,4752,4752]},{"hosp":"聖功醫院","trend":"持平","yoy":0.8,"v2025":3571,"v2026":3599,"v2026_total":17999,"monthly":[2571,3857,0,2571,6428,0,2571,3857,3857,2571,3857,0,7714,0,3857,2571,3857]},{"hosp":"阮綜合醫院","trend":"衰退","yoy":-32.3,"v2025":5261,"v2026":3561,"v2026_total":17809,"monthly":[6476,0,3238,8095,0,0,8095,0,3238,3238,3238,6476,4857,0,12952,0,0]},{"hosp":"光田向上","trend":"衰退","yoy":-69.2,"v2025":11452,"v2026":3524,"v2026_total":17620,"monthly":[10571,0,0,14095,0,0,10571,10571,0,0,0,0,0,0,3524,7048,7048]},{"hosp":"部朴子","trend":"衰退","yoy":-36.5,"v2025":4945,"v2026":3142,"v2026_total":15714,"monthly":[4829,0,4829,0,4829,4829,0,4829,0,5238,0,5238,5238,5238,0,0,5238]},{"hosp":"屏東榮總龍泉分院","trend":"衰退","yoy":-27.1,"v2025":4041,"v2026":2944,"v2026_total":14724,"monthly":[1667,3334,11392,1667,1667,9725,1667,3334,5000,0,3333,1667,14724,0,0,0,0]},{"hosp":"大千醫院","trend":"衰退","yoy":-72.3,"v2025":9904,"v2026":2742,"v2026_total":13714,"monthly":[0,2286,0,0,0,0,0,13714,13714,0,0,0,0,0,0,0,13714]},{"hosp":"中國新竹","trend":"成長","yoy":23.8,"v2025":2200,"v2026":2723,"v2026_total":13618,"monthly":[2095,3143,0,0,2096,1048,2096,2096,3143,2095,2095,2095,1048,4190,0,2095,6285]},{"hosp":"李綜合苑裡","trend":"衰退","yoy":-56.9,"v2025":6228,"v2026":2685,"v2026_total":13428,"monthly":[4476,0,0,0,4476,4476,0,6038,8952,0,0,8952,0,8952,0,0,4476]},{"hosp":"宏濟醫院","trend":"衰退","yoy":-64.4,"v2025":7333,"v2026":2609,"v2026_total":13048,"monthly":[0,8143,0,0,1619,6524,0,8143,0,13048,0,6524,0,13048,0,0,0]},{"hosp":"悅思身心診所","trend":"衰退","yoy":-80.0,"v2025":12857,"v2026":2571,"v2026_total":12857,"monthly":[0,0,0,12857,12857,0,0,0,12858,0,12858,12858,0,0,12857,0,0]},{"hosp":"高雄榮總","trend":"衰退","yoy":-46.0,"v2025":4476,"v2026":2417,"v2026_total":12087,"monthly":[4029,0,4029,4029,0,0,4029,4029,4029,8058,4029,4029,0,4029,4029,0,4029]},{"hosp":"美德醫院","trend":"衰退","yoy":-77.8,"v2025":9472,"v2026":2102,"v2026_total":10514,"monthly":[8952,0,0,0,8952,0,10514,0,0,0,0,0,0,1562,0,0,8952]},{"hosp":"高市民生","trend":"衰退","yoy":-56.6,"v2025":4828,"v2026":2095,"v2026_total":10476,"monthly":[4828,0,4828,0,0,4828,0,0,0,0,0,0,5238,0,0,0,5238]},{"hosp":"埔里基督教","trend":"衰退","yoy":-66.7,"v2025":3486,"v2026":1162,"v2026_total":5810,"monthly":[4648,6972,2324,5810,3486,2324,4648,0,3486,2324,1162,1162,2324,0,3486,0,0]},{"hosp":"部新營","trend":"衰退","yoy":-84.7,"v2025":6842,"v2026":1047,"v2026_total":5238,"monthly":[9657,0,0,9658,0,4829,0,4829,0,0,5238,0,0,5238,0,0,0]},{"hosp":"聯新-聯新","trend":"衰退","yoy":-29.4,"v2025":1456,"v2026":1028,"v2026_total":5142,"monthly":[1714,857,857,1714,857,1714,0,1714,1714,1714,0,1714,1714,0,1714,857,857]},{"hosp":"新北台安","trend":"衰退","yoy":-80.0,"v2025":5000,"v2026":1000,"v2026_total":5000,"monthly":[5000,0,0,0,0,0,0,0,0,0,5000,0,0,0,0,0,5000]},{"hosp":"軍北投818","trend":"衰退","yoy":-70.0,"v2025":2876,"v2026":862,"v2026_total":4314,"monthly":[2876,0,2876,0,0,2876,0,0,1438,2876,0,4314,0,0,0,1438,2876]},{"hosp":"台東聖母","trend":"衰退","yoy":-60.0,"v2025":2143,"v2026":857,"v2026_total":4286,"monthly":[2857,0,1429,0,1429,2857,1429,1429,1429,4286,0,0,4286,0,0,0,0]},{"hosp":"中國北港","trend":"衰退","yoy":-73.3,"v2025":3143,"v2026":838,"v2026_total":4190,"monthly":[0,0,3143,0,0,0,0,3143,0,0,3143,0,2095,0,0,2095,0]},{"hosp":"安心藥局(平和身心診所)","trend":"成長","yoy":null,"v2025":0,"v2026":457,"v2026_total":2285,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,2285,0,0,0]},{"hosp":"宏仁診所","trend":"衰退","yoy":-80.0,"v2025":2095,"v2026":419,"v2026_total":2095,"monthly":[0,0,0,0,0,2095,0,0,0,0,0,0,2095,0,0,0,0]},{"hosp":"慈濟玉里","trend":"衰退","yoy":-80.0,"v2025":1571,"v2026":314,"v2026_total":1571,"monthly":[0,0,0,1571,0,0,1571,0,0,1571,0,1571,0,0,1571,0,0]},{"hosp":"老人復健綜合醫院","trend":"衰退","yoy":-86.7,"v2025":1571,"v2026":209,"v2026_total":1048,"monthly":[0,0,0,0,0,0,0,0,1048,0,0,2095,0,0,0,1048,0]},{"hosp":"聯新-平鎮延平藥局","trend":"成長","yoy":null,"v2025":0,"v2026":171,"v2026_total":857,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,857,0,0,0]},{"hosp":"宏恩台中","trend":"衰退","yoy":-100.0,"v2025":1714,"v2026":0,"v2026_total":0,"monthly":[0,1714,1714,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"hosp":"小港安泰","trend":"衰退","yoy":-100.0,"v2025":1771,"v2026":0,"v2026_total":0,"monthly":[0,1771,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"hosp":"竹山秀傳","trend":"衰退","yoy":-100.0,"v2025":1352,"v2026":0,"v2026_total":0,"monthly":[1352,0,0,0,0,1352,1352,0,0,0,0,0,0,0,0,0,0]},{"hosp":"軍新竹813","trend":"衰退","yoy":-100.0,"v2025":5305,"v2026":0,"v2026_total":0,"monthly":[0,0,0,5305,0,5305,0,5305,0,5305,5305,0,0,0,0,0,0]}],"Lote":[{"hosp":"北市忠孝","trend":"持平","yoy":-13.2,"v2025":104343,"v2026":90575,"v2026_total":452877,"monthly":[93715,93715,117143,187430,62476,195237,70762,84914,42457,148600,70762,84914,155676,99067,99067,99067,0]},{"hosp":"北市松德","trend":"持平","yoy":7.2,"v2025":69149,"v2026":74158,"v2026_total":370791,"monthly":[85905,62476,85905,43733,78095,85904,56610,49533,114634,42457,99067,25474,70762,66516,76422,79253,77838]},{"hosp":"為恭醫院","trend":"持平","yoy":-3.6,"v2025":56539,"v2026":54476,"v2026_total":272383,"monthly":[99048,39619,34667,69333,64381,34667,64381,69334,54476,44571,69334,34667,128762,0,69334,34667,39620]},{"hosp":"中國附醫(急重症)","trend":"成長","yoy":46.8,"v2025":35492,"v2026":52099,"v2026_total":260498,"monthly":[36648,24762,29715,36648,31696,31696,29715,35658,36648,46553,56457,29714,77258,29714,54476,39620,59430]},{"hosp":"部嘉義","trend":"成長","yoy":24.9,"v2025":37845,"v2026":47269,"v2026_total":236345,"monthly":[22057,36761,32350,41173,35291,47054,30880,48525,41173,39627,39627,39627,87745,28305,35381,56609,28305]},{"hosp":"部屏東","trend":"衰退","yoy":-22.3,"v2025":51007,"v2026":39626,"v2026_total":198133,"monthly":[58820,58820,29410,88230,58820,29410,58820,58820,29410,56610,28305,56610,70761,0,70762,28305,28305]},{"hosp":"童綜合醫院","trend":"成長","yoy":13.3,"v2025":31886,"v2026":36137,"v2026_total":180687,"monthly":[0,31886,31886,31886,31886,0,31886,31886,31886,31886,31886,0,53143,31886,31886,31886,31886]},{"hosp":"慈濟花蓮","trend":"衰退","yoy":-40.3,"v2025":56363,"v2026":33657,"v2026_total":168287,"monthly":[70857,35429,53143,70857,0,53143,53143,53143,70857,53143,53143,53143,0,35429,35429,35429,62000]},{"hosp":"彰化基督教","trend":"成長","yoy":30.2,"v2025":23127,"v2026":30113,"v2026_total":150569,"monthly":[0,0,0,13286,22145,22143,26571,17714,17714,26571,26571,35428,26571,26571,35428,35428,26571]},{"hosp":"高市凱旋","trend":"衰退","yoy":-39.2,"v2025":47928,"v2026":29161,"v2026_total":145805,"monthly":[49995,35290,45584,22056,35290,60288,36761,45583,102930,0,42470,50962,32558,33975,28311,22650,28311]},{"hosp":"聖馬爾定","trend":"持平","yoy":1.4,"v2025":18877,"v2026":19144,"v2026_total":95722,"monthly":[20343,20343,0,20343,20343,20343,15257,15114,15114,30228,15114,15114,35266,0,30228,15114,15114]},{"hosp":"台中中山附醫","trend":"成長","yoy":38.9,"v2025":11008,"v2026":15295,"v2026_total":76475,"monthly":[13905,6953,6953,13906,13906,6953,13904,13904,13904,6952,6952,13904,20857,6952,13904,20857,13905]},{"hosp":"東元綜合醫院","trend":"衰退","yoy":-23.5,"v2025":17165,"v2026":13124,"v2026_total":65623,"monthly":[0,15798,0,13368,13368,18229,0,12152,15798,31597,0,17013,36457,0,0,14583,14583]},{"hosp":"軍北投818","trend":"衰退","yoy":-49.9,"v2025":24593,"v2026":12318,"v2026_total":61591,"monthly":[36320,0,28647,0,24351,20053,15756,0,21486,30080,0,20053,44403,0,0,4297,12891]},{"hosp":"屏東榮總龍泉分院","trend":"衰退","yoy":-47.4,"v2025":23148,"v2026":12168,"v2026_total":60841,"monthly":[28167,20281,18027,11267,13520,16900,16900,13520,31547,16900,67600,0,0,0,28167,0,32674]},{"hosp":"部嘉南療","trend":"衰退","yoy":-59.9,"v2025":28233,"v2026":11322,"v2026_total":56610,"monthly":[0,0,29410,0,29410,8823,29410,0,44114,0,0,0,0,28305,0,0,28305]},{"hosp":"北市忠孝(信義門診)","trend":"持平","yoy":2.6,"v2025":11038,"v2026":11321,"v2026_total":56609,"monthly":[0,0,0,0,0,0,11322,14152,0,8491,7076,14152,21228,14152,0,21229,0]},{"hosp":"中國新竹","trend":"成長","yoy":23.5,"v2025":7056,"v2026":8716,"v2026_total":43581,"monthly":[0,0,0,4952,0,4952,2971,7923,4952,10895,9905,9905,4952,7924,7924,9905,12876]},{"hosp":"中國北港","trend":"成長","yoy":131.7,"v2025":3590,"v2026":8320,"v2026_total":41601,"monthly":[4952,2971,0,2971,0,0,0,1981,1981,4952,3962,4952,17829,7924,0,9905,5943]},{"hosp":"宏仁診所","trend":"衰退","yoy":-60.0,"v2025":19810,"v2026":7924,"v2026_total":39620,"monthly":[19810,0,0,0,0,19810,0,0,19810,0,0,0,19810,0,0,0,19810]},{"hosp":"悅思身心診所","trend":"衰退","yoy":-33.3,"v2025":11228,"v2026":7485,"v2026_total":37428,"monthly":[0,0,0,0,0,0,0,0,12476,0,8733,12476,0,0,12476,12476,12476]},{"hosp":"部恆春","trend":"持平","yoy":-3.0,"v2025":7296,"v2026":7076,"v2026_total":35380,"monthly":[7352,7352,7352,0,7352,7352,7352,7352,7352,7076,0,7076,7076,28304,0,0,0]},{"hosp":"市立安南","trend":"衰退","yoy":-46.2,"v2025":12876,"v2026":6933,"v2026_total":34666,"monthly":[9905,19810,14857,0,9905,14857,9905,19810,9905,9905,0,9905,9905,9905,0,9904,4952]},{"hosp":"門諾醫院","trend":"成長","yoy":100.0,"v2025":3276,"v2026":6552,"v2026_total":32760,"monthly":[2621,0,0,2621,0,0,0,2621,3931,3931,0,3931,3931,9173,6552,6552,6552]},{"hosp":"高雄榮總","trend":"衰退","yoy":-42.0,"v2025":11267,"v2026":6534,"v2026_total":32674,"monthly":[11267,11267,0,11267,11267,11267,11267,0,11267,0,11267,11267,0,11267,11267,0,10140]},{"hosp":"高市民生","trend":"持平","yoy":-6.7,"v2025":6065,"v2026":5661,"v2026_total":28308,"monthly":[4411,0,7352,2941,4411,4411,5882,4411,14704,0,0,0,0,14156,14152,0,0]},{"hosp":"李綜合苑裡","trend":"衰退","yoy":-40.0,"v2025":8891,"v2026":5334,"v2026_total":26674,"monthly":[8891,0,8891,0,0,8891,0,8891,8891,0,0,0,20005,0,0,6669,0]},{"hosp":"部八里療","trend":"衰退","yoy":-27.5,"v2025":7030,"v2026":5094,"v2026_total":25473,"monthly":[5882,0,1470,2941,7352,7352,0,7352,16174,7352,7352,7076,7076,0,4245,7076,7076]},{"hosp":"台東聖母","trend":"衰退","yoy":-50.9,"v2025":10345,"v2026":5082,"v2026_total":25410,"monthly":[7623,0,7623,0,6352,0,12705,0,12705,0,12705,12705,12705,12705,0,0,0]},{"hosp":"員郭醫院","trend":"持平","yoy":-2.3,"v2025":5133,"v2026":5016,"v2026_total":25080,"monthly":[0,2640,3960,5280,5280,0,6600,5280,5280,0,6600,5280,6600,6600,0,7920,3960]},{"hosp":"慈濟玉里","trend":"衰退","yoy":-30.0,"v2025":7085,"v2026":4960,"v2026_total":24800,"monthly":[7086,0,0,3543,8857,5314,5314,10628,0,10628,0,5314,5314,7086,5314,7086,0]},{"hosp":"李綜合大甲","trend":"衰退","yoy":-76.9,"v2025":17338,"v2026":4001,"v2026_total":20005,"monthly":[0,0,4446,0,5557,4446,0,0,63351,0,0,8891,0,11114,0,8891,0]},{"hosp":"景美醫院","trend":"衰退","yoy":-25.5,"v2025":4879,"v2026":3634,"v2026_total":18172,"monthly":[6057,3029,1514,6057,4543,3029,9085,0,4543,0,6058,0,6058,4543,0,7571,0]},{"hosp":"屏東榮總","trend":"衰退","yoy":-36.8,"v2025":5351,"v2026":3380,"v2026_total":16900,"monthly":[1126,5633,6758,2253,3380,7886,4506,2253,6759,9012,3379,11267,0,0,11267,0,5633]},{"hosp":"部新營","trend":"衰退","yoy":-36.6,"v2025":4907,"v2026":3113,"v2026_total":15566,"monthly":[7352,0,0,4411,4411,0,4411,4411,2941,7076,0,4245,0,7076,4245,0,4245]},{"hosp":"軍新竹813","trend":"衰退","yoy":-41.2,"v2025":4870,"v2026":2865,"v2026_total":14325,"monthly":[0,2865,0,0,0,2865,5730,10026,0,0,2865,0,2865,2865,2865,5730,0]},{"hosp":"軍桃園804","trend":"衰退","yoy":-58.3,"v2025":6875,"v2026":2864,"v2026_total":14323,"monthly":[0,14324,0,0,0,0,7162,0,4297,0,4297,4297,4297,0,5729,4297,0]},{"hosp":"維康-信光藥局(新光醫院)","trend":"衰退","yoy":-35.0,"v2025":4252,"v2026":2764,"v2026_total":13822,"monthly":[0,0,0,0,3402,3402,0,0,0,5102,5102,0,3402,3402,3509,3509,0]},{"hosp":"屏東榮總榮譽之家","trend":"持平","yoy":-13.4,"v2025":2346,"v2026":2033,"v2026_total":10166,"monthly":[2253,2253,2253,2253,2253,3379,2253,2253,2253,2253,2253,2253,2830,2830,2253,2253,0]},{"hosp":"佑民醫院","trend":"衰退","yoy":-71.2,"v2025":5762,"v2026":1659,"v2026_total":8296,"monthly":[10371,5186,0,5186,5186,5186,5186,0,5186,5186,0,5186,0,2074,2074,2074,2074]},{"hosp":"聖功醫院","trend":"衰退","yoy":-69.0,"v2025":4480,"v2026":1390,"v2026_total":6952,"monthly":[8343,4171,4171,4171,0,4171,4171,0,4171,0,4171,2781,0,4171,0,0,2781]},{"hosp":"桃園榮民","trend":"成長","yoy":null,"v2025":0,"v2026":1282,"v2026_total":6411,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,6411,0,0,0]},{"hosp":"弘大醫院","trend":"衰退","yoy":-74.3,"v2025":3425,"v2026":880,"v2026_total":4404,"monthly":[0,6606,0,2202,2202,4404,2202,4404,2202,0,3303,3303,0,0,0,2202,2202]},{"hosp":"台東基督教","trend":"衰退","yoy":-81.7,"v2025":2701,"v2026":495,"v2026_total":2476,"monthly":[2476,0,2476,2476,2476,2476,4952,2476,2476,2476,2476,2476,0,2476,0,0,0]},{"hosp":"維康信光藥局(新光醫院)","trend":"衰退","yoy":-100.0,"v2025":4942,"v2026":0,"v2026_total":0,"monthly":[4942,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"hosp":"美德醫院","trend":"衰退","yoy":-100.0,"v2025":8150,"v2026":0,"v2026_total":0,"monthly":[0,0,0,8891,0,0,8891,0,0,0,6669,0,0,0,0,0,0]}],"Cospirit":[{"hosp":"信安醫院","trend":"成長","yoy":26.0,"v2025":21805,"v2026":27466,"v2026_total":137333,"monthly":[24429,0,16286,24286,16190,24286,16190,16190,24285,32381,32381,12952,48571,32381,32381,0,24000]},{"hosp":"宏恩龍安","trend":"衰退","yoy":-86.8,"v2025":2796,"v2026":368,"v2026_total":1841,"monthly":[0,0,0,3752,0,0,0,0,1841,0,0,0,1841,0,0,0,0]}],"Epine":[{"hosp":"嘉義基督教","trend":"持平","yoy":-2.0,"v2025":29167,"v2026":28571,"v2026_total":142859,"monthly":[35715,21429,35715,21429,21429,28572,28572,42858,21429,21429,50001,21429,21429,28571,28572,42858,21429]},{"hosp":"海天醫院","trend":"成長","yoy":16.4,"v2025":24539,"v2026":28571,"v2026_total":142857,"monthly":[36904,23809,23809,8952,23809,23809,23809,23809,30190,21571,23809,30190,31238,37619,26762,16857,30381]},{"hosp":"北市松德","trend":"成長","yoy":15.2,"v2025":14829,"v2026":17085,"v2026_total":85429,"monthly":[11142,14486,11142,14362,17676,14362,12048,13143,15333,16429,23000,0,15333,12048,17524,9857,30667]},{"hosp":"部草屯療","trend":"衰退","yoy":-19.8,"v2025":19868,"v2026":15931,"v2026_total":79658,"monthly":[15286,14277,0,21628,10829,14438,11724,14438,0,52952,23953,19162,20381,20381,0,18839,20057]},{"hosp":"信安醫院","trend":"成長","yoy":33.8,"v2025":11709,"v2026":15666,"v2026_total":78333,"monthly":[12381,0,7619,6667,6666,8571,15476,9524,8572,23333,6666,23333,12381,20952,14762,13571,16667]},{"hosp":"維德醫院","trend":"成長","yoy":22.6,"v2025":9381,"v2026":11503,"v2026_total":57516,"monthly":[10214,8976,5976,11238,10619,8914,5948,18891,2967,23534,2981,2324,18906,10605,10580,8839,8586]},{"hosp":"悅思身心診所","trend":"成長","yoy":11.0,"v2025":7999,"v2026":8876,"v2026_total":44381,"monthly":[0,7999,0,8000,8000,0,8000,0,8000,0,8000,8000,8000,0,4000,16191,16190]},{"hosp":"李綜合大甲","trend":"持平","yoy":9.9,"v2025":7953,"v2026":8739,"v2026_total":43697,"monthly":[10638,6724,8400,1686,8677,8167,6534,8115,7043,8677,12610,8167,7096,10362,7096,12200,6943]},{"hosp":"員郭醫院","trend":"持平","yoy":-5.2,"v2025":9222,"v2026":8738,"v2026_total":43694,"monthly":[0,14971,5714,9028,16628,0,5714,10457,7371,9028,4286,9028,18056,6171,0,10448,9019]},{"hosp":"嘉義陽明","trend":"持平","yoy":-8.3,"v2025":9308,"v2026":8533,"v2026_total":42665,"monthly":[10667,8533,8533,8533,8533,10666,2133,17066,0,8533,17066,2133,8533,8533,8533,8533,8533]},{"hosp":"慶昇醫院","trend":"成長","yoy":43.9,"v2025":5123,"v2026":7374,"v2026_total":36873,"monthly":[3638,3638,7276,6704,6704,3352,6704,3352,10056,3352,3352,3352,16761,0,6704,6704,6704]},{"hosp":"黎明健康藥局(光中身心診所)","trend":"衰退","yoy":-47.4,"v2025":13214,"v2026":6952,"v2026_total":34761,"monthly":[20476,0,0,22381,0,0,4286,0,0,5714,0,0,0,19047,0,15714,0]},{"hosp":"宏恩龍安","trend":"衰退","yoy":-44.4,"v2025":11582,"v2026":6445,"v2026_total":32228,"monthly":[4686,9372,9371,12781,19096,8800,16895,12495,15400,8800,4400,16895,8800,0,4400,16838,2190]},{"hosp":"北醫萬芳","trend":"成長","yoy":null,"v2025":0,"v2026":5600,"v2026_total":28000,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,28000]},{"hosp":"部朴子","trend":"成長","yoy":15.2,"v2025":4235,"v2026":4876,"v2026_total":24384,"monthly":[8076,2019,4039,3581,3581,4476,3581,4476,3581,4877,4876,3657,4877,6096,4877,3657,4877]},{"hosp":"李綜合苑裡","trend":"持平","yoy":4.6,"v2025":4626,"v2026":4838,"v2026_total":24192,"monthly":[9524,3357,5038,1124,3267,6481,4286,0,7553,4286,4848,1124,10820,0,6429,562,6381]},{"hosp":"高市民生","trend":"成長","yoy":24.5,"v2025":3380,"v2026":4209,"v2026_total":21046,"monthly":[0,3076,3076,2713,2713,2713,2715,2713,0,3570,0,7139,7144,0,10716,0,3186]},{"hosp":"北醫雙和","trend":"成長","yoy":null,"v2025":0,"v2026":3733,"v2026_total":18667,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18667]},{"hosp":"北市仁愛","trend":"成長","yoy":null,"v2025":0,"v2026":3285,"v2026_total":16429,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16429]},{"hosp":"美德醫院","trend":"衰退","yoy":-63.3,"v2025":7009,"v2026":2571,"v2026_total":12858,"monthly":[8952,0,8952,0,0,6429,0,0,6429,0,0,4286,4286,4286,4286,0,0]},{"hosp":"盧亞人醫院","trend":"衰退","yoy":-28.4,"v2025":3470,"v2026":2485,"v2026_total":12428,"monthly":[0,3390,1695,3390,0,3390,0,9038,0,0,1695,1695,7343,1695,3390,0,0]},{"hosp":"景美醫院","trend":"衰退","yoy":-49.8,"v2025":4809,"v2026":2412,"v2026_total":12062,"monthly":[4190,4190,0,4095,0,0,8190,0,4095,0,4095,0,4095,0,4095,3872,0]},{"hosp":"北市陽明","trend":"成長","yoy":null,"v2025":0,"v2026":1095,"v2026_total":5476,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5476]},{"hosp":"北醫","trend":"成長","yoy":null,"v2025":0,"v2026":933,"v2026_total":4667,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4667]},{"hosp":"宏濟醫院","trend":"衰退","yoy":-80.0,"v2025":3810,"v2026":762,"v2026_total":3810,"monthly":[0,0,0,0,0,0,0,0,3810,0,0,0,0,0,3810,0,0]},{"hosp":"李綜合順安","trend":"衰退","yoy":-63.2,"v2025":867,"v2026":319,"v2026_total":1595,"monthly":[0,562,0,0,0,1071,0,0,1071,0,562,1071,0,0,0,1033,562]},{"hosp":"為恭醫院","trend":"成長","yoy":null,"v2025":0,"v2026":297,"v2026_total":1486,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,1486,0,0,0]},{"hosp":"宏慈療養院","trend":"衰退","yoy":-100.0,"v2025":5714,"v2026":0,"v2026_total":0,"monthly":[0,0,0,3810,0,7619,0,0,0,0,0,0,0,0,0,0,0]}],"Exprexa":[{"hosp":"海天醫院","trend":"衰退","yoy":-44.0,"v2025":69120,"v2026":38720,"v2026_total":193600,"monthly":[128000,64000,0,55467,55467,55467,55467,55467,55467,55467,0,110934,55467,0,55467,41333,41333]},{"hosp":"宏恩龍安","trend":"衰退","yoy":-43.2,"v2025":39511,"v2026":22457,"v2026_total":112288,"monthly":[53533,62208,50146,23729,24448,24448,50315,47126,48896,25867,24448,38976,71573,0,24448,16267,0]},{"hosp":"麻豆新樓","trend":"持平","yoy":-2.5,"v2025":11246,"v2026":10960,"v2026_total":54800,"monthly":[9760,14640,9760,14400,14400,9600,9600,14400,4800,14400,9600,9600,24000,0,9600,8480,12720]},{"hosp":"信安醫院","trend":"衰退","yoy":-16.4,"v2025":11032,"v2026":9226,"v2026_total":46134,"monthly":[13760,11467,0,11467,11200,11200,19867,0,11200,11200,5600,3360,14667,5600,5600,14667,5600]},{"hosp":"員郭醫院","trend":"持平","yoy":-11.6,"v2025":9588,"v2026":8472,"v2026_total":42364,"monthly":[0,10093,0,6056,10093,0,12112,18167,0,8074,6056,6056,14130,8074,0,10080,10080]},{"hosp":"李綜合苑裡","trend":"持平","yoy":8.7,"v2025":4280,"v2026":4650,"v2026_total":23254,"monthly":[5120,3840,0,0,6267,3760,5013,5014,2507,2507,2506,6267,5014,3760,6266,2347,5867]},{"hosp":"美德醫院","trend":"衰退","yoy":-56.8,"v2025":8554,"v2026":3696,"v2026_total":18480,"monthly":[7680,0,0,12533,0,12533,0,0,5013,0,5013,0,7520,6267,0,4693,0]},{"hosp":"李綜合大甲","trend":"衰退","yoy":-24.2,"v2025":3223,"v2026":2443,"v2026_total":12215,"monthly":[3840,2560,2560,2507,0,3760,3760,5013,0,0,2507,2507,2507,2507,2507,2347,2347]},{"hosp":"軍北投818","trend":"衰退","yoy":-78.7,"v2025":9849,"v2026":2093,"v2026_total":10467,"monthly":[0,0,0,0,5253,0,10506,7880,0,15760,0,0,2627,0,0,7840,0]},{"hosp":"台南新樓","trend":"衰退","yoy":-40.6,"v2025":2568,"v2026":1525,"v2026_total":7626,"monthly":[4880,0,0,1600,1600,1600,1600,3200,1600,3200,3200,3200,4800,0,0,1413,1413]},{"hosp":"悅思身心診所","trend":"衰退","yoy":-73.1,"v2025":4952,"v2026":1333,"v2026_total":6667,"monthly":[0,0,0,3467,3467,0,3467,3467,6934,0,3467,10400,0,0,0,0,6667]},{"hosp":"宏慈療養院","trend":"衰退","yoy":-100.0,"v2025":3467,"v2026":0,"v2026_total":0,"monthly":[3467,0,0,0,3467,0,0,3467,0,0,0,0,0,0,0,0,0]},{"hosp":"宏濟醫院","trend":"衰退","yoy":-100.0,"v2025":4044,"v2026":0,"v2026_total":0,"monthly":[0,0,3467,0,3467,0,5200,0,0,0,0,0,0,0,0,0,0]}],"Ezole":[{"hosp":"軍新竹813","trend":"成長","yoy":605.4,"v2025":8457,"v2026":59657,"v2026_total":298286,"monthly":[0,3514,3514,7020,14042,5266,8776,10531,8776,3510,8776,19307,52657,96538,52657,35067,61367]},{"hosp":"嘉義陽明","trend":"衰退","yoy":-21.4,"v2025":67619,"v2026":53116,"v2026_total":265581,"monthly":[50285,60344,60344,57464,123361,93486,93486,46743,46743,93486,46743,38952,46743,85695,46743,43200,43200]},{"hosp":"部嘉南療","trend":"成長","yoy":329.6,"v2025":6960,"v2026":29897,"v2026_total":149485,"monthly":[0,0,0,0,5905,0,5905,5905,0,11390,0,5695,22781,45562,28476,26333,26333]},{"hosp":"部台北","trend":"持平","yoy":-7.6,"v2025":28856,"v2026":26651,"v2026_total":133256,"monthly":[0,0,0,0,0,0,0,0,0,46701,17086,22781,34171,39866,17086,23700,18433]},{"hosp":"部草屯療","trend":"成長","yoy":50.6,"v2025":15845,"v2026":23871,"v2026_total":119355,"monthly":[2541,2541,0,4724,0,0,3542,2362,0,14238,62648,34171,28476,31893,0,29493,29493]},{"hosp":"北市松德","trend":"持平","yoy":-4.3,"v2025":13475,"v2026":12891,"v2026_total":64455,"monthly":[16286,16286,21714,8076,15143,15143,13629,12720,17262,4543,13629,7269,13629,9994,15446,12693,12693]},{"hosp":"信安醫院","trend":"衰退","yoy":-27.7,"v2025":15153,"v2026":10961,"v2026_total":54809,"monthly":[21667,13000,0,12714,8476,8476,21190,0,16952,16952,16952,0,16952,12714,12714,0,12429]},{"hosp":"海天醫院","trend":"衰退","yoy":-32.4,"v2025":15833,"v2026":10704,"v2026_total":53523,"monthly":[0,13571,0,13571,9048,18095,0,18095,0,18095,18095,18095,0,18095,0,17714,17714]},{"hosp":"部旗山","trend":"成長","yoy":228.0,"v2025":2848,"v2026":9340,"v2026_total":46702,"monthly":[0,0,0,0,0,0,0,0,0,2848,0,0,0,15378,31324,0,0]},{"hosp":"悅思身心診所","trend":"衰退","yoy":-29.1,"v2025":12571,"v2026":8914,"v2026_total":44570,"monthly":[11429,11429,11429,11428,11428,0,11428,11428,22857,0,11428,11428,11428,0,11428,10857,10857]},{"hosp":"聖馬爾定","trend":"成長","yoy":17.7,"v2025":4240,"v2026":4989,"v2026_total":24945,"monthly":[0,0,0,0,0,0,0,0,0,0,4240,0,3029,4846,6663,6938,3469]},{"hosp":"軍北投818","trend":"成長","yoy":24.1,"v2025":3793,"v2026":4706,"v2026_total":23530,"monthly":[4538,0,0,3036,2277,3795,0,4554,3795,1518,3795,6831,15940,0,0,7590,0]},{"hosp":"維德醫院","trend":"成長","yoy":21.2,"v2025":2704,"v2026":3276,"v2026_total":16384,"monthly":[2857,0,2857,569,1137,3980,1706,5686,0,0,2843,0,2843,4549,6254,1643,1095]},{"hosp":"黎明健康藥局(光中身心診所)","trend":"成長","yoy":null,"v2025":0,"v2026":2400,"v2026_total":12001,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12001,0]},{"hosp":"員郭醫院","trend":"衰退","yoy":-58.8,"v2025":4196,"v2026":1727,"v2026_total":8635,"monthly":[0,4937,0,3703,2469,0,7406,0,2469,0,0,0,2468,0,0,2467,3700]},{"hosp":"北市仁愛","trend":"衰退","yoy":-38.6,"v2025":2663,"v2026":1634,"v2026_total":8172,"monthly":[4343,3257,0,0,0,2019,0,1817,2726,0,1817,0,2726,0,2726,0,2720]},{"hosp":"部朴子","trend":"持平","yoy":-10.2,"v2025":1709,"v2026":1535,"v2026_total":7675,"monthly":[0,0,0,0,0,0,0,0,0,0,1709,0,1709,2278,0,1054,2634]},{"hosp":"部嘉義","trend":"成長","yoy":null,"v2025":0,"v2026":1053,"v2026_total":5267,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5267]},{"hosp":"安心藥局(平和身心診所)","trend":"成長","yoy":null,"v2025":0,"v2026":560,"v2026_total":2800,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,2400,400,0,0,0]},{"hosp":"美德醫院","trend":"成長","yoy":null,"v2025":0,"v2026":439,"v2026_total":2196,"monthly":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,762,1434,0]},{"hosp":"台東聖母","trend":"衰退","yoy":-90.0,"v2025":2122,"v2026":212,"v2026_total":1060,"monthly":[0,0,2133,0,1060,0,0,1060,2120,0,4240,0,1060,0,0,0,0]},{"hosp":"宏恩龍安","trend":"衰退","yoy":-100.0,"v2025":4076,"v2026":0,"v2026_total":0,"monthly":[4167,0,0,0,3986,0,0,0,0,0,0,0,0,0,0,0,0]},{"hosp":"軍桃園804","trend":"衰退","yoy":-100.0,"v2025":5268,"v2026":0,"v2026_total":0,"monthly":[0,5271,0,5265,0,0,0,0,0,0,0,0,0,0,0,0,0]}],"Tonex":[{"hosp":"高雄榮總","trend":"成長","yoy":21.3,"v2025":15189,"v2026":18425,"v2026_total":92125,"monthly":[7680,11520,7680,15360,14740,25795,18425,18425,18425,14740,14740,14740,18425,18425,18425,36850,0]},{"hosp":"宜蘭仁愛","trend":"持平","yoy":-4.8,"v2025":8640,"v2026":8229,"v2026_total":41145,"monthly":[8229,0,8229,12343,8229,0,8229,8229,8229,8229,8229,8229,8229,8229,8229,8229,8229]},{"hosp":"台南榮民","trend":"衰退","yoy":-34.3,"v2025":7850,"v2026":5159,"v2026_total":25795,"monthly":[0,3840,0,11055,7370,0,11055,7370,7370,7370,0,7370,7370,11055,7370,0,0]},{"hosp":"門諾醫院","trend":"衰退","yoy":-40.3,"v2025":7379,"v2026":4409,"v2026_total":22047,"monthly":[0,7403,0,7403,7403,0,7403,7349,0,7349,7349,0,7349,7349,0,7349,0]},{"hosp":"弘大醫院","trend":"衰退","yoy":-20.2,"v2025":4446,"v2026":3548,"v2026_total":17740,"monthly":[0,4526,0,4435,4435,4435,0,4435,4435,0,4435,4435,0,4435,4435,4435,4435]},{"hosp":"北市關渡","trend":"衰退","yoy":-23.8,"v2025":4236,"v2026":3229,"v2026_total":16146,"monthly":[3345,3345,6690,0,3154,3154,6536,3229,3229,6458,3229,0,6459,0,3229,3229,3229]},{"hosp":"景美醫院","trend":"衰退","yoy":-40.0,"v2025":3649,"v2026":2188,"v2026_total":10944,"monthly":[0,0,3655,0,3648,0,0,0,3648,0,3648,0,3648,0,0,3648,3648]},{"hosp":"宏恩龍安","trend":"衰退","yoy":-60.0,"v2025":4032,"v2026":1612,"v2026_total":8064,"monthly":[0,0,0,4032,0,0,0,0,0,0,0,0,4032,0,0,0,4032]},{"hosp":"員林郭醫院大村","trend":"衰退","yoy":-76.0,"v2025":6148,"v2026":1475,"v2026_total":7378,"monthly":[0,0,3690,0,7378,0,0,0,0,7378,0,0,0,0,7378,0,0]},{"hosp":"宏恩台中","trend":"衰退","yoy":-80.2,"v2025":4064,"v2026":806,"v2026_total":4032,"monthly":[0,4114,4114,0,4032,0,0,0,4032,0,4032,0,4032,0,0,0,0]},{"hosp":"信安醫院","trend":"衰退","yoy":-100.0,"v2025":5508,"v2026":0,"v2026_total":0,"monthly":[0,0,4142,0,0,0,4128,0,0,0,0,8256,0,0,0,0,0]},{"hosp":"員郭醫院","trend":"衰退","yoy":-100.0,"v2025":8229,"v2026":0,"v2026_total":0,"monthly":[0,0,8229,0,0,8229,0,8229,0,0,0,0,0,0,0,0,0]},{"hosp":"宜蘭員山","trend":"衰退","yoy":-100.0,"v2025":6171,"v2026":0,"v2026_total":0,"monthly":[0,0,0,4114,0,0,0,8229,0,0,0,0,0,0,0,0,0]},{"hosp":"部嘉南療","trend":"衰退","yoy":-100.0,"v2025":3673,"v2026":0,"v2026_total":0,"monthly":[0,0,0,3672,0,0,0,0,0,0,3675,0,0,0,0,0,0]}],"Bisadyl Supp":[{"hosp":"宏仁醫院","trend":"衰退","yoy":-20.0,"v2025":37714,"v2026":30171,"v2026_total":150856,"monthly":[0,0,37714,0,37714,0,0,37714,37714,0,0,0,37714,37714,37714,0,37714]},{"hosp":"常春醫院","trend":"持平","yoy":8.0,"v2025":20952,"v2026":22628,"v2026_total":113142,"monthly":[0,18857,18857,18857,18857,18857,18857,18857,0,0,37714,18857,37714,37714,0,37714,0]},{"hosp":"埔里基督教","trend":"持平","yoy":-14.6,"v2025":18654,"v2026":15923,"v2026_total":79619,"monthly":[14476,29676,12667,14477,16286,19905,36190,0,14476,10857,21715,14476,21714,5429,21714,12667,18095]},{"hosp":"振興醫院","trend":"衰退","yoy":-16.4,"v2025":17233,"v2026":14400,"v2026_total":72000,"monthly":[26800,12000,24000,12000,12000,24000,12000,24000,12000,12000,24000,12000,24000,12000,12000,12000,12000]},{"hosp":"宜蘭員山","trend":"持平","yoy":-3.4,"v2025":10771,"v2026":10400,"v2026_total":52001,"monthly":[11143,7429,11143,7429,18572,0,11143,11143,0,7429,11143,11143,11143,11143,0,22286,7429]},{"hosp":"北市松德","trend":"持平","yoy":-8.9,"v2025":10276,"v2026":9360,"v2026_total":46800,"monthly":[13371,7428,8914,10400,12629,8914,10029,4086,8543,14857,13000,11143,13371,12257,9286,6686,5200]},{"hosp":"嘉義陽明","trend":"衰退","yoy":-17.5,"v2025":10666,"v2026":8800,"v2026_total":44000,"monthly":[8000,0,16000,8000,0,16000,0,8000,8000,16000,8000,8000,12000,8000,8000,8000,8000]},{"hosp":"蘇澳榮民","trend":"持平","yoy":-4.4,"v2025":8653,"v2026":8274,"v2026_total":41370,"monthly":[9735,0,7301,14603,0,4868,4868,7301,9735,9735,9735,0,12168,14601,0,0,14601]},{"hosp":"部新營","trend":"持平","yoy":8.7,"v2025":7154,"v2026":7778,"v2026_total":38893,"monthly":[9286,3714,7428,5572,7428,11142,5572,7428,7428,4812,8019,8019,8019,12028,6015,8019,4812]},{"hosp":"東華醫院","trend":"衰退","yoy":-60.0,"v2025":18857,"v2026":7542,"v2026_total":37714,"monthly":[0,0,0,0,0,0,18857,0,0,0,18857,18857,37714,0,0,0,0]},{"hosp":"安心醫院","trend":"衰退","yoy":-27.3,"v2025":7962,"v2026":5790,"v2026_total":28952,"monthly":[8686,0,0,0,0,0,0,7238,0,0,0,0,18095,0,0,10857,0]},{"hosp":"宜蘭仁愛","trend":"持平","yoy":-4.0,"v2025":5803,"v2026":5571,"v2026_total":27857,"monthly":[3714,7429,0,7429,0,7429,3714,3714,7428,0,0,5571,5571,11143,3714,7429,0]},{"hosp":"天晟醫院(天成生醫)","trend":"衰退","yoy":-41.0,"v2025":4857,"v2026":2866,"v2026_total":14333,"monthly":[10667,6667,0,0,1667,0,5000,3333,0,5000,1667,0,11666,0,0,0,2667]},{"hosp":"員山榮民","trend":"衰退","yoy":-35.8,"v2025":4171,"v2026":2676,"v2026_total":13383,"monthly":[4866,0,4868,2433,0,4867,0,4867,0,0,3650,3650,6083,0,0,3650,3650]},{"hosp":"天祥醫院(天成生醫)","trend":"衰退","yoy":-28.6,"v2025":2333,"v2026":1666,"v2026_total":8334,"monthly":[0,0,3333,0,0,0,1667,0,0,3333,1000,0,6667,0,0,1667,0]},{"hosp":"李綜合苑裡","trend":"衰退","yoy":-30.0,"v2025":2177,"v2026":1524,"v2026_total":7620,"monthly":[3810,0,0,1905,1905,1905,0,1905,0,1905,1905,0,3810,0,1905,0,1905]},{"hosp":"盧亞人醫院","trend":"衰退","yoy":-68.0,"v2025":3619,"v2026":1158,"v2026_total":5790,"monthly":[3619,3619,1448,3619,3619,7238,0,3619,3619,3619,3619,2171,3619,0,0,2171,0]},{"hosp":"和信治癌","trend":"衰退","yoy":-52.0,"v2025":2286,"v2026":1097,"v2026_total":5486,"monthly":[2286,0,0,2286,0,2286,0,0,0,2286,0,0,2743,0,0,0,2743]},{"hosp":"天成醫院(天成生醫)","trend":"衰退","yoy":-59.0,"v2025":2277,"v2026":933,"v2026_total":4666,"monthly":[2000,1000,2000,0,3333,0,0,2000,0,3333,0,0,0,1333,0,0,3333]},{"hosp":"東元綜合醫院","trend":"衰退","yoy":-72.3,"v2025":3214,"v2026":891,"v2026_total":4457,"monthly":[0,2400,0,3429,0,2743,2743,0,2400,2400,2400,7200,0,0,0,2400,2057]},{"hosp":"慈祐醫院","trend":"衰退","yoy":-80.0,"v2025":3810,"v2026":762,"v2026_total":3810,"monthly":[0,0,0,0,0,0,0,0,0,0,3810,0,0,3810,0,0,0]},{"hosp":"宏恩龍安","trend":"衰退","yoy":-87.8,"v2025":1220,"v2026":148,"v2026_total":743,"monthly":[0,1486,1114,1486,0,1486,0,1114,1114,0,743,0,743,0,0,0,0]},{"hosp":"員郭醫院","trend":"衰退","yoy":-100.0,"v2025":4000,"v2026":0,"v2026_total":0,"monthly":[0,0,0,6858,0,0,0,1714,0,0,3429,0,0,0,0,0,0]}],"Epram":[{"hosp":"北市松德","trend":"衰退","yoy":-21.6,"v2025":40508,"v2026":31771,"v2026_total":158856,"monthly":[0,0,0,0,0,0,26476,46333,39714,37067,52952,0,26476,39714,39714,26476,26476]},{"hosp":"部台中","trend":"衰退","yoy":-24.4,"v2025":40716,"v2026":30793,"v2026_total":153968,"monthly":[50743,42286,43696,48952,45281,36714,36714,39162,48952,31000,31000,34100,31000,31000,33067,35134,23767]},{"hosp":"台中中山附醫","trend":"衰退","yoy":-28.3,"v2025":42790,"v2026":30683,"v2026_total":153418,"monthly":[39543,39542,39542,55371,36914,36914,36914,55371,36914,55371,36914,44171,95362,0,21771,21771,14514]},{"hosp":"輔大附醫","trend":"持平","yoy":-13.9,"v2025":19315,"v2026":16628,"v2026_total":83142,"monthly":[18476,18476,18476,18476,18476,18476,18476,18476,0,18476,27714,18476,18476,9238,18476,18476,18476]},{"hosp":"台北台安","trend":"成長","yoy":16.9,"v2025":14055,"v2026":16428,"v2026_total":82142,"monthly":[10952,15333,13143,14238,10952,14238,14786,13690,15333,13143,16429,16429,16429,10952,18619,14238,21904]},{"hosp":"嘉義基督教","trend":"持平","yoy":6.3,"v2025":12642,"v2026":13440,"v2026_total":67200,"monthly":[18667,0,14000,14000,14000,9333,9333,9333,11200,11200,11200,16800,11200,11200,22400,11200,11200]},{"hosp":"奇美永康","trend":"持平","yoy":-1.5,"v2025":12124,"v2026":11943,"v2026_total":59719,"monthly":[13028,6514,13028,10856,16284,8143,16287,12487,10858,10858,10858,16287,10858,10858,16287,10858,10858]},{"hosp":"屏東榮總","trend":"成長","yoy":162.3,"v2025":4172,"v2026":10944,"v2026_total":54724,"monthly":[0,1214,2428,2267,2105,1053,2105,6314,4210,8418,5263,10524,15786,0,11576,15786,11576]},{"hosp":"聖功醫院","trend":"持平","yoy":-10.8,"v2025":12178,"v2026":10857,"v2026_total":54286,"monthly":[11000,7857,17285,11429,11429,11429,15714,8571,11429,14286,8571,17142,17143,8571,28572,0,0]},{"hosp":"北市關渡","trend":"衰退","yoy":-23.6,"v2025":13798,"v2026":10543,"v2026_total":52716,"monthly":[0,0,0,15522,7761,15524,7761,23285,7761,15522,15522,15524,11715,5857,17572,11715,5857]},{"hosp":"東元綜合醫院","trend":"成長","yoy":77.1,"v2025":5667,"v2026":10038,"v2026_total":50191,"monthly":[0,0,0,0,0,0,0,0,0,0,0,5667,24286,0,12143,13762,0]},{"hosp":"台南新樓","trend":"持平","yoy":4.0,"v2025":7224,"v2026":7514,"v2026_total":37574,"monthly":[5295,10590,5295,10210,5105,5105,5010,10020,5010,10020,10020,5010,12524,0,10020,5010,10020]},{"hosp":"部花蓮","trend":"持平","yoy":-12.5,"v2025":7797,"v2026":6820,"v2026_total":34101,"monthly":[5638,14095,5638,7343,12238,7343,9790,4895,4895,12399,4134,5167,8266,8267,0,12401,5167]},{"hosp":"麻豆新樓","trend":"衰退","yoy":-21.8,"v2025":7688,"v2026":6011,"v2026_total":30056,"monthly":[7943,7943,0,7943,7657,7657,7514,7514,0,7514,7514,0,15028,0,7514,0,7514]},{"hosp":"宏恩龍安","trend":"衰退","yoy":-35.2,"v2025":8087,"v2026":5238,"v2026_total":26191,"monthly":[4500,18000,6000,10300,12600,5600,9800,5600,10362,4762,3571,5952,14286,0,0,4762,7143]},{"hosp":"慶昇醫院","trend":"成長","yoy":19.8,"v2025":3510,"v2026":4206,"v2026_total":21031,"monthly":[3095,0,3095,2629,5258,2629,2629,5258,2629,2629,5258,0,7886,2629,2629,2629,5258]},{"hosp":"景美醫院","trend":"衰退","yoy":-20.9,"v2025":4012,"v2026":3171,"v2026_total":15858,"monthly":[5571,1857,0,3524,3524,1762,7048,0,3524,0,5286,0,7048,1762,0,3524,3524]},{"hosp":"屏東榮總龍泉分院","trend":"衰退","yoy":-29.3,"v2025":4169,"v2026":2946,"v2026_total":14734,"monthly":[7286,3643,1214,3158,4209,4209,4209,4209,3158,3158,3158,8419,0,4210,6314,0,4210]},{"hosp":"奇美柳營","trend":"持平","yoy":4.2,"v2025":2813,"v2026":2932,"v2026_total":14660,"monthly":[1629,3258,1629,3256,1628,3257,3258,1629,4887,0,3258,3258,4886,0,3258,3258,3258]},{"hosp":"埔里基督教","trend":"持平","yoy":-4.9,"v2025":2771,"v2026":2636,"v2026_total":13180,"monthly":[3295,4943,3295,1648,3295,1648,4119,0,3296,824,2472,1648,2471,824,3295,2471,4119]},{"hosp":"奇美佳里","trend":"成長","yoy":10.0,"v2025":2171,"v2026":2389,"v2026_total":11945,"monthly":[3255,1085,2170,2172,1086,2172,2172,2172,2172,3258,2172,2172,2172,2171,2172,3258,2172]},{"hosp":"宏濟醫院","trend":"衰退","yoy":-80.0,"v2025":7238,"v2026":1447,"v2026_total":7238,"monthly":[0,0,3619,0,5429,0,5429,0,0,14476,0,7238,0,0,0,7238,0]},{"hosp":"宏慈療養院","trend":"衰退","yoy":-78.5,"v2025":3360,"v2026":723,"v2026_total":3619,"monthly":[3619,3619,3619,3619,0,0,0,3619,0,1810,0,3619,0,0,0,3619,0]},{"hosp":"台東聖母","trend":"衰退","yoy":-69.3,"v2025":1986,"v2026":609,"v2026_total":3048,"monthly":[3238,0,0,0,1524,1524,0,1524,1524,1524,0,3048,0,3048,0,0,0]}],"Slatone":[{"hosp":"振興醫院","trend":"成長","yoy":17.6,"v2025":36733,"v2026":43196,"v2026_total":215982,"monthly":[0,0,0,0,0,44191,0,16572,28172,37562,37562,56343,65734,18781,56343,37562,37562]},{"hosp":"阮綜合醫院","trend":"成長","yoy":10.8,"v2025":21048,"v2026":23314,"v2026_total":116573,"monthly":[19429,38858,19429,19429,19429,19429,19429,19429,19429,19429,19429,19429,38858,0,58286,0,19429]},{"hosp":"輔英醫院","trend":"衰退","yoy":-17.5,"v2025":9142,"v2026":7542,"v2026_total":37710,"monthly":[7333,17809,10476,5238,13619,0,8380,8380,8380,8380,4190,8380,8380,8380,4190,8380,8380]},{"hosp":"員榮醫院","trend":"成長","yoy":10.8,"v2025":4591,"v2026":5085,"v2026_total":25428,"monthly":[4238,4238,8476,4238,4238,4238,4238,4238,4238,4238,4238,4238,8476,4238,4238,4238,4238]},{"hosp":"東元綜合醫院","trend":"衰退","yoy":-20.0,"v2025":6095,"v2026":4876,"v2026_total":24381,"monthly":[0,0,0,0,0,0,0,0,0,7619,0,4571,11429,0,5333,7619,0]},{"hosp":"員榮員生","trend":"成長","yoy":27.5,"v2025":2260,"v2026":2881,"v2026_total":14409,"monthly":[0,2543,1695,1695,1695,2543,0,2543,2543,0,2543,2543,3390,0,5086,3390,2543]},{"hosp":"台東基督教","trend":"衰退","yoy":-64.0,"v2025":4762,"v2026":1714,"v2026_total":8572,"monthly":[4762,0,5714,3810,0,2857,7619,0,5714,3810,3810,0,8572,0,0,0,0]},{"hosp":"恆春基督教","trend":"衰退","yoy":-80.0,"v2025":2286,"v2026":457,"v2026_total":2286,"monthly":[0,0,0,2286,2286,2286,0,2286,0,2286,0,2286,0,0,0,0,2286]},{"hosp":"北市松德","trend":"衰退","yoy":-40.0,"v2025":705,"v2026":423,"v2026_total":2115,"monthly":[0,0,0,0,0,0,705,0,0,705,0,0,1410,0,0,0,705]}],"Abimay":[{"hosp":"嘉義陽明","trend":"衰退","yoy":-61.7,"v2025":33031,"v2026":12648,"v2026_total":63240,"monthly":[0,0,0,0,34107,0,0,32493,0,0,32493,0,32493,0,0,30747,0]},{"hosp":"宏恩龍安","trend":"衰退","yoy":-54.6,"v2025":8580,"v2026":3892,"v2026_total":19462,"monthly":[4993,9987,4993,0,4867,19467,0,0,0,4867,9733,9733,4867,0,4867,0,9728]},{"hosp":"維德醫院","trend":"衰退","yoy":-100.0,"v2025":4675,"v2026":0,"v2026_total":0,"monthly":[3527,0,0,7000,0,0,0,0,3500,0,0,0,0,0,0,0,0]}],"Pane":[{"hosp":"軍松山807","trend":"成長","yoy":24.4,"v2025":63425,"v2026":78912,"v2026_total":394560,"monthly":[0,106560,50400,50400,54720,62640,40320,64080,51840,74160,42480,100080,61200,100800,86400,146160,0]},{"hosp":"部樂生療","trend":"持平","yoy":0.0,"v2025":20712,"v2026":20712,"v2026_total":103562,"monthly":[25890,25890,25890,25890,10356,15534,20712,15534,46603,10356,10356,15534,15534,41426,20712,15534,10356]},{"hosp":"聖功醫院","trend":"衰退","yoy":-76.0,"v2025":8928,"v2026":2142,"v2026_total":10714,"monthly":[14286,0,0,0,0,7143,0,7143,0,7143,0,0,10714,0,0,0,0]},{"hosp":"恆春基督教","trend":"衰退","yoy":-100.0,"v2025":5915,"v2026":0,"v2026_total":0,"monthly":[4095,4095,4095,8190,0,4914,4914,4095,12285,0,6552,0,0,0,0,0,0]},{"hosp":"盧亞人醫院","trend":"衰退","yoy":-100.0,"v2025":4468,"v2026":0,"v2026_total":0,"monthly":[4663,3497,0,3497,0,5829,0,4663,4663,0,0,0,0,0,0,0,0]}],"Suculin":[{"hosp":"神農養生藥局(開蘭安心診所)","trend":"衰退","yoy":-100.0,"v2025":17066,"v2026":0,"v2026_total":0,"monthly":[12800,0,0,25600,0,12800,0,0,0,0,0,0,0,0,0,0,0]}]}};
+const MN = ['1','2','3','4','5','6','7','8','9','10','11','12','26/1','26/2','26/3','26/4','26/5'];
+
+// ── tab switch ──────────────────────────────────────────
+function switchTab(id,el){
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('pane-'+id).classList.add('active');
+  el.classList.add('active');
+  if(id==='hosp'){initHosp();}
+  if(id==='prod'){initProd();}
+}
+
+// ── helpers ─────────────────────────────────────────────
+function money(v){return v==null?'—':Math.round(v).toLocaleString();}
+function pct(v,d=1){return v==null?'—':(v).toFixed(d)+'%';}
+function trendBadge(t,name,type){
+  const map={'成長':'tr-up ↑ 成長','持平':'tr-fl → 持平','衰退':'tr-dn ↓ 衰退'};
+  const[cls,txt]=(map[t]||'tr-fl → 持平').split(' ',2).concat(['']);
+  const full=(map[t]||'tr-fl → 持平');
+  const sp=full.indexOf(' '); const c=full.slice(0,sp); const la=full.slice(sp+1);
+  const click=name?`onclick="${type==='hosp'?'openHospModal':'openProdModal'}('${name.replace(/'/g,"\\'")}')"`:'';
+  return `<span class="${c}" ${click}>${la}</span>`;
+}
+function sparkline(monthly){
+  const all=monthly||[];
+  const max=Math.max(...all,1);
+  let s='<span class="spark">';
+  all.forEach((v,i)=>{
+    const h=Math.max(2,Math.round(v/max*22));
+    const cls=i<12?'spark-bar y25':'spark-bar y26';
+    s+=`<span class="${cls}" style="height:${h}px" title="月${i+1}: ${money(v)}"></span>`;
+  });
+  return s+'</span>';
+}
+
+// ── Hospital tab ─────────────────────────────────────────
+let hospSortKey='v2026', hospSortDir=-1;  // default: 2026業績 降序
+function sortHosp(key){
+  if(hospSortKey===key) hospSortDir*=-1;
+  else { hospSortKey=key; hospSortDir= key==='name'?1:-1; }
+  // update header icons
+  ['name','trend','yoy','v2025','v2026'].forEach(k=>{
+    const th=document.getElementById('hth-'+k);
+    if(!th) return;
+    const ic=th.querySelector('.sort-icon');
+    if(k===hospSortKey) ic.textContent=hospSortDir===1?'↑':'↓';
+    else ic.textContent='↕';
+  });
+  filterHosp();
+}
+function initHosp(){
+  // build rep checkboxes once
+  const box=document.getElementById('rep-checkboxes');
+  if(box && !box.dataset.built){
+    const allReps=[...new Set(D.hospital_data.flatMap(h=>h.reps||[]))].sort();
+    box.innerHTML=allReps.map(r=>
+      `<label style="margin-right:6px"><input type="checkbox" class="rep-cb" value="${r}" checked onchange="syncAllRepCb();filterHosp()"> ${r}</label>`
+    ).join('');
+    box.dataset.built='1';
+  }
+  renderHospStats(D.hospital_data);
+  const ic=document.getElementById('hth-v2026');
+  if(ic) ic.querySelector('.sort-icon').textContent='↓';
+  renderHospTable(getSortedHosp(D.hospital_data));
+}
+function toggleAllReps(cb){
+  document.querySelectorAll('.rep-cb').forEach(c=>c.checked=cb.checked);
+  filterHosp();
+}
+function syncAllRepCb(){
+  const cbs=[...document.querySelectorAll('.rep-cb')];
+  document.getElementById('hf-rep-all').checked=cbs.every(c=>c.checked);
+}
+function getSelectedReps(){
+  const cbs=[...document.querySelectorAll('.rep-cb')];
+  if(cbs.length===0) return null; // not yet built → show all
+  return new Set(cbs.filter(c=>c.checked).map(c=>c.value));
+}
+function renderHospStats(data){
+  const up=data.filter(h=>h.trend==='成長').length;
+  const dn=data.filter(h=>h.trend==='衰退').length;
+  const fl=data.filter(h=>h.trend==='持平').length;
+  document.getElementById('hosp-stats').innerHTML=
+    `<span class="stat-chip stat-up">↑ 成長 ${up} 家</span>
+     <span class="stat-chip stat-fl">→ 持平 ${fl} 家</span>
+     <span class="stat-chip stat-dn">↓ 衰退 ${dn} 家</span>
+     <span style="font-size:12px;color:#888;align-self:center">共 ${data.length} 家醫院</span>`;
+}
+function getSortedHosp(data){
+  const trendOrder={'成長':0,'持平':1,'衰退':2};
+  return [...data].sort((a,b)=>{
+    let av=a[hospSortKey], bv=b[hospSortKey];
+    if(hospSortKey==='trend'){ av=trendOrder[av]??1; bv=trendOrder[bv]??1; }
+    if(av==null) return 1; if(bv==null) return -1;
+    if(typeof av==='string') return hospSortDir*av.localeCompare(bv,'zh-Hant');
+    return hospSortDir*(av-bv);
+  });
+}
+function filterHosp(){
+  const up=document.getElementById('hf-up').checked;
+  const fl=document.getElementById('hf-fl').checked;
+  const dn=document.getElementById('hf-dn').checked;
+  const q=document.getElementById('hosp-search').value.trim();
+  const selReps=getSelectedReps();
+  let data=D.hospital_data.filter(h=>
+    ((h.trend==='成長'&&up)||(h.trend==='持平'&&fl)||(h.trend==='衰退'&&dn))
+    && (!q||h.name.includes(q))
+    && (!selReps || (h.reps||[]).some(r=>selReps.has(r)))
+  );
+  renderHospStats(data);
+  renderHospTable(getSortedHosp(data));
+}
+function renderHospTable(data){
+  const rows=data.map(h=>{
+    const yoyStr=h.yoy!=null?pct(h.yoy)+'%':'新增';
+    const yoyCls=h.yoy!=null&&h.yoy<0?'gap-neg':h.yoy!=null&&h.yoy>0?'ach-good':'';
+    return `<tr class="clickable" onclick="openHospModal('${h.name.replace(/'/g,"\\'")}')">
+      <td class="name-cell">${h.name}</td>
+      <td style="text-align:center">${trendBadge(h.trend,null,null)}</td>
+      <td class="${yoyCls}" style="text-align:center">${h.yoy!=null?pct(h.yoy):'+NEW'}</td>
+      <td>${money(h.v2025)}</td>
+      <td>${money(h.v2026)}</td>
+      <td class="spark-cell">${sparkline(h.monthly)}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('hosp-tbody').innerHTML=rows||'<tr><td colspan="6" style="text-align:center;padding:20px;color:#888">無符合條件的醫院</td></tr>';
+}
+
+// ── Hospital modal ────────────────────────────────────────
+let currentHosp='';
+function openHospModal(name){
+  currentHosp=name;
+  document.getElementById('mh-title').textContent='🏥 '+name+' ── 各產品趨勢';
+  document.getElementById('mhf-up').checked=true;
+  document.getElementById('mhf-fl').checked=true;
+  document.getElementById('mhf-dn').checked=true;
+  document.getElementById('modal-hosp').classList.add('open');
+  renderHospModal();
+}
+function renderHospModal(){
+  const prods=D.hosp_prods[currentHosp]||[];
+  const up=document.getElementById('mhf-up').checked;
+  const fl=document.getElementById('mhf-fl').checked;
+  const dn=document.getElementById('mhf-dn').checked;
+  const filt=prods.filter(p=>(p.trend==='成長'&&up)||(p.trend==='持平'&&fl)||(p.trend==='衰退'&&dn));
+  // stats
+  const ups=prods.filter(p=>p.trend==='成長').length;
+  const dns=prods.filter(p=>p.trend==='衰退').length;
+  const fls=prods.filter(p=>p.trend==='持平').length;
+  document.getElementById('mh-stats').innerHTML=
+    `<span class="stat-chip stat-up">↑ 成長 ${ups} 項</span>
+     <span class="stat-chip stat-fl">→ 持平 ${fls} 項</span>
+     <span class="stat-chip stat-dn">↓ 衰退 ${dns} 項</span>`;
+  if(!filt.length){
+    document.getElementById('mh-content').innerHTML='<p style="color:#888;padding:16px">無符合條件的產品</p>';
+    return;
+  }
+  const rows=filt.map(p=>{
+    const yoyStr=p.yoy!=null?pct(p.yoy):'新增';
+    const yoyCls=p.yoy!=null&&p.yoy<0?'gap-neg':p.yoy!=null&&p.yoy>0?'ach-good':'';
+    return `<tr>
+      <td class="prod" onclick="openProdModal('${p.prod.replace(/'/g,"\\'")}');document.getElementById('modal-hosp').classList.remove('open')" style="cursor:pointer;text-decoration:underline dotted">${p.prod}</td>
+      <td style="text-align:center">${trendBadge(p.trend,null,null)}</td>
+      <td class="${yoyCls}" style="text-align:center">${yoyStr}</td>
+      <td>${money(p.v2025)}</td>
+      <td>${money(p.v2026)}</td>
+      <td class="spark-cell">${sparkline(p.monthly)}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('mh-content').innerHTML=`
+    <div class="tbl-wrap" style="box-shadow:none">
+    <table>
+      <thead><tr><th>產品</th><th>趨勢</th><th>成長比較</th><th>2025全年月均</th><th>2026月均(1~5月)</th><th>月趨勢</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>`;
+}
+
+// ── Product tab ───────────────────────────────────────────
+function initProd(){
+  renderProdStats(D.product_data);
+  renderProdTable(D.product_data);
+}
+function renderProdStats(data){
+  const up=data.filter(p=>p.trend==='成長').length;
+  const dn=data.filter(p=>p.trend==='衰退').length;
+  const fl=data.filter(p=>p.trend==='持平').length;
+  document.getElementById('prod-stats').innerHTML=
+    `<span class="stat-chip stat-up">↑ 成長 ${up} 項</span>
+     <span class="stat-chip stat-fl">→ 持平 ${fl} 項</span>
+     <span class="stat-chip stat-dn">↓ 衰退 ${dn} 項</span>`;
+}
+function filterProd(){
+  const up=document.getElementById('pf-up').checked;
+  const fl=document.getElementById('pf-fl').checked;
+  const dn=document.getElementById('pf-dn').checked;
+  const data=D.product_data.filter(p=>
+    (p.trend==='成長'&&up)||(p.trend==='持平'&&fl)||(p.trend==='衰退'&&dn));
+  renderProdStats(data);
+  renderProdTable(data);
+}
+function renderProdTable(data){
+  const rows=data.map(p=>{
+    const yoyCls=p.yoy!=null&&p.yoy<0?'gap-neg':p.yoy!=null&&p.yoy>0?'ach-good':'';
+    return `<tr class="clickable" onclick="openProdModal('${p.name.replace(/'/g,"\\'")}')">
+      <td class="name-cell">${p.name}</td>
+      <td style="text-align:center">${trendBadge(p.trend,null,null)}</td>
+      <td class="${yoyCls}" style="text-align:center">${p.yoy!=null?pct(p.yoy):'+NEW'}</td>
+      <td>${money(p.v2025)}</td>
+      <td>${money(p.v2026)}</td>
+      <td class="spark-cell">${sparkline(p.monthly)}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('prod-tbody').innerHTML=rows||'<tr><td colspan="6" style="text-align:center;padding:20px;color:#888">無符合條件的產品</td></tr>';
+}
+
+// ── Product modal ─────────────────────────────────────────
+let currentProd='';
+function openProdModal(name){
+  currentProd=name;
+  document.getElementById('mp-title').textContent='💊 '+name+' ── 各醫院趨勢';
+  document.getElementById('mpf-up').checked=true;
+  document.getElementById('mpf-fl').checked=true;
+  document.getElementById('mpf-dn').checked=true;
+  document.getElementById('modal-prod').classList.add('open');
+  renderProdModal();
+}
+function renderProdModal(){
+  const hosps=D.prod_hosps[currentProd]||[];
+  const up=document.getElementById('mpf-up').checked;
+  const fl=document.getElementById('mpf-fl').checked;
+  const dn=document.getElementById('mpf-dn').checked;
+  const filt=hosps.filter(h=>(h.trend==='成長'&&up)||(h.trend==='持平'&&fl)||(h.trend==='衰退'&&dn));
+  const ups=hosps.filter(h=>h.trend==='成長').length;
+  const dns=hosps.filter(h=>h.trend==='衰退').length;
+  const fls=hosps.filter(h=>h.trend==='持平').length;
+  document.getElementById('mp-stats').innerHTML=
+    `<span class="stat-chip stat-up">↑ 成長 ${ups} 家</span>
+     <span class="stat-chip stat-fl">→ 持平 ${fls} 家</span>
+     <span class="stat-chip stat-dn">↓ 衰退 ${dns} 家</span>
+     <span style="font-size:12px;color:#888;align-self:center">共 ${hosps.length} 家醫院</span>`;
+  if(!filt.length){
+    document.getElementById('mp-content').innerHTML='<p style="color:#888;padding:16px">無符合條件的醫院</p>';
+    return;
+  }
+  const rows=filt.map(h=>{
+    const yoyCls=h.yoy!=null&&h.yoy<0?'gap-neg':h.yoy!=null&&h.yoy>0?'ach-good':'';
+    return `<tr>
+      <td class="name-cell" onclick="openHospModal('${h.hosp.replace(/'/g,"\\'")}');document.getElementById('modal-prod').classList.remove('open')" style="cursor:pointer;text-align:left">${h.hosp}</td>
+      <td style="text-align:center">${trendBadge(h.trend,null,null)}</td>
+      <td class="${yoyCls}" style="text-align:center">${h.yoy!=null?pct(h.yoy):'+NEW'}</td>
+      <td>${money(h.v2025)}</td>
+      <td>${money(h.v2026)}</td>
+      <td class="spark-cell">${sparkline(h.monthly)}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('mp-content').innerHTML=`
+    <div class="tbl-wrap" style="box-shadow:none">
+    <table>
+      <thead><tr><th>醫院</th><th>趨勢</th><th>成長比較</th><th>2025全年月均</th><th>2026月均(1~5月)</th><th>月趨勢</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>`;
+}
+
+// ── rep click (just highlights – detail in alert for now) ──
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.rep-row td:first-child').forEach(td=>{
+    td.style.cursor='pointer';
+  });
+});
+</script>
+</body>
+</html>
